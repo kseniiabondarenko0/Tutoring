@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photosynthesis ⇄ Mitochondria · Grade 7 · 60 min</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14211b; --muted:#5d6b63; --paper:#faf8f3; --card:#ffffff; --line:#e2ddd0;
+  --green:#1f6f4a; --green-d:#144a32; --green-l:#e4f1e9;
+  --amber:#c98a0b; --amber-l:#fbf0d4;
+  --red:#b5413a; --red-l:#f8e3e1; --ok:#1f7a4d; --ok-l:#dff1e6;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;font-size:16px}
+body.noua .ua{display:none!important}
+.ua{color:var(--muted);font-size:.88em}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;padding:28px 20px;border-right:1px solid var(--line);background:#f4f1e8;overflow:auto}
+nav.side .brand{font-family:var(--serif);font-weight:700;font-size:1.15rem;line-height:1.2;color:var(--green-d)}
+nav.side .brand small{display:block;font-family:var(--mono);font-weight:500;font-size:.68rem;color:var(--muted);margin-top:6px;letter-spacing:.04em}
+.bar{height:4px;background:var(--line);border-radius:4px;margin:18px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+nav.side a{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;margin:2px 0;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.9rem}
+nav.side a span.m{font-family:var(--mono);font-size:.7rem;color:var(--muted);padding-top:3px}
+nav.side a:hover{background:#ebe7da}
+nav.side a.active{background:var(--green);color:#fff}
+nav.side a.active span.m{color:#cfe6d9}
+.toggle{margin-top:18px;width:100%;padding:8px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font:inherit;font-size:.85rem}
+main{padding:0 clamp(18px,4vw,56px) 80px;max-width:980px}
+.hero{padding:54px 0 28px;border-bottom:2px solid var(--ink);margin-bottom:10px}
+.stamp{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--green);color:var(--green);padding:3px 10px;border-radius:99px}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:16px 0 10px}
+.hero h1 em{color:var(--green);font-style:normal}
+.hero p{max-width:60ch;color:var(--muted);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-family:var(--mono);font-size:.72rem;background:var(--green-l);color:var(--green-d);padding:4px 10px;border-radius:6px}
+section{padding:42px 0 12px;scroll-margin-top:0}
+section>h2{font-family:var(--serif);font-size:1.8rem;margin:0 0 4px;display:flex;align-items:baseline;gap:12px}
+section>h2 .n{font-family:var(--mono);font-size:.78rem;color:#fff;background:var(--green);border-radius:6px;padding:2px 8px}
+section>h2 .t{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-left:auto}
+.obj{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+h3{font-family:var(--serif);font-size:1.2rem;margin:26px 0 6px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.task>h3:first-child{margin-top:0}
+.instr{font-size:.92rem;color:var(--muted);margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}
+button,.btn{font:inherit;font-size:.9rem;padding:7px 14px;border-radius:8px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--green-l)}
+button.primary{background:var(--green);border-color:var(--green);color:#fff}
+button.primary:hover{background:var(--green-d)}
+button.ghost{border-color:var(--line)}
+select,input[type=text],textarea{font:inherit;font-size:.92rem;padding:7px 10px;border:1px solid #cfc9b8;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:70px;resize:vertical}
+input[type=text]{width:150px}
+.score{font-family:var(--mono);font-size:.85rem;color:var(--green-d);margin-left:6px}
+.ok{background:var(--ok-l)!important;border-color:var(--ok)!important}
+.bad{background:var(--red-l)!important;border-color:var(--red)!important}
+.hint{background:var(--amber-l);border-left:4px solid var(--amber);padding:10px 14px;border-radius:0 8px 8px 0;font-size:.9rem;margin:12px 0}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--green-d)}
+details.teacher{background:#f1eee3;border-radius:10px;padding:8px 14px;font-size:.88rem}
+details.key{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.timer{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:10px;padding:5px 8px 5px 14px;font-family:var(--mono)}
+.timer .t{font-size:1.1rem;min-width:46px}
+.timer button{padding:3px 10px;font-size:.78rem;background:#2d3d34;color:#fff;border-color:#2d3d34}
+.timer.done{background:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.flip{perspective:700px;height:130px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;border:1px solid var(--line)}
+.flip .f{background:#fff;font-family:var(--serif);font-size:1.2rem;font-weight:700}
+.flip .b{background:var(--green-l);transform:rotateY(180deg);font-size:.82rem}
+.flip .b b{color:var(--green-d);font-size:.95rem}
+.tf{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#fff}
+.tf .q{font-weight:600;margin-bottom:8px}
+.tf .ex{display:none;margin-top:8px;font-size:.9rem}
+.tf.shown .ex{display:block}
+.mc{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.mc label{display:block;padding:3px 0;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+/* cell */
+#cellwrap{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+@media(max-width:820px){#cellwrap{grid-template-columns:1fr}}
+#cell .org{cursor:pointer;transition:filter .15s}
+#cell .org:hover{filter:brightness(1.12) drop-shadow(0 0 4px rgba(0,0,0,.35))}
+#cell .org.sel{stroke:#14211b;stroke-width:3}
+#orginfo{background:var(--green-l);border-radius:12px;padding:16px 18px;min-height:210px}
+#orginfo h4{font-family:var(--serif);font-size:1.25rem;margin:0 0 6px}
+/* equation */
+.tokens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tok{font-family:var(--mono);padding:7px 14px;border-radius:99px;border:1.5px solid var(--ink);background:#fff;cursor:grab;user-select:none}
+.tok.sel{background:var(--ink);color:#fff}
+.tok.atp{border-color:var(--amber);background:var(--amber-l)}
+.machine{border:2px solid var(--green);border-radius:14px;padding:14px 16px;margin:10px 0;background:#fff}
+.machine.r{border-color:var(--amber)}
+.machine h4{margin:0 0 10px;font-family:var(--serif)}
+.eqrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.slot{min-width:84px;height:40px;border:2px dashed #aaa;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.9rem;cursor:pointer;background:#faf9f4}
+.slot.full{border-style:solid;border-color:var(--ink);background:#fff}
+.arrow{font-size:1.4rem;padding:0 6px}
+.plus{color:var(--muted)}
+#cyclebox{display:none;margin-top:12px;background:var(--ok-l);border-left:4px solid var(--ok);padding:12px 16px;border-radius:0 10px 10px 0}
+/* lab */
+#lab{width:100%;max-width:520px;background:#eaf3f6;border-radius:12px;border:1px solid var(--line)}
+table.data{border-collapse:collapse;margin:8px 0;font-size:.9rem}
+table.data td,table.data th{border:1px solid var(--line);padding:5px 12px;text-align:center}
+table.data th{background:#f1eee3}
+/* bars */
+.meter{height:20px;background:#ece8da;border-radius:10px;overflow:hidden;margin:4px 0 10px}
+.meter i{display:block;height:100%;transition:width .25s}
+.seq{display:flex;gap:10px;align-items:center;margin:6px 0}
+.seq select{width:64px}
+.quote{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;background:#fff}
+.quote .qt{flex:1 1 280px;font-style:italic}
+.tier{border-top:4px solid var(--green);border-radius:6px 6px 14px 14px}
+.tier.t2{border-color:var(--amber)} .tier.t3{border-color:var(--red)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.res a{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.res a:hover{border-color:var(--green);background:var(--green-l)}
+.res b{display:block;font-family:var(--serif);margin-bottom:4px}
+.res small{color:var(--muted)}
+.tag{font-family:var(--mono);font-size:.66rem;background:var(--ink);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+@media(max-width:820px){
+  .layout{grid-template-columns:1fr}
+  nav.side{position:sticky;top:0;z-index:5;height:auto;display:flex;gap:6px;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid var(--line)}
+  nav.side .brand,nav.side .bar,nav.side .toggle{display:none}
+  nav.side a{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="nav">
+  <div class="brand">Photosynthesis ⇄ Mitochondria<small>GRADE 7 · 60 MIN · C1+</small></div>
+  <div class="bar"><i id="pbar"></i></div>
+  <a href="#s1">1 · Warm-up <span class="m">5′</span></a>
+  <a href="#s2">2 · Presentation <span class="m">12′</span></a>
+  <a href="#s3">3 · Controlled <span class="m">8′</span></a>
+  <a href="#s4">4 · Semi-controlled <span class="m">10′</span></a>
+  <a href="#s5">5 · Free production <span class="m">10′</span></a>
+  <a href="#s6">6 · Final Boss <span class="m">10′</span></a>
+  <a href="#s7">7 · Exit ticket <span class="m">5′</span></a>
+  <a href="#hw">Homework</a>
+  <a href="#key">Answer key</a>
+  <button class="toggle" id="uatoggle">Українська: ON</button>
+</nav>
+
+<main>
+<header class="hero">
+  <span class="stamp">Life Science · NGSS MS-LS1-5 · 1-6 · 1-7</span>
+  <h1>Two powerhouses, <em>one cycle</em></h1>
+  <p>Chloroplasts store the sun's energy in sugar. Mitochondria release it. Today you'll explain how the two processes fit together, and why a plant needs both.</p>
+  <p class="ua" style="margin-top:6px">Хлоропласти запасають енергію сонця в цукрі, мітохондрії — вивільняють. Сьогодні поясниш, як ці процеси пов'язані.</p>
+  <div class="chips"><span class="chip">60 min</span><span class="chip">Grade 7 (US)</span><span class="chip">English C1+</span><span class="chip">Language + content</span></div>
+  <details class="teacher"><summary>Teacher notes · overview</summary>
+    <p>Timing: 5 + 12 + 8 + 10 + 10 + 10 + 5 = 60 min. Speaking is woven through every section (timers on prompts). Tasks marked <b>teacher check</b> (E, F, CER, speaking) cannot be auto-graded: string matching will mark valid paraphrases wrong, so review those by hand. External links are free resources; if a site asks for a login, skip it — the built-in mini-lab covers the same idea. Fast finishers: Challenge homework or the Day/Night Plant.</p>
+  </details>
+</header>
+
+<!-- 1 WARM-UP -->
+<section id="s1">
+  <h2><span class="n">1</span>Warm-up<span class="t">5 min</span></h2>
+  <p class="obj">Objective: surface what you already think about plants and energy. <span class="ua">Мета: з'ясувати, що ти вже знаєш (і що неправильно розумієш).</span></p>
+  <div class="task">
+    <h3>True, False or Not sure?</h3>
+    <p class="instr">Choose an answer, then <b>say why</b> before you read the explanation. <span class="ua">Спочатку обґрунтуй усно, потім читай пояснення.</span></p>
+    <div id="tfbox"></div>
+    <div class="row"><span class="score" id="tfscore"></span></div>
+  </div>
+  <div class="task">
+    <h3>Speaking · 60 seconds</h3>
+    <p class="instr">If a plant is stuck in a dark closet for two weeks, what happens, and why?</p>
+    <p class="instr"><i>Starters: "Without light, the plant can't…", "As a result…", "However, it still needs to…"</i></p>
+    <div class="timer" data-sec="60"><span class="t">1:00</span><button>Start</button><button>Reset</button></div>
+  </div>
+</section>
+
+<!-- 2 PRESENTATION -->
+<section id="s2">
+  <h2><span class="n">2</span>Presentation<span class="t">12 min</span></h2>
+  <p class="obj">Objective: name the key organelles and build the two equations. <span class="ua">Мета: назвати органели й скласти обидва рівняння.</span></p>
+
+  <div class="task">
+    <h3>A · Watch &amp; listen (≈ 3 min)</h3>
+    <p class="instr">Free videos open in a new tab. Watch only the short Amoeba Sisters clip on photosynthesis, then come back. While watching, answer the 3 questions below.</p>
+    <div class="res">
+      <a href="https://www.youtube.com/results?search_query=Amoeba+Sisters+Photosynthesis+updated" target="_blank" rel="noopener"><b>Amoeba Sisters · Photosynthesis<span class="tag">VIDEO</span></b><small>YouTube search · pick the short, updated version (~2 min)</small></a>
+      <a href="https://www.youtube.com/results?search_query=Amoeba+Sisters+Cellular+Respiration+updated" target="_blank" rel="noopener"><b>Amoeba Sisters · Cellular respiration<span class="tag">OPTIONAL</span></b><small>YouTube search · for homework or fast finishers (~6 min)</small></a>
+      <a href="https://www.labxchange.org/library/items/lb:LabXchange:1fdb8709:lx_simulation:1" target="_blank" rel="noopener"><b>LabXchange · Chloroplasts vs. Mitochondria<span class="tag">INTERACTIVE</span></b><small>Scrollable comparison · great as a recap</small></a>
+    </div>
+    <ol>
+      <li>What does a plant take IN? What does it make?</li>
+      <li>Where exactly does photosynthesis happen?</li>
+      <li>What is the green pigment called, and what does it do?</li>
+    </ol>
+    <details><summary>Show suggested answers</summary><p>1. In: light, water, CO₂. Makes: glucose and oxygen. 2. In the chloroplasts. 3. Chlorophyll — it absorbs light energy.</p></details>
+  </div>
+
+  <div class="task">
+    <h3>B · Explore the cell (click an organelle)</h3>
+    <p class="instr">Click each organelle, read the card, and answer its question out loud. <span class="ua">Натискай на органели й відповідай усно.</span></p>
+    <div id="cellwrap">
+      <svg id="cell" viewBox="0 0 420 300" role="img" aria-label="Plant cell diagram">
+        <rect x="8" y="8" width="404" height="284" rx="34" fill="#e8f2dd" stroke="#4d7a3a" stroke-width="6" class="org" data-o="wall"/>
+        <rect x="24" y="24" width="372" height="252" rx="26" fill="#f4f9ee" stroke="#9cc08a" stroke-width="2" style="pointer-events:none"/>
+        <ellipse cx="205" cy="160" rx="92" ry="64" fill="#cfe5f2" stroke="#7aa9c4" stroke-width="3" class="org" data-o="vacuole"/>
+        <text x="205" y="164" text-anchor="middle" font-size="13" fill="#3d6580" style="pointer-events:none">vacuole</text>
+        <circle cx="90" cy="82" r="30" fill="#c7b6e2" stroke="#7d63a8" stroke-width="3" class="org" data-o="nucleus"/>
+        <circle cx="90" cy="82" r="9" fill="#7d63a8" style="pointer-events:none"/>
+        <g class="org" data-o="chloroplast"><ellipse cx="320" cy="78" rx="42" ry="22" fill="#2f9e5b" stroke="#14683a" stroke-width="3" transform="rotate(-12 320 78)"/>
+          <path d="M290 76h60M296 84h50M296 68h50" stroke="#14683a" stroke-width="3" opacity=".6" transform="rotate(-12 320 78)"/></g>
+        <g class="org" data-o="chloroplast"><ellipse cx="330" cy="232" rx="40" ry="20" fill="#2f9e5b" stroke="#14683a" stroke-width="3" transform="rotate(14 330 232)"/>
+          <path d="M300 230h58M304 238h48M304 222h48" stroke="#14683a" stroke-width="3" opacity=".6" transform="rotate(14 330 232)"/></g>
+        <g class="org" data-o="mito"><ellipse cx="88" cy="214" rx="36" ry="19" fill="#f1a24a" stroke="#b96a14" stroke-width="3" transform="rotate(-8 88 214)"/>
+          <path d="M64 214q8-12 14 0t14 0 14 0" fill="none" stroke="#b96a14" stroke-width="3" transform="rotate(-8 88 214)"/></g>
+        <g class="org" data-o="mito"><ellipse cx="212" cy="40" rx="32" ry="16" fill="#f1a24a" stroke="#b96a14" stroke-width="3"/>
+          <path d="M190 40q7-10 12 0t12 0 12 0" fill="none" stroke="#b96a14" stroke-width="3"/></g>
+      </svg>
+      <div id="orginfo"><h4>Pick an organelle</h4><p>Click the green, orange, purple or blue shapes in the cell.</p></div>
+    </div>
+  </div>
+
+  <div class="task">
+    <h3>C · Key vocabulary (flip the cards)</h3>
+    <p class="instr">Say each word aloud. Flip to see the Ukrainian and an English definition.</p>
+    <div class="cards" id="vocab"></div>
+  </div>
+
+  <div class="task">
+    <h3>D · Equation Builder</h3>
+    <p class="instr">Tap a molecule, then tap an empty slot (or drag it). Tap a filled slot to clear it. Order inside a box doesn't matter. <span class="ua">Обери молекулу й постав у комірку; порядок не важливий.</span></p>
+    <div class="tokens" id="tokens"></div>
+    <div id="machines"></div>
+    <div class="row"><button class="primary" id="eqcheck">Check</button><button class="ghost" id="eqreset">Reset</button><span class="score" id="eqscore"></span></div>
+    <div id="cyclebox"><b>Look closely:</b> the outputs of photosynthesis are the inputs of cellular respiration, and the other way round. Plants run <i>both</i> processes: chloroplasts store energy, mitochondria release it.<br><span class="ua">Продукти фотосинтезу — це сировина для дихання, і навпаки. Рослини роблять обидва процеси.</span></div>
+    <details class="teacher"><summary>Teacher notes</summary><p>Ask: "Where does the O₂ from the chloroplast go?" (to the mitochondria, or out of the leaf). Common trap: students think energy is "made". Use the word <b>convert</b>.</p></details>
+  </div>
+</section>
+
+<!-- 3 CONTROLLED -->
+<section id="s3">
+  <h2><span class="n">3</span>Controlled practice<span class="t">8 min</span></h2>
+  <p class="obj">Objective: lock in terms, collocations and the two processes. Work fast; say each answer aloud. <span class="ua">Мета: закріпити терміни.</span></p>
+
+  <div class="task">
+    <h3>Task A · Match the term to its definition (10)</h3>
+    <div id="ta"></div>
+    <div class="row"><button class="primary" data-check="ta">Check</button><span class="score" id="ta-s"></span></div>
+  </div>
+  <div class="task">
+    <h3>Task B · Gap-fill (10)</h3>
+    <p class="instr">Word bank: <b>absorbs · convert · chloroplasts · mitochondria · stomata · releases · stores · ATP · chlorophyll · glucose</b></p>
+    <div id="tb"></div>
+    <div class="row"><button class="primary" data-check="tb">Check</button><span class="score" id="tb-s"></span></div>
+  </div>
+  <div class="task">
+    <h3>Task C · Photosynthesis, respiration or both? (12)</h3>
+    <div id="tc"></div>
+    <div class="row"><button class="primary" data-check="tc">Check</button><span class="score" id="tc-s"></span></div>
+  </div>
+</section>
+
+<!-- 4 SEMI-CONTROLLED -->
+<section id="s4">
+  <h2><span class="n">4</span>Semi-controlled practice<span class="t">10 min</span></h2>
+  <p class="obj">Objective: predict, test and explain in full sentences (Claim–Evidence–Reasoning). <span class="ua">Мета: прогноз → експеримент → пояснення.</span></p>
+
+  <div class="task">
+    <h3>Mini-lab · Light and bubbles</h3>
+    <p class="instr">An Elodea plant releases oxygen bubbles. How does the distance of the lamp change the number of bubbles per minute? <b>First write a prediction</b>, then test.</p>
+    <textarea id="pred" placeholder="I predict that … because …"></textarea>
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <svg id="lab" viewBox="0 0 400 260" aria-label="Elodea experiment">
+          <rect x="0" y="236" width="400" height="24" fill="#c9c2ae"/>
+          <g id="lamp"><circle id="glow" r="34" fill="#ffe27a" opacity=".6"/><circle r="13" fill="#f2b705" stroke="#8a6500" stroke-width="2"/><rect x="-5" y="13" width="10" height="26" fill="#555"/></g>
+          <rect x="250" y="90" width="100" height="146" fill="#cfe8f3" stroke="#6f9bb0" stroke-width="3" rx="6"/>
+          <path d="M300 236 q-6-40 0-70 M300 200 q-24-12-30-30 M300 190 q24-10 28-32 M300 170 q-14-14-16-36" stroke="#2f9e5b" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <g id="bubbles"></g>
+        </svg>
+        <div class="row"><label>Lamp distance: <b id="dv">50</b> cm <span class="ua">(відстань)</span></label></div>
+        <input type="range" id="dist" min="10" max="100" step="5" value="50" style="width:100%">
+        <div class="row"><button class="primary" id="rec">Record result</button><button class="ghost" id="clr">Clear table</button></div>
+        <p class="instr"><i>Simplified model for practice, not real lab data. For real-looking data try the free Biology Corner lab below.</i></p>
+      </div>
+      <div>
+        <table class="data" id="dt"><thead><tr><th>Distance (cm)</th><th>Bubbles / min</th></tr></thead><tbody></tbody></table>
+        <h3 style="margin-top:12px">Write your conclusion (teacher check)</h3>
+        <textarea id="cer" placeholder="Claim: …&#10;Evidence: In my data, at … cm there were … bubbles, but at … cm …&#10;Reasoning: This shows that … because light energy is needed for …"></textarea>
+        <p class="instr"><i>Use: "As the distance increased, …", "This suggests that…", "Therefore…"</i></p>
+      </div>
+    </div>
+    <div class="res">
+      <a href="https://www.biologycorner.com/?p=8371" target="_blank" rel="noopener"><b>Biology Corner · Photosynthesis Virtual Lab<span class="tag">FREE</span></b><small>Change light intensity, colour and distance. Discover why green light is the slowest.</small></a>
+      <a href="https://www.labxchange.org/library/items/lb:LabXchange:426170e5:lx_simulation:1" target="_blank" rel="noopener"><b>LabXchange · Stomata Exploration<span class="tag">EXTRA</span></b><small>Two experiments on light and temperature.</small></a>
+    </div>
+    <details class="teacher"><summary>Teacher notes</summary><p>Expected pattern: more distance, fewer bubbles. Follow-up: "Why would a real experiment be messy?" (temperature, counting errors, CO₂ running out). Note that the numbers in this widget are generated by a formula with a little random noise.</p></details>
+  </div>
+
+  <div class="task">
+    <h3>Task D · The journey of a glucose molecule (8)</h3>
+    <p class="instr">Number the steps 1–8 in the correct order.</p>
+    <div id="td"></div>
+    <div class="row"><button class="primary" data-check="td">Check</button><span class="score" id="td-s"></span></div>
+  </div>
+
+  <div class="task">
+    <h3>Task E · Cause → effect <span class="tag">TEACHER CHECK</span></h3>
+    <p class="instr">Finish each sentence with a logical result. Use <i>because, as a result, therefore, which means</i>.</p>
+    <div id="te"></div>
+  </div>
+
+  <div class="task">
+    <h3>Task F · Spot the science error <span class="tag">TEACHER CHECK</span></h3>
+    <p class="instr">Each sentence contains a mistake. Rewrite it correctly.</p>
+    <div id="tf2"></div>
+  </div>
+</section>
+
+<!-- 5 FREE PRODUCTION -->
+<section id="s5">
+  <h2><span class="n">5</span>Free production<span class="t">10 min</span></h2>
+  <p class="obj">Objective: speak at length and defend ideas. <span class="ua">Мета: говорити й аргументувати.</span></p>
+
+  <div class="task">
+    <h3>Day / Night Plant</h3>
+    <p class="instr">Move the light slider. Watch both processes and say what is happening <i>in the mitochondria and the chloroplasts</i>.</p>
+    <div class="row"><button data-light="0">🌙 Night</button><button data-light="30">☁️ Cloudy</button><button data-light="90">☀️ Sunny</button></div>
+    <input type="range" id="light" min="0" max="100" value="60" style="width:100%">
+    <div>Photosynthesis (chloroplasts) <span id="psv" class="score"></span></div><div class="meter"><i id="psb" style="background:var(--green)"></i></div>
+    <div>Cellular respiration (mitochondria) <span id="rsv" class="score"></span></div><div class="meter"><i id="rsb" style="background:var(--amber)"></i></div>
+    <div class="hint" id="dnmsg"></div>
+    <p class="instr"><i>Simplified model: respiration is shown as constant; real rates change with temperature and activity.</i></p>
+  </div>
+
+  <div class="task">
+    <h3>Analogy challenge</h3>
+    <p class="instr">Invent your own analogy for chloroplast + mitochondrion (a kitchen? a video game? a phone battery?). Your teacher plays a skeptical classmate and asks 2–3 "but what about…?" questions.</p>
+    <div class="row"><span>Prepare 3 min</span><div class="timer" data-sec="180"><span class="t">3:00</span><button>Start</button><button>Reset</button></div></div>
+    <div class="row"><span>Speak 2 min</span><div class="timer" data-sec="120"><span class="t">2:00</span><button>Start</button><button>Reset</button></div></div>
+    <p class="instr"><i>Starters: "Think of the chloroplast as…", "The mitochondrion is like…, because…", "Where the analogy breaks down is…"</i></p>
+  </div>
+
+  <div class="task">
+    <h3>Debate</h3>
+    <p class="instr"><b>"Chloroplasts are more important for life on Earth than mitochondria."</b> Agree or disagree and defend your side.</p>
+    <div class="timer" data-sec="180"><span class="t">3:00</span><button>Start</button><button>Reset</button></div>
+    <div class="hint">Useful ideas: oxygen, food chains, animals, energy for growth, "who needs whom?"</div>
+  </div>
+</section>
+
+<!-- 6 FINAL BOSS -->
+<section id="s6">
+  <h2><span class="n">6</span>Final Boss<span class="t">10 min</span></h2>
+  <p class="obj">Objective: combine everything. <span class="ua">Мета: об'єднати все вивчене.</span></p>
+  <div class="task">
+    <h3>Round 1 · Who said it? (10)</h3>
+    <p class="instr">Decide who is speaking: the <b>chloroplast</b>, the <b>mitochondrion</b>, or <b>both</b>.</p>
+    <div id="tq"></div>
+    <div class="row"><button class="primary" id="tqcheck">Check</button><span class="score" id="tq-s"></span></div>
+  </div>
+  <div class="task">
+    <h3>Round 2 · Explain it in 90 seconds</h3>
+    <p class="instr">Explain to a 5th grader how a plant gets and uses energy. No notes.</p>
+    <div class="timer" data-sec="90"><span class="t">1:30</span><button>Start</button><button>Reset</button></div>
+    <h3 style="font-size:1rem">Teacher checklist</h3>
+    <label><input type="checkbox"> used 6+ key terms correctly</label><br>
+    <label><input type="checkbox"> mentioned the CO₂ ⇄ O₂ exchange</label><br>
+    <label><input type="checkbox"> distinguished <i>store</i> from <i>release</i></label><br>
+    <label><input type="checkbox"> included an analogy</label><br>
+    <label><input type="checkbox"> said that plants have BOTH chloroplasts and mitochondria</label>
+  </div>
+</section>
+
+<!-- 7 EXIT -->
+<section id="s7">
+  <h2><span class="n">7</span>Exit ticket<span class="t">5 min</span></h2>
+  <p class="obj">Objective: quick self-check. <span class="ua">Мета: швидка самоперевірка.</span></p>
+  <div class="task">
+    <div id="exitmc"></div>
+    <div class="row"><button class="primary" data-mc="exit">Check</button><span class="score" id="exit-s"></span></div>
+    <h3 style="font-size:1rem">What is still confusing?</h3>
+    <textarea placeholder="One thing I want to understand better is…"></textarea>
+    <p class="instr">How confident do you feel? <span class="ua">(1 = не дуже, 5 = дуже)</span></p>
+    <div class="row" id="conf"></div>
+  </div>
+</section>
+
+<!-- HOMEWORK -->
+<section id="hw">
+  <h2><span class="n">HW</span>Homework · pick one<span class="t">15–25 min</span></h2>
+  <div class="task tier">
+    <h3>🟢 Core · 10 multiple-choice questions</h3>
+    <div id="hwmc"></div>
+    <div class="row"><button class="primary" data-mc="hw">Check</button><span class="score" id="hw-s"></span></div>
+  </div>
+  <div class="task tier t2">
+    <h3>🟡 Plus · A day in the life of a glucose molecule</h3>
+    <p class="instr">Write 100–120 words from the point of view of one glucose molecule: where it is born, where it travels, and how it ends up as energy. Use at least 6 key terms.</p>
+    <textarea id="wr" style="min-height:140px"></textarea>
+    <div class="row"><span class="score" id="wc">0 words</span></div>
+  </div>
+  <div class="task tier t3">
+    <h3>🔴 Challenge · Life without sunlight</h3>
+    <blockquote style="margin:0 0 10px;padding:10px 16px;background:#f1eee3;border-radius:8px">Deep on the ocean floor, sunlight never arrives. Yet around hot underwater vents, whole communities of living things flourish. The key producers are bacteria. Instead of using light, they use chemical energy from substances such as hydrogen sulfide that escape from the vents. With this energy, they build sugars from carbon dioxide, a process called <b>chemosynthesis</b>. Giant tube worms host these bacteria inside their bodies and get food from them in return.</blockquote>
+    <ol>
+      <li>Name one similarity between chemosynthesis and photosynthesis.</li>
+      <li>What is the energy source in each process?</li>
+      <li>Why can a vent community survive without sunlight?</li>
+      <li>Write two sentences comparing the tube worm to a plant.</li>
+      <li>Would the tube worm still need mitochondria? Explain.</li>
+    </ol>
+    <textarea style="min-height:140px"></textarea>
+  </div>
+</section>
+
+<!-- ANSWER KEY -->
+<section id="key">
+  <h2><span class="n">★</span>Answer key<span class="t">teacher</span></h2>
+  <details class="key"><summary>Show / hide answer key</summary>
+    <p><b>Warm-up:</b> 1 F · 2 T · 3 F · 4 F · 5 F · 6 F</p>
+    <p><b>Video questions:</b> in: light, water, CO₂ / out: glucose, O₂ · chloroplasts · chlorophyll absorbs light.</p>
+    <p><b>Equation Builder:</b> Photosynthesis: CO₂ + H₂O + light → glucose + O₂. Respiration: glucose + O₂ → CO₂ + H₂O + ATP.</p>
+    <p><b>Task A:</b> photosynthesis – process making glucose from light, water, CO₂ · chloroplast · chlorophyll · mitochondrion · cellular respiration · glucose · ATP · stomata · organelle · carbon dioxide (see auto-check).</p>
+    <p><b>Task B:</b> 1 absorbs · 2 convert · 3 chloroplasts · 4 mitochondria · 5 stomata · 6 releases · 7 stores · 8 ATP · 9 chlorophyll · 10 glucose</p>
+    <p><b>Task C:</b> P: chloroplast, needs light, produces glucose, uses CO₂, produces O₂ · R: mitochondrion, uses glucose, produces CO₂, uses O₂, happens in animal cells · Both: happens in plant cells, converts energy.</p>
+    <p><b>Task D:</b> Steps 1 and 2 are interchangeable; then 3, 4, 5, 6, 7, 8.</p>
+    <p><b>Task E (model answers):</b> 1 …less CO₂ gets in, so less glucose is made. 2 …it cannot photosynthesize, so it eventually runs out of stored glucose. 3 …it could not release energy from glucose, so it would have no usable ATP. 4 …there would be far less oxygen and food for animals. 5 …it could not absorb light, so no photosynthesis. 6 …the stomata close and photosynthesis slows down.</p>
+    <p><b>Task F (model answers):</b> 1 Mitochondria convert chemical energy stored in glucose into ATP. 2 Plants need mitochondria too, to release energy from glucose. 3 Photosynthesis uses CO₂ and releases oxygen (respiration does the opposite). 4 Chloroplasts are found in plant cells (and algae), not animal cells. 5 Cellular respiration happens all the time in living cells. 6 Glucose stores energy; ATP is the energy form cells can use immediately.</p>
+    <p><b>Who said it:</b> 1 chloroplast · 2 mitochondrion · 3 chloroplast · 4 mitochondrion · 5 both · 6 mitochondrion · 7 chloroplast · 8 both · 9 chloroplast · 10 mitochondrion</p>
+    <p><b>Exit ticket:</b> 1 glucose and oxygen · 2 to release energy from glucose</p>
+    <p><b>Homework Core:</b> 1B 2C 3A 4D 5B 6C 7A 8D 9B 10C (auto-check)</p>
+    <p><b>Challenge (model):</b> 1 Both build sugar from CO₂. 2 Photosynthesis: light; chemosynthesis: chemical energy (e.g. hydrogen sulfide). 3 Its producers use chemical energy, not light. 4 Both depend on producers for food / both host or contain food-making organisms, but a worm cannot make food itself. 5 Yes: it still must release energy from food by cellular respiration.</p>
+    <p><i>Reminder: string matching is strict. Valid paraphrases in tasks A–C may be marked wrong; use your judgment.</i></p>
+  </details>
+</section>
+
+<footer>Built for one-to-one online tutoring · interactive HTML · works offline except fonts and external links.</footer>
+</main>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* UA toggle */
+$('#uatoggle').addEventListener('click',e=>{document.body.classList.toggle('noua');e.target.textContent='Українська: '+(document.body.classList.contains('noua')?'OFF':'ON')});
+
+/* nav progress */
+const secs=$$('main section'), links=$$('#nav a');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+en.target.id));const i=secs.indexOf(en.target);$('#pbar').style.width=((i+1)/secs.length*100)+'%'}})},{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>io.observe(s));
+
+/* timers */
+$$('.timer').forEach(t=>{
+  const total=+t.dataset.sec, lab=$('.t',t), [b1,b2]=$$('button',t); let left=total,iv=null;
+  const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  b1.onclick=()=>{ if(iv){clearInterval(iv);iv=null;b1.textContent='Start';return}
+    t.classList.remove('done'); b1.textContent='Pause';
+    iv=setInterval(()=>{left--;lab.textContent=fmt(left);if(left<=0){clearInterval(iv);iv=null;b1.textContent='Start';t.classList.add('done');lab.textContent='0:00'}},1000)};
+  b2.onclick=()=>{clearInterval(iv);iv=null;left=total;lab.textContent=fmt(left);b1.textContent='Start';t.classList.remove('done')};
+});
+
+/* 1 True / False */
+const TF=[
+ {q:"Plants get most of their food from the soil.",a:false,ex:"Plants make their own food (glucose) by photosynthesis. Soil provides water and minerals, not the main energy source.",ua:"Рослини самі виробляють глюкозу; ґрунт дає воду й мінерали."},
+ {q:"Plants take in carbon dioxide from the air.",a:true,ex:"CO₂ enters through tiny openings called stomata and is used to build glucose.",ua:"CO₂ потрапляє через продихи."},
+ {q:"Only animals have mitochondria.",a:false,ex:"Plants have mitochondria too: they need to release the energy stored in glucose.",ua:"Мітохондрії є і в рослин."},
+ {q:"Plants release oxygen only at night.",a:false,ex:"Oxygen is released during photosynthesis, which needs light. In the dark, a plant uses oxygen for respiration.",ua:"Кисень виділяється під час фотосинтезу, тобто на світлі."},
+ {q:"Photosynthesis happens in every plant cell.",a:false,ex:"Only cells with chloroplasts photosynthesize, for example leaf cells. Root cells do not.",ua:"Лише клітини з хлоропластами."},
+ {q:"Mitochondria create energy out of nothing.",a:false,ex:"Energy cannot be created. Mitochondria convert the chemical energy in glucose into ATP.",ua:"Енергія не з'являється з нічого — вона перетворюється."}
+];
+let tfc=0,tfa=0;
+TF.forEach(o=>{
+  const d=document.createElement('div');d.className='tf';
+  d.innerHTML=`<div class="q">${o.q}</div><div class="row"><button data-v="1">True</button><button data-v="0">False</button><button data-v="n" class="ghost">Not sure</button></div><div class="ex"><b></b> ${o.ex}<br><span class="ua">${o.ua}</span></div>`;
+  $$('button',d).forEach(b=>b.onclick=()=>{
+    if(d.classList.contains('shown'))return; d.classList.add('shown');
+    const v=b.dataset.v; let verdict;
+    if(v==='n'){verdict='Now you know: '}
+    else{const ok=(v==='1')===o.a;tfa++;if(ok)tfc++;b.classList.add(ok?'ok':'bad');verdict=ok?'Correct. ':'Not quite. '}
+    $('.ex b',d).textContent=verdict+(o.a?'(True) ':'(False) ');
+    $('#tfscore').textContent=tfa?`Score: ${tfc}/${tfa} answered`:'';
+  });
+  $('#tfbox').appendChild(d);
+});
+
+/* 2B cell */
+const ORG={
+ chloroplast:{n:"Chloroplast",d:"Contains chlorophyll. Uses light, CO₂ and water to make glucose and oxygen.",ua:"Містить хлорофіл. Створює глюкозу й кисень.",q:"Why are leaves green?"},
+ mito:{n:"Mitochondrion",d:"Breaks down glucose with oxygen and releases energy as ATP.",ua:"Розщеплює глюкозу з киснем і виробляє АТФ.",q:"Why does a plant cell need this if it makes its own food?"},
+ nucleus:{n:"Nucleus",d:"Controls the cell's activities and holds the DNA.",ua:"Керує клітиною, містить ДНК.",q:"Does the nucleus make energy for the cell? Explain."},
+ vacuole:{n:"Vacuole",d:"Stores water and nutrients and helps keep the cell firm.",ua:"Зберігає воду й поживні речовини.",q:"What might happen to a plant that loses water from its vacuoles?"},
+ wall:{n:"Cell wall",d:"A rigid outer layer that supports and protects plant cells. Animal cells do not have one.",ua:"Жорстка зовнішня оболонка рослинних клітин.",q:"Name one difference between plant and animal cells."}
+};
+$$('#cell .org').forEach(el=>el.addEventListener('click',()=>{
+  const o=ORG[el.dataset.o]; $$('#cell .org').forEach(x=>x.classList.remove('sel')); $$(`#cell .org[data-o="${el.dataset.o}"]`).forEach(x=>x.classList.add('sel'));
+  $('#orginfo').innerHTML=`<h4>${o.n}</h4><p>${o.d}</p><p class="ua">${o.ua}</p><div class="hint"><b>Say it:</b> ${o.q}</div>`;
+}));
+
+/* 2C vocab */
+const VOC=[
+ ["photosynthesis","фотосинтез","the process plants use to turn light, water and CO₂ into glucose and oxygen"],
+ ["chloroplast","хлоропласт","the organelle where photosynthesis happens"],
+ ["chlorophyll","хлорофіл","the green pigment that absorbs light"],
+ ["mitochondria","мітохондрії","organelles that release energy from glucose"],
+ ["cellular respiration","клітинне дихання","the process that breaks down glucose to release energy (ATP)"],
+ ["glucose","глюкоза","a simple sugar; the cell's fuel"],
+ ["ATP","АТФ","the energy 'currency' cells can use right away"],
+ ["carbon dioxide","вуглекислий газ","a gas in the air; formula CO₂"],
+ ["oxygen","кисень","a gas cells use for respiration; formula O₂"],
+ ["absorb","поглинати","to take in"],
+ ["convert","перетворювати","to change one thing into another"],
+ ["release","вивільняти","to let something go out"],
+ ["organelle","органела","a tiny 'organ' inside a cell"],
+ ["stomata","продихи","tiny openings in a leaf for gases"]
+];
+VOC.forEach(v=>{const d=document.createElement('div');d.className='flip';
+  d.innerHTML=`<div class="in"><div class="f">${v[0]}</div><div class="b"><b class="ua-always">${v[1]}</b><span>${v[2]}</span></div></div>`;
+  d.onclick=()=>d.classList.toggle('on');$('#vocab').appendChild(d)});
+
+/* 2D equation builder */
+const TOK=["CO₂","H₂O","light","glucose","O₂","ATP"];
+const MACH=[
+ {id:"P",cls:"",name:"🌿 Chloroplast · Photosynthesis",inn:["CO₂","H₂O","light"],out:["glucose","O₂"]},
+ {id:"R",cls:"r",name:"🔥 Mitochondrion · Cellular respiration",inn:["glucose","O₂"],out:["CO₂","H₂O","ATP"]}
+];
+let selTok=null;
+TOK.forEach(t=>{const b=document.createElement('div');b.className='tok'+(t==='ATP'?' atp':'');b.textContent=t;b.draggable=true;
+  b.onclick=()=>{selTok=(selTok===t?null:t);$$('.tok').forEach(x=>x.classList.toggle('sel',x.textContent===selTok))};
+  b.ondragstart=e=>{e.dataTransfer.setData('text/plain',t)};
+  $('#tokens').appendChild(b)});
+function mkSlot(group){const s=document.createElement('div');s.className='slot';s.dataset.g=group;s.textContent='?';
+  const put=v=>{s.dataset.v=v||'';s.textContent=v||'?';s.classList.toggle('full',!!v);s.classList.remove('ok','bad')};
+  s.onclick=()=>{ if(selTok){put(selTok)} else if(s.dataset.v){put('')} };
+  s.ondragover=e=>e.preventDefault(); s.ondrop=e=>{e.preventDefault();put(e.dataTransfer.getData('text/plain'))};
+  return s}
+MACH.forEach(m=>{
+  const box=document.createElement('div');box.className='machine '+m.cls;box.innerHTML=`<h4>${m.name}</h4>`;
+  const row=document.createElement('div');row.className='eqrow';
+  m.inn.forEach((_,i)=>{if(i)row.insertAdjacentHTML('beforeend','<span class="plus">+</span>');row.appendChild(mkSlot(m.id+'-in'))});
+  row.insertAdjacentHTML('beforeend','<span class="arrow">→</span>');
+  m.out.forEach((_,i)=>{if(i)row.insertAdjacentHTML('beforeend','<span class="plus">+</span>');row.appendChild(mkSlot(m.id+'-out'))});
+  box.appendChild(row);$('#machines').appendChild(box)});
+$('#eqcheck').onclick=()=>{
+  let good=0,total=0;
+  MACH.forEach(m=>['in','out'].forEach(side=>{
+    const slots=$$(`.slot[data-g="${m.id}-${side}"]`),exp=(side==='in'?m.inn:m.out).slice().sort().join('|');
+    const got=slots.map(s=>s.dataset.v||'').sort().join('|');const ok=got===exp;total++;if(ok)good++;
+    slots.forEach(s=>{s.classList.remove('ok','bad');s.classList.add(ok?'ok':'bad')})}));
+  $('#eqscore').textContent=`${good}/${total} groups correct`;
+  $('#cyclebox').style.display=good===total?'block':'none';
+};
+$('#eqreset').onclick=()=>{$$('.slot').forEach(s=>{s.dataset.v='';s.textContent='?';s.className='slot'});$('#eqscore').textContent='';$('#cyclebox').style.display='none';selTok=null;$$('.tok').forEach(x=>x.classList.remove('sel'))};
+
+/* 3 controlled */
+const TA=[
+ ["photosynthesis","A process that makes glucose from light, water and CO₂"],
+ ["chloroplast","The organelle where photosynthesis takes place"],
+ ["chlorophyll","The green pigment that absorbs light energy"],
+ ["mitochondrion","The organelle that releases energy from glucose"],
+ ["cellular respiration","A process that breaks down glucose to release energy"],
+ ["glucose","A simple sugar that stores chemical energy"],
+ ["ATP","The form of energy a cell can use immediately"],
+ ["stomata","Tiny openings in a leaf where gases enter and leave"],
+ ["organelle","A tiny structure with a job inside a cell"],
+ ["carbon dioxide","The gas plants take in for photosynthesis"]
+];
+const defs=shuffle(TA.map(x=>x[1]));
+TA.forEach((x,i)=>{const d=document.createElement('div');d.className='row';
+  d.innerHTML=`<b style="min-width:170px">${i+1}. ${x[0]}</b><select data-a="${x[1]}"><option value="">— choose —</option>${defs.map(df=>`<option>${df}</option>`).join('')}</select>`;
+  $('#ta').appendChild(d)});
+const TB=[
+ ["Chlorophyll ___ light energy.",["absorbs"]],
+ ["Plants ___ light, water and CO₂ into glucose.",["convert"]],
+ ["Photosynthesis takes place in the ___.",["chloroplasts"]],
+ ["Cellular respiration takes place in the ___.",["mitochondria"]],
+ ["CO₂ enters a leaf through tiny openings called ___.",["stomata"]],
+ ["During photosynthesis, a plant ___ oxygen into the air.",["releases"]],
+ ["Glucose is a sugar that ___ chemical energy.",["stores"]],
+ ["The energy form a cell can use right away is ___.",["atp"]],
+ ["The green pigment in leaves is called ___.",["chlorophyll"]],
+ ["The fuel that photosynthesis produces is ___.",["glucose"]]
+];
+TB.forEach((x,i)=>{const d=document.createElement('div');d.className='row';
+  d.innerHTML=`<span>${i+1}. ${x[0].replace('___','<input type="text" data-a="'+x[1].join('|')+'">')}</span>`;$('#tb').appendChild(d)});
+const TC=[
+ ["chloroplast","P"],["mitochondrion","R"],["needs light","P"],["produces glucose","P"],["uses glucose","R"],["uses CO₂","P"],
+ ["produces CO₂","R"],["uses O₂","R"],["produces O₂","P"],["happens in plant cells","B"],["happens in animal cells","R"],["converts energy from one form to another","B"]
+];
+TC.forEach((x,i)=>{const d=document.createElement('div');d.className='row';
+  d.innerHTML=`<b style="min-width:300px;font-weight:500">${i+1}. ${x[0]}</b><select data-a="${x[1]}"><option value="">—</option><option value="P">Photosynthesis</option><option value="R">Respiration</option><option value="B">Both</option></select>`;
+  $('#tc').appendChild(d)});
+const TD=[
+ "Sunlight reaches the leaf and chlorophyll absorbs it.",
+ "Water travels up from the roots and CO₂ enters through the stomata.",
+ "Light energy is used to convert CO₂ and water into glucose.",
+ "Oxygen is released as a by-product.",
+ "Glucose travels to cells that need energy.",
+ "Mitochondria break down the glucose using oxygen.",
+ "The released energy is stored in ATP.",
+ "CO₂ and water leave the cell as waste products."
+];
+shuffle(TD.map((t,i)=>[t,i+1])).forEach(([t,n])=>{const d=document.createElement('div');d.className='seq';
+  d.innerHTML=`<select data-n="${n}"><option value="">#</option>${[1,2,3,4,5,6,7,8].map(k=>`<option>${k}</option>`).join('')}</select><span>${t}</span>`;$('#td').appendChild(d)});
+
+function scoreEls(els,fn){let ok=0;els.forEach(e=>{const g=fn(e);e.classList.remove('ok','bad');e.classList.add(g?'ok':'bad');if(g)ok++});return ok}
+$$('[data-check]').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.check,box=$('#'+id);let ok,n;
+  if(id==='ta'){const s=$$('select',box);n=s.length;ok=scoreEls(s,e=>e.value===e.dataset.a)}
+  else if(id==='tb'){const s=$$('input',box);n=s.length;ok=scoreEls(s,e=>e.dataset.a.split('|').includes(e.value.trim().toLowerCase()))}
+  else if(id==='tc'){const s=$$('select',box);n=s.length;ok=scoreEls(s,e=>e.value===e.dataset.a)}
+  else if(id==='td'){const s=$$('select',box);n=s.length;ok=scoreEls(s,e=>{const k=+e.dataset.n,v=+e.value;return (k<=2)?(v===1||v===2):v===k})}
+  $('#'+id+'-s').textContent=`${ok}/${n}`;
+});
+
+/* 4 mini-lab */
+const dist=$('#dist');
+function rateAt(d){return 60/(1+Math.pow(d/35,2))}
+function updLamp(){const d=+dist.value;$('#dv').textContent=d;const x=230-d*1.9;$('#lamp').setAttribute('transform',`translate(${x},130)`);$('#glow').setAttribute('opacity',(0.15+0.6*(1-d/110)).toFixed(2))}
+dist.addEventListener('input',updLamp);updLamp();
+const bub=[];let acc=0,last=performance.now();
+function frame(t){const dt=(t-last)/1000;last=t;acc+=dt*rateAt(+dist.value)/60*1.4;
+  while(acc>=1){acc-=1;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',2+Math.random()*3);c.setAttribute('fill','#fff');c.setAttribute('stroke','#7aa9c4');
+    const o={el:c,x:272+Math.random()*50,y:190+Math.random()*20};bub.push(o);$('#bubbles').appendChild(c)}
+  for(let i=bub.length-1;i>=0;i--){const b=bub[i];b.y-=dt*55;b.el.setAttribute('cx',b.x);b.el.setAttribute('cy',b.y);if(b.y<96){b.el.remove();bub.splice(i,1)}}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+$('#rec').onclick=()=>{const d=+dist.value;const noise=Math.round((Math.random()-.5)*5);const v=Math.max(0,Math.round(rateAt(d))+noise);
+  const tb=$('#dt tbody');if(tb.children.length>=8)return;const tr=document.createElement('tr');tr.innerHTML=`<td>${d}</td><td>${v}</td>`;tb.appendChild(tr)};
+$('#clr').onclick=()=>{$('#dt tbody').innerHTML=''};
+
+/* 4 E / F */
+const TE=["If the stomata stay closed all day, …","If a plant is kept in the dark for two weeks, …","If a plant cell had no mitochondria, …","If there were no plants on Earth, …","If a leaf had no chlorophyll, …","If the plant does not get enough water, …"];
+TE.forEach((s,i)=>{const d=document.createElement('div');d.style.margin='8px 0';d.innerHTML=`<div>${i+1}. ${s}</div><textarea style="min-height:48px"></textarea>`;$('#te').appendChild(d)});
+const TF2=["Mitochondria make energy from nothing.","Plants don't need mitochondria because they make food by photosynthesis.","Photosynthesis releases carbon dioxide and uses oxygen.","Chloroplasts are found in animal cells.","Cellular respiration only happens at night.","Glucose is the same thing as ATP."];
+TF2.forEach((s,i)=>{const d=document.createElement('div');d.style.margin='8px 0';d.innerHTML=`<div>${i+1}. <i>${s}</i></div><textarea style="min-height:48px" placeholder="Correct version…"></textarea>`;$('#tf2').appendChild(d)});
+
+/* 5 day/night */
+function upd(){const L=+$('#light').value;const ps=L,rs=35;$('#psb').style.width=ps+'%';$('#rsb').style.width=rs+'%';
+  $('#psv').textContent=ps>0?`${ps}%`:'stopped';$('#rsv').textContent=`${rs}% · always running`;
+  let m;
+  if(L===0)m="<b>Night:</b> no light, so no photosynthesis. Respiration keeps going: the plant <u>uses oxygen</u> and releases CO₂. Plants do not 'breathe out oxygen at night'.";
+  else if(L<rs)m="<b>Dim light:</b> photosynthesis is slower than respiration. The plant still uses more oxygen than it makes.";
+  else if(L===rs)m="<b>Break-even:</b> oxygen made equals oxygen used. Nothing net leaves the leaf.";
+  else m="<b>Bright light:</b> photosynthesis is faster than respiration. The plant makes more oxygen and glucose than it uses, so extra oxygen leaves through the stomata.";
+  $('#dnmsg').innerHTML=m}
+$('#light').addEventListener('input',upd);$$('[data-light]').forEach(b=>b.onclick=()=>{$('#light').value=b.dataset.light;upd()});upd();
+
+/* 6 Who said it */
+const Q=[["I need sunlight to do my job.","C"],["I turn glucose and oxygen into ATP.","M"],["I am full of chlorophyll.","C"],["You can find me in plant cells and in animal cells.","M"],["I am an organelle inside the cell.","B"],["Carbon dioxide is one of my products.","M"],["I release oxygen as a product.","C"],["I convert energy from one form into another.","B"],["Without me, a plant could not make its own food.","C"],["Plants need me even at night.","M"]];
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='quote';d.dataset.a=q[1];
+  d.innerHTML=`<span class="qt">${i+1}. “${q[0]}”</span><select><option value="">—</option><option value="C">Chloroplast</option><option value="M">Mitochondrion</option><option value="B">Both</option></select>`;$('#tq').appendChild(d)});
+$('#tqcheck').onclick=()=>{const els=$$('#tq .quote');const ok=scoreEls(els,e=>$('select',e).value===e.dataset.a);$('#tq-s').textContent=`${ok}/${els.length}`};
+
+/* MC component */
+function mc(boxId,data){const box=$('#'+boxId);data.forEach((q,i)=>{const d=document.createElement('div');d.className='mc';d.dataset.a=q.a;
+  d.innerHTML=`<div><b>${i+1}.</b> ${q.q}</div>`+q.o.map((o,k)=>`<label><input type="radio" name="${boxId}${i}" value="${'ABCD'[k]}"> ${'ABCD'[k]}. ${o}</label>`).join('');box.appendChild(d)})}
+const EX=[
+ {q:"Which pair of molecules goes INTO the mitochondria for cellular respiration?",o:["CO₂ and water","Glucose and oxygen","Light and CO₂","ATP and oxygen"],a:"B"},
+ {q:"Why does a plant need mitochondria?",o:["To absorb light","To make oxygen","To release energy from glucose","To take in water"],a:"C"}
+];
+const HW=[
+ {q:"Which organelle contains chlorophyll?",o:["Nucleus","Chloroplast","Mitochondrion","Vacuole"],a:"B"},
+ {q:"What are the products of photosynthesis?",o:["CO₂ and water","ATP and water","Glucose and oxygen","Light and glucose"],a:"C"},
+ {q:"Where does most of cellular respiration take place?",o:["Mitochondria","Chloroplasts","Cell wall","Nucleus"],a:"A"},
+ {q:"Which gas do plants take in for photosynthesis?",o:["Oxygen","Nitrogen","Hydrogen","Carbon dioxide"],a:"D"},
+ {q:"What does ATP do for the cell?",o:["Absorbs light","Provides energy the cell can use right away","Stores water","Copies DNA"],a:"B"},
+ {q:"Which statement is true?",o:["Only animals respire","Only plants photosynthesize and never respire","Plants do both photosynthesis and respiration","Animals do photosynthesis at night"],a:"C"},
+ {q:"What is the role of stomata?",o:["They let gases enter and leave the leaf","They make glucose","They absorb light","They store ATP"],a:"A"},
+ {q:"What can happen to the oxygen released by photosynthesis?",o:["It turns into glucose","It is destroyed","It becomes light","It can be used in respiration"],a:"D"},
+ {q:"What is the original energy source of photosynthesis?",o:["Glucose","Sunlight","ATP","Water"],a:"B"},
+ {q:"Which equation shows cellular respiration?",o:["CO₂ + H₂O + light → glucose + O₂","Glucose → light","Glucose + O₂ → CO₂ + H₂O + ATP","ATP → glucose + CO₂"],a:"C"}
+];
+mc('exitmc',EX);mc('hwmc',HW);
+$$('[data-mc]').forEach(b=>b.onclick=()=>{const id=b.dataset.mc,box=id==='exit'?$('#exitmc'):$('#hwmc');const qs=$$('.mc',box);let ok=0;
+  qs.forEach(q=>{const c=$('input:checked',q);const g=c&&c.value===q.dataset.a;q.classList.remove('ok','bad');q.classList.add(g?'ok':'bad');if(g)ok++});
+  $('#'+id+'-s').textContent=`${ok}/${qs.length}`});
+
+/* confidence */
+for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent=i;b.onclick=()=>{$$('#conf button').forEach(x=>x.classList.remove('primary'));b.classList.add('primary')};$('#conf').appendChild(b)}
+/* word count */
+$('#wr').addEventListener('input',e=>{const n=e.target.value.trim().split(/\s+/).filter(Boolean).length;$('#wc').textContent=n+' words'+(n>=100&&n<=120?' ✓':'')});
+</script>
+</body>
+</html>

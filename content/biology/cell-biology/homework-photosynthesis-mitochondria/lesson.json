@@ -1,0 +1,18 @@
+{
+  "title": "Homework · Photosynthesis & Mitochondria (Grade 7)",
+  "description": "Домашнее задание к уроку: Core (тест и подпись клетки), Plus (рассказ от лица молекулы глюкозы), Challenge (текст о хемосинтезе). Ключ преподавателя в конце.",
+  "type": "homework",
+  "level": "",
+  "levelLabel": "Grade 7",
+  "lang": "en",
+  "exercises": true,
+  "added": "2026-11-15",
+  "tags": [
+    "photosynthesis",
+    "mitochondria",
+    "homework"
+  ],
+  "series": "Photosynthesis & Mitochondria",
+  "order": 20,
+  "entry": "content.md"
+}

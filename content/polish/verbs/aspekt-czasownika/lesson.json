@@ -1,0 +1,15 @@
+{
+  "title": "Aspekt czasownika po polsku",
+  "description": "Вид глагола в польском: niedokonany и dokonany, слова-сигналы, три способа образования пар, «ложные друзья» между языками, практика.",
+  "type": "lesson",
+  "level": "A2",
+  "lang": "pl",
+  "exercises": true,
+  "added": "2026-09-25",
+  "tags": [
+    "aspekt",
+    "czasownik"
+  ],
+  "order": 10,
+  "entry": "index.html"
+}

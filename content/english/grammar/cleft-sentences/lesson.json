@@ -1,0 +1,15 @@
+{
+  "title": "Cleft Sentences: Guide",
+  "description": "It-clefts, wh-clefts та інші моделі (C1) для виділення головного в реченні; таблиця типових помилок.",
+  "type": "notes",
+  "level": "C1",
+  "lang": "uk",
+  "exercises": false,
+  "added": "2026-11-29",
+  "tags": [
+    "cleft sentences",
+    "emphasis"
+  ],
+  "order": 60,
+  "entry": "content.md"
+}

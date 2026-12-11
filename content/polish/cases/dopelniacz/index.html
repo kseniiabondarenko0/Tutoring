@@ -1,0 +1,457 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dopełniacz po polsku</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --paper:#f6f4ee;
+    --paper-alt:#eeeadd;
+    --ink:#23262b;
+    --ink-soft:#5a5c5f;
+    --ink-faint:#8b8d8a;
+    --line:#dcd5c4;
+    --teal:#2b5f6b;
+    --teal-soft:#e2eef0;
+    --teal-line:#bcd6da;
+    --ochre:#a85526;
+    --ochre-soft:#f4e5d5;
+    --ochre-line:#e3c39f;
+    --sage:#4a7550;
+    --sage-soft:#e3ecdf;
+    --sage-line:#c3d6bc;
+    --crimson:#a13a3a;
+    --crimson-soft:#f2dede;
+    --crimson-line:#e0bcbc;
+    --shadow: 0 1px 2px rgba(35,38,43,.06), 0 6px 20px rgba(35,38,43,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#1c1e21; --paper-alt:#252831; --ink:#ece8dd; --ink-soft:#b8b6ad; --ink-faint:#82817c;
+      --line:#3a3d41; --teal:#7fb8c4; --teal-soft:#233238; --teal-line:#365158;
+      --ochre:#e0965d; --ochre-soft:#332821; --ochre-line:#57422d;
+      --sage:#93c299; --sage-soft:#26302a; --sage-line:#3f5140;
+      --crimson:#e08a8a; --crimson-soft:#332326; --crimson-line:#5a3838;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#1c1e21; --paper-alt:#252831; --ink:#ece8dd; --ink-soft:#b8b6ad; --ink-faint:#82817c;
+    --line:#3a3d41; --teal:#7fb8c4; --teal-soft:#233238; --teal-line:#365158;
+    --ochre:#e0965d; --ochre-soft:#332821; --ochre-line:#57422d;
+    --sage:#93c299; --sage-soft:#26302a; --sage-line:#3f5140;
+    --crimson:#e08a8a; --crimson-soft:#332326; --crimson-line:#5a3838;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box;}
+  body{background:var(--paper);color:var(--ink);font-family:'Karla',ui-sans-serif,system-ui,sans-serif;line-height:1.55;padding:0 0 80px;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;text-wrap:balance;margin:0;}
+  h1{font-size:clamp(1.9rem,4vw,2.5rem);font-weight:700;letter-spacing:-.01em;}
+  h2{font-size:1.5rem;font-weight:600;}
+  h3{font-size:1.1rem;font-weight:600;}
+  p{margin:0;}
+
+  header.top{padding:44px 0 28px;border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:.75rem;padding:5px 11px;border-radius:100px;background:var(--paper-alt);border:1px solid var(--line);color:var(--ink-soft);}
+
+  .agenda{margin:28px 0 8px;display:grid;grid-template-columns:repeat(7,1fr);gap:0;}
+  .agenda-item{position:relative;padding:14px 10px 0;border-top:3px solid var(--stop-color,var(--line));font-size:.72rem;color:var(--ink-soft);}
+  .agenda-item b{display:block;font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--ink);margin-bottom:2px;}
+  .agenda-item span.min{color:var(--ink-faint);}
+  @media (max-width:720px){.agenda{grid-template-columns:repeat(4,1fr);row-gap:16px;}}
+
+  section.phase{margin-top:52px;padding-top:26px;border-top:1px solid var(--line);}
+  .phase-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;}
+  .phase-num{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--paper);background:var(--accent,var(--teal));width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+  .phase-meta{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--ink-faint);margin-left:auto;white-space:nowrap;}
+  .phase-goal{color:var(--ink-soft);font-size:.95rem;margin:8px 0 20px;max-width:64ch;}
+
+  .box{background:var(--paper-alt);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);}
+  .box + .box{margin-top:14px;}
+  .callout{border-radius:14px;padding:16px 20px;border:1px solid var(--teal-line);background:var(--teal-soft);margin:18px 0;}
+  .callout.ochre{border-color:var(--ochre-line);background:var(--ochre-soft);}
+  .callout.sage{border-color:var(--sage-line);background:var(--sage-soft);}
+  .callout.crimson{border-color:var(--crimson-line);background:var(--crimson-soft);}
+  .callout h3{margin-bottom:6px;}
+  .callout p + p{margin-top:8px;}
+
+  .g{font-family:'IBM Plex Mono',monospace;font-size:.68rem;padding:2px 7px;border-radius:6px;letter-spacing:.03em;}
+  .g.m{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-line);}
+  .g.f{background:var(--ochre-soft);color:var(--ochre);border:1px solid var(--ochre-line);}
+  .g.n{background:var(--sage-soft);color:var(--sage);border:1px solid var(--sage-line);}
+
+  .tbl-scroll{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line);}
+  table{border-collapse:collapse;width:100%;min-width:560px;background:var(--paper);}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem;}
+  th{font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);background:var(--paper-alt);}
+  tr:last-child td{border-bottom:none;}
+  .pl-word{font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  .arrow{color:var(--ink-faint);padding:0 4px;}
+
+  .alt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0;}
+  .alt-chip{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:6px;}
+  .alt-chip b{color:var(--ochre);font-weight:600;}
+  .alt-chip .ex{margin-left:auto;color:var(--ink-faint);font-size:.78rem;}
+
+  ol.ex-list{margin:14px 0 0;padding-left:0;list-style:none;counter-reset:ex;}
+  ol.ex-list li{counter-increment:ex;padding:10px 0 10px 34px;position:relative;border-bottom:1px dashed var(--line);font-size:.95rem;}
+  ol.ex-list li:last-child{border-bottom:none;}
+  ol.ex-list li::before{content:counter(ex);position:absolute;left:0;top:10px;font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--ink-faint);width:22px;height:22px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .blank{display:inline-block;min-width:90px;border-bottom:1.5px solid var(--ink-faint);margin:0 3px;}
+
+  details.reveal{margin-top:16px;}
+  details.reveal summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--teal);background:var(--teal-soft);border:1px solid var(--teal-line);padding:7px 14px;border-radius:100px;width:fit-content;user-select:none;}
+  details.reveal summary::-webkit-details-marker{display:none;}
+  details.reveal summary::before{content:"▸";transition:transform .15s ease;}
+  details.reveal[open] summary::before{transform:rotate(90deg);}
+  details.reveal .ans{margin-top:12px;padding:14px 18px;background:var(--sage-soft);border:1px solid var(--sage-line);border-radius:10px;font-size:.92rem;}
+  details.reveal .ans p{margin:4px 0;}
+
+  .wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+  .wordbank span{font-family:'IBM Plex Mono',monospace;font-size:.82rem;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 11px;}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);}
+  .card .icon{font-size:1.3rem;margin-bottom:8px;display:block;}
+  .card .pl{font-weight:600;color:var(--ink);}
+  .card .ru{display:block;margin-top:5px;color:var(--ink-soft);font-size:.85rem;}
+
+  .hw-box{background:var(--ochre-soft);border:1px solid var(--ochre-line);border-radius:14px;padding:22px 24px;}
+  .hw-box h3{color:var(--ochre);}
+  .hw-example{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:var(--paper);border:1px solid var(--ochre-line);border-radius:8px;padding:10px 14px;margin-top:10px;}
+
+  .key-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;}
+  .key-grid h3{margin-bottom:8px;font-size:.9rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  .key-grid ol{margin:0 0 20px;padding-left:20px;font-size:.86rem;color:var(--ink);}
+  .key-grid li{margin-bottom:4px;}
+  @media (max-width:640px){.key-grid{grid-template-columns:1fr;}}
+
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);font-size:.78rem;color:var(--ink-faint);font-family:'IBM Plex Mono',monospace;}
+  footer a{color:var(--ink-faint);}
+  @media print{details.reveal{break-inside:avoid;}details.reveal:not([open]) summary::before{content:"";}}
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Konspekt lekcji · Poziom A2 · dla native speakerów rosyjskiego / ukraińskiego</div>
+    <h1>Dopełniacz — kogo? czego? nie ma czego?</h1>
+    <p class="phase-goal" style="margin-top:12px;max-width:62ch;">
+      Trzecia lekcja z cyklu przypadków: Narzędnik → Miejscownik → dziś <b>Dopełniacz</b> — chyba najważniejszy
+      przypadek w polskim, bo pojawia się po przeczeniu, po liczebnikach i w kilkunastu bardzo częstych przyimkach.
+    </p>
+    <div class="tagrow">
+      <span class="tag">⏱ 60 minut</span>
+      <span class="tag">poziom A2</span>
+      <span class="tag">gramatyka + mówienie</span>
+      <span class="tag">1 uczeń / 1-on-1</span>
+      <span class="tag">rozszerzony zestaw ćwiczeń</span>
+    </div>
+
+    <div class="agenda">
+      <div class="agenda-item" style="--stop-color:var(--teal)"><b>1</b>Powtórka<br><span class="min">7 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--teal)"><b>2</b>Prezentacja<br><span class="min">18 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--ochre)"><b>3</b>Ćw. kontrolowane<br><span class="min">14 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--ochre)"><b>4</b>Ćw. częściowe<br><span class="min">11 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--sage)"><b>5</b>Mówienie<br><span class="min">7 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--crimson)"><b>6</b>Praca domowa<br><span class="min">3 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--ink-faint)"><b>7</b>Klucz<br><span class="min">—</span></div>
+    </div>
+  </header>
+
+  <!-- ============ PHASE 1 — WARM-UP ============ -->
+  <section class="phase" style="--accent:var(--teal)">
+    <div class="phase-head">
+      <span class="phase-num">1</span>
+      <h2>Powtórka: trzecia twarz tego samego słowa</h2>
+      <span class="phase-meta">7 min</span>
+    </div>
+    <p class="phase-goal">Cel: przypomnieć Miejscownik i pokazać, że dopełniacz to trzecia „wersja” już znanych słów — most do nowego tematu.</p>
+
+    <div class="box">
+      <p><b>Ustnie:</b> zapytaj ucznia: <i>„O czym / o kim rozmawialiśmy ostatnio?”</i> — oczekiwana odpowiedź z Miejscownikiem (np. „o kocie”, „o mieście”).</p>
+    </div>
+
+    <div class="callout" style="margin-top:16px;">
+      <h3>Mostek gramatyczny</h3>
+      <p>Zobacz, jak jedno słowo zmieniało się już trzy razy:</p>
+      <div class="tbl-scroll" style="margin-top:12px;">
+        <table>
+          <tr><th>Mianownik</th><th>Narzędnik</th><th>Miejscownik</th><th>Dopełniacz (dziś)</th></tr>
+          <tr><td class="pl-word">kot</td><td class="pl-word">kotem</td><td class="pl-word">o kocie</td><td class="pl-word">nie ma kota</td></tr>
+          <tr><td class="pl-word">dom</td><td class="pl-word">domem</td><td class="pl-word">w domu</td><td class="pl-word">nie ma domu</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px;">Pytanie do ucznia: <i>„Czego nie ma w twoim plecaku / w twoim pokoju właśnie teraz?”</i> — pierwsza, intuicyjna próba dopełniacza, jeszcze bez wyjaśniania reguł.</p>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 2 — PRESENTATION ============ -->
+  <section class="phase" style="--accent:var(--teal)">
+    <div class="phase-head">
+      <span class="phase-num">2</span>
+      <h2>Prezentacja: Dopełniacz</h2>
+      <span class="phase-meta">18 min</span>
+    </div>
+    <p class="phase-goal">Cel: uczeń rozumie 4 najważniejsze konteksty użycia dopełniacza i zna końcówki dla liczby pojedynczej oraz mnogiej na bazie częstych słów.</p>
+
+    <div class="box">
+      <h3>Pytania</h3>
+      <p><b>kogo?</b> (о ком/кого) · <b>czego?</b> (о чём/чего) · <b>czyj / czyja / czyje?</b> (przynależność)</p>
+    </div>
+
+    <h3 style="margin-top:26px;">Kiedy używamy? — 5 sytuacji</h3>
+    <div class="alt-grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr));">
+      <div class="alt-chip" style="flex-direction:column;align-items:flex-start;gap:4px;"><b>1. Przeczenie</b><span style="color:var(--ink-soft);font-family:'Karla',sans-serif;">nie mam, nie lubię, nie znam, nie piję, nie rozumiem + D.</span></div>
+      <div class="alt-chip" style="flex-direction:column;align-items:flex-start;gap:4px;"><b>2. Brak / nie ma</b><span style="color:var(--ink-soft);font-family:'Karla',sans-serif;">nie ma / nie było / nie będzie + D.</span></div>
+      <div class="alt-chip" style="flex-direction:column;align-items:flex-start;gap:4px;"><b>3. Liczba i ilość</b><span style="color:var(--ink-soft);font-family:'Karla',sans-serif;">5+, dużo, mało, kilka, trochę, szklanka, kilogram + D.</span></div>
+      <div class="alt-chip" style="flex-direction:column;align-items:flex-start;gap:4px;"><b>4. Przyimki</b><span style="color:var(--ink-soft);font-family:'Karla',sans-serif;">bez, dla, do, od, z, u, obok, podczas + D.</span></div>
+      <div class="alt-chip" style="flex-direction:column;align-items:flex-start;gap:4px;"><b>5. Czasowniki</b><span style="color:var(--ink-soft);font-family:'Karla',sans-serif;">szukać, słuchać, potrzebować, uczyć się, bać się + D.</span></div>
+    </div>
+
+    <div class="callout crimson">
+      <h3>Uwaga — pułapka dla RU/UA</h3>
+      <p>W rosyjskim/ukraińskim przeczenie zwykle <i>nie zmienia</i> przypadka dopełnienia. W polskim — zmienia zawsze:</p>
+      <p style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:.88rem;">Mam <b>telefon</b> (B.) → Nie mam <b>telefonu</b> (D.)<br>Czytam <b>książkę</b> (B.) → Nie czytam <b>książki</b> (D.)</p>
+    </div>
+
+    <h3 style="margin-top:26px;">Końcówki — liczba pojedyncza</h3>
+    <div class="tbl-scroll">
+      <table>
+        <tr><th>Rodzaj</th><th>Wzór</th><th>Przykłady</th></tr>
+        <tr><td><span class="g m">m. żywotny</span></td><td class="pl-word">-a</td><td>kot→kota, pies→psa, brat→brata, ojciec→ojca</td></tr>
+        <tr><td><span class="g m">m. nieżywotny</span></td><td class="pl-word">-u (często)</td><td>dom→domu, telefon→telefonu, sklep→sklepu</td></tr>
+        <tr><td><span class="g m">m. nieżywotny — grupa „-a”</span></td><td class="pl-word">-a (do zapamiętania)</td><td>banan→banana, laptop→laptopa, Kraków→Krakowa, styczeń→stycznia</td></tr>
+        <tr><td><span class="g f">żeński</span></td><td class="pl-word">-y / -i</td><td>szkoła→szkoły, praca→pracy, Polska→Polski, książka→książki</td></tr>
+        <tr><td><span class="g n">nijaki</span></td><td class="pl-word">-a</td><td>miasto→miasta, okno→okna, mieszkanie→mieszkania</td></tr>
+      </table>
+    </div>
+    <p style="color:var(--ink-soft);font-size:.85rem;margin-top:8px;">Grupa „-a do zapamiętania” to bardzo częste w codziennym języku kategorie: miesiące, miasta, waluty, marki, owoce/warzywa, sprzęt elektroniczny. Nie trzeba tłumaczyć reguły uczniowi — wystarczy pokazać wzorce i osłuchać.</p>
+
+    <h3 style="margin-top:26px;">Końcówki — liczba mnoga (łatwiejsze niż się wydaje!)</h3>
+    <div class="tbl-scroll">
+      <table>
+        <tr><th>Rodzaj</th><th>Wzór</th><th>Przykłady</th></tr>
+        <tr><td><span class="g m">męski</span></td><td class="pl-word">-ów (domyślnie)</td><td>kot→kotów, dom→domów, telefon→telefonów</td></tr>
+        <tr><td><span class="g m">męski (miękki temat)</span></td><td class="pl-word">-i / -y</td><td>gość→gości, koń→koni, talerz→talerzy</td></tr>
+        <tr><td><span class="g f">żeński</span></td><td class="pl-word">Ø (bez końcówki)</td><td>szkoła→szkół, praca→prac, kobieta→kobiet, siostra→sióstr</td></tr>
+        <tr><td><span class="g n">nijaki</span></td><td class="pl-word">Ø (bez końcówki)</td><td>miasto→miast, okno→okien, mieszkanie→mieszkań</td></tr>
+      </table>
+    </div>
+
+    <div class="callout sage" style="margin-top:18px;">
+      <h3>Dobra wiadomość</h3>
+      <p>Rodzaj żeński i nijaki w liczbie mnogiej zwykle w ogóle nie mają końcówki — łatwiej niż w liczbie pojedynczej!</p>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 3 — CONTROLLED PRACTICE ============ -->
+  <section class="phase" style="--accent:var(--ochre)">
+    <div class="phase-head">
+      <span class="phase-num">3</span>
+      <h2>Praktyka kontrolowana</h2>
+      <span class="phase-meta">14 min</span>
+    </div>
+    <p class="phase-goal">Cel: automatyzacja końcówek dopełniacza w trzech typach kontekstu — przyimki, liczba pojedyncza, liczba mnoga.</p>
+
+    <div class="box">
+      <h3>A. Wybierz właściwy przyimek: bez / dla / do / od / z / u</h3>
+      <ol class="ex-list">
+        <li>Nie mogę wyjść <span class="blank"></span> parasola — pada deszcz.</li>
+        <li>Ten prezent jest <span class="blank"></span> mojej mamy.</li>
+        <li>Wracam <span class="blank"></span> pracy o siedemnastej.</li>
+        <li>Idę <span class="blank"></span> lekarza jutro rano.</li>
+        <li>Jestem <span class="blank"></span> fryzjera co miesiąc.</li>
+        <li>Ta wiadomość jest <span class="blank"></span> ciebie.</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>1. bez &nbsp; 2. dla &nbsp; 3. z &nbsp; 4. do &nbsp; 5. u &nbsp; 6. od</p></div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>B. Wpisz rzeczownik w dopełniaczu (liczba pojedyncza)</h3>
+      <ol class="ex-list">
+        <li>Nie piję <span class="blank"></span> (kawa) wieczorem.</li>
+        <li>Szukam swojego <span class="blank"></span> (klucz) od rana.</li>
+        <li>Nie mam dzisiaj <span class="blank"></span> (czas).</li>
+        <li>Nie znam tego <span class="blank"></span> (nazwisko).</li>
+        <li>Potrzebuję nowego <span class="blank"></span> (telefon).</li>
+        <li>W lodówce nie ma już <span class="blank"></span> (mleko).</li>
+        <li>Nie lubię <span class="blank"></span> (cebula) w sałatce.</li>
+        <li>Boję się <span class="blank"></span> (pies) sąsiada.</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>1. kawy &nbsp; 2. klucza &nbsp; 3. czasu &nbsp; 4. nazwiska &nbsp; 5. telefonu &nbsp; 6. mleka &nbsp; 7. cebuli &nbsp; 8. psa</p></div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>C. Wpisz rzeczownik w dopełniaczu (liczba mnoga)</h3>
+      <ol class="ex-list">
+        <li>W tym mieście nie ma dobrych <span class="blank"></span> (lekarz).</li>
+        <li>Kupiłam kilogram <span class="blank"></span> (jabłko).</li>
+        <li>Nie mam pięciu <span class="blank"></span> (złoty) przy sobie.</li>
+        <li>W naszej okolicy jest dużo <span class="blank"></span> (szkoła).</li>
+        <li>Ile masz <span class="blank"></span> (kot) w domu?</li>
+        <li>Na przyjęciu było wielu <span class="blank"></span> (gość).</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>1. lekarzy &nbsp; 2. jabłek &nbsp; 3. złotych &nbsp; 4. szkół &nbsp; 5. kotów &nbsp; 6. gości</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 4 — SEMI-CONTROLLED PRACTICE ============ -->
+  <section class="phase" style="--accent:var(--ochre)">
+    <div class="phase-head">
+      <span class="phase-num">4</span>
+      <h2>Praktyka częściowo kontrolowana</h2>
+      <span class="phase-meta">11 min</span>
+    </div>
+    <p class="phase-goal">Cel: samodzielna transformacja zdań (twierdzenie → przeczenie), poprawa błędów oraz łączenie słów z bankiem wyrazów.</p>
+
+    <div class="box">
+      <h3>A. Zamień na przeczenie (zwróć uwagę na zmianę przypadka!)</h3>
+      <ol class="ex-list">
+        <li>Mam brata.</li>
+        <li>Piję kawę rano.</li>
+        <li>Znam tego aktora.</li>
+        <li>Lubię ten serial.</li>
+        <li>Rozumiem to zdanie.</li>
+        <li>Mam czas dzisiaj.</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans">
+          <p>1. Nie mam brata. &nbsp; 2. Nie piję kawy rano. &nbsp; 3. Nie znam tego aktora.</p>
+          <p>4. Nie lubię tego serialu. &nbsp; 5. Nie rozumiem tego zdania. &nbsp; 6. Nie mam czasu dzisiaj.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>B. Popraw błąd w każdym zdaniu</h3>
+      <ol class="ex-list">
+        <li>Nie mam <i>telefon</i>.</li>
+        <li>Szukam <i>klucz</i> od godziny.</li>
+        <li>To jest torba <i>mój brat</i>.</li>
+        <li>W tym sklepie nie ma <i>chleb</i>.</li>
+        <li>Wracam <i>z praca</i> o piątej.</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż poprawne zdania</summary>
+        <div class="ans">
+          <p>1. Nie mam telefonu. &nbsp; 2. Szukam klucza od godziny. &nbsp; 3. To jest torba mojego brata.</p>
+          <p>4. W tym sklepie nie ma chleba. &nbsp; 5. Wracam z pracy o piątej.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>C. Bank słów: uzupełnij zdania właściwym wyrazem z banku (odmień, jeśli trzeba)</h3>
+      <div class="wordbank">
+        <span>pieniędzy</span><span>soli</span><span>parasola</span><span>cukru</span><span>chwili</span><span>internetu</span>
+      </div>
+      <ol class="ex-list">
+        <li>Dodaj szczyptę <span class="blank"></span> do zupy.</li>
+        <li>Nie mam teraz <span class="blank"></span> — jestem bardzo zajęty.</li>
+        <li>Nie wychodź bez <span class="blank"></span>, będzie padać.</li>
+        <li>Nie mam przy sobie <span class="blank"></span> na bilet.</li>
+        <li>Kawa bez <span class="blank"></span>, proszę.</li>
+        <li>Nie ma tu zasięgu ani <span class="blank"></span>.</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>1. soli &nbsp; 2. chwili &nbsp; 3. parasola &nbsp; 4. pieniędzy &nbsp; 5. cukru &nbsp; 6. internetu</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 5 — SPEAKING ============ -->
+  <section class="phase" style="--accent:var(--sage)">
+    <div class="phase-head">
+      <span class="phase-num">5</span>
+      <h2>Mówienie: swobodna produkcja</h2>
+      <span class="phase-meta">7 min</span>
+    </div>
+    <p class="phase-goal">Cel: użycie dopełniacza spontanicznie, w prawdziwych odpowiedziach o życiu ucznia.</p>
+
+    <div class="cards">
+      <div class="card"><span class="icon">🎒</span><span class="pl">Czego nie masz dzisiaj w torbie/plecaku?</span><span class="ru">nie mam + D.</span></div>
+      <div class="card"><span class="icon">☕</span><span class="pl">Bez czego nie wyobrażasz sobie poranka?</span><span class="ru">bez + D.</span></div>
+      <div class="card"><span class="icon">🛒</span><span class="pl">Czego brakuje w twojej lodówce?</span><span class="ru">brakuje + D.</span></div>
+      <div class="card"><span class="icon">👨‍👩‍👧</span><span class="pl">Dla kogo kupujesz prezenty najczęściej?</span><span class="ru">dla + D.</span></div>
+      <div class="card"><span class="icon">😨</span><span class="pl">Czego się boisz?</span><span class="ru">bać się + D.</span></div>
+      <div class="card"><span class="icon">🔍</span><span class="pl">Czego ostatnio długo szukałeś/aś?</span><span class="ru">szukać + D.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 6 — HOMEWORK ============ -->
+  <section class="phase" style="--accent:var(--crimson)">
+    <div class="phase-head">
+      <span class="phase-num">6</span>
+      <h2>Praca domowa</h2>
+      <span class="phase-meta">3 min na zadanie</span>
+    </div>
+
+    <div class="hw-box">
+      <h3>ДЗ</h3>
+      <p>Ułóż <b>10 zdań</b> z dopełniaczem: 5 zdań z przeczeniem (nie mam / nie lubię / nie znam…) i 5 zdań z przyimkiem (bez / dla / do / od / z / u).<br>
+      W każdym zdaniu użyj konstrukcji <b>przymiotnik + rzeczownik</b> w dopełniaczu (tak jak w poprzednich zadaniach domowych).</p>
+      <div class="hw-example">
+        Nie mam nowego telefonu.<br>
+        Szukam dobrego lekarza.<br>
+        Ten prezent jest dla mojej starszej siostry.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 7 — ANSWER KEY ============ -->
+  <section class="phase" style="--accent:var(--ink-faint)">
+    <div class="phase-head">
+      <span class="phase-num">7</span>
+      <h2>Klucz odpowiedzi (do wydruku)</h2>
+      <span class="phase-meta">materiał dla nauczyciela</span>
+    </div>
+
+    <div class="key-grid">
+      <div>
+        <h3>Ćw. 3A — przyimki</h3>
+        <ol><li>bez</li><li>dla</li><li>z</li><li>do</li><li>u</li><li>od</li></ol>
+        <h3>Ćw. 3B — l. pojedyncza</h3>
+        <ol><li>kawy</li><li>klucza</li><li>czasu</li><li>nazwiska</li><li>telefonu</li><li>mleka</li><li>cebuli</li><li>psa</li></ol>
+        <h3>Ćw. 3C — l. mnoga</h3>
+        <ol><li>lekarzy</li><li>jabłek</li><li>złotych</li><li>szkół</li><li>kotów</li><li>gości</li></ol>
+      </div>
+      <div>
+        <h3>Ćw. 4A — przeczenia</h3>
+        <ol>
+          <li>Nie mam brata.</li><li>Nie piję kawy rano.</li><li>Nie znam tego aktora.</li>
+          <li>Nie lubię tego serialu.</li><li>Nie rozumiem tego zdania.</li><li>Nie mam czasu dzisiaj.</li>
+        </ol>
+        <h3>Ćw. 4B — poprawki</h3>
+        <ol>
+          <li>Nie mam telefonu.</li><li>Szukam klucza od godziny.</li><li>To jest torba mojego brata.</li>
+          <li>W tym sklepie nie ma chleba.</li><li>Wracam z pracy o piątej.</li>
+        </ol>
+        <h3>Ćw. 4C — bank słów</h3>
+        <ol><li>soli</li><li>chwili</li><li>parasola</li><li>pieniędzy</li><li>cukru</li><li>internetu</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Dopełniacz · A2 · 60 min — trzecia lekcja z cyklu przypadków (Narzędnik → Miejscownik → Dopełniacz)<br>
+    Reguły i słownictwo zweryfikowane na podstawie otwartych materiałów: courseofpolish.com, open.books4languages.com (Polish A2 Grammar), polskinawynos.com.
+  </footer>
+
+</div>
+
+</body></html>

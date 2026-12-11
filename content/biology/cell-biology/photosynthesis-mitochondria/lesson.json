@@ -1,0 +1,18 @@
+{
+  "title": "Photosynthesis ⇄ Mitochondria · Grade 7 · 60 min",
+  "description": "Урок биологии на английском (CLIL), 60 минут: хлоропласты и митохондрии, интерактивная клетка, карточки, Equation Builder, практика, Final Boss, exit ticket.",
+  "type": "lesson",
+  "level": "C1",
+  "levelLabel": "C1+ · Grade 7",
+  "lang": "en",
+  "exercises": true,
+  "added": "2026-11-15",
+  "tags": [
+    "photosynthesis",
+    "mitochondria",
+    "CLIL"
+  ],
+  "series": "Photosynthesis & Mitochondria",
+  "order": 10,
+  "entry": "index.html"
+}

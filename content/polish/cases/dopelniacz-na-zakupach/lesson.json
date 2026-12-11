@@ -1,0 +1,17 @@
+{
+  "title": "Dopełniacz na zakupach",
+  "description": "Четвёртый урок цикла: Dopełniacz закрепляется на теме еды и покупок — лексика, меры и упаковки, фразы в магазине, диалог на рынке.",
+  "type": "lesson",
+  "level": "A2",
+  "lang": "pl",
+  "exercises": true,
+  "added": "2026-09-18",
+  "tags": [
+    "dopełniacz",
+    "zakupy",
+    "słownictwo"
+  ],
+  "series": "Cykl przypadków",
+  "order": 30,
+  "entry": "index.html"
+}

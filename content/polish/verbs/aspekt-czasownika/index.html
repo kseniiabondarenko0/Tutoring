@@ -1,0 +1,435 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Aspekt czasownika po polsku</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --paper:#f6f4ee; --paper-alt:#eeeadd; --ink:#23262b; --ink-soft:#5a5c5f; --ink-faint:#8b8d8a;
+    --line:#dcd5c4; --teal:#2b5f6b; --teal-soft:#e2eef0; --teal-line:#bcd6da;
+    --ochre:#a85526; --ochre-soft:#f4e5d5; --ochre-line:#e3c39f;
+    --sage:#4a7550; --sage-soft:#e3ecdf; --sage-line:#c3d6bc;
+    --crimson:#a13a3a; --crimson-soft:#f2dede; --crimson-line:#e0bcbc;
+    --shadow: 0 1px 2px rgba(35,38,43,.06), 0 6px 20px rgba(35,38,43,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#1c1e21; --paper-alt:#252831; --ink:#ece8dd; --ink-soft:#b8b6ad; --ink-faint:#82817c;
+      --line:#3a3d41; --teal:#7fb8c4; --teal-soft:#233238; --teal-line:#365158;
+      --ochre:#e0965d; --ochre-soft:#332821; --ochre-line:#57422d;
+      --sage:#93c299; --sage-soft:#26302a; --sage-line:#3f5140;
+      --crimson:#e08a8a; --crimson-soft:#332326; --crimson-line:#5a3838;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#1c1e21; --paper-alt:#252831; --ink:#ece8dd; --ink-soft:#b8b6ad; --ink-faint:#82817c;
+    --line:#3a3d41; --teal:#7fb8c4; --teal-soft:#233238; --teal-line:#365158;
+    --ochre:#e0965d; --ochre-soft:#332821; --ochre-line:#57422d;
+    --sage:#93c299; --sage-soft:#26302a; --sage-line:#3f5140;
+    --crimson:#e08a8a; --crimson-soft:#332326; --crimson-line:#5a3838;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box;}
+  body{background:var(--paper);color:var(--ink);font-family:'Karla',ui-sans-serif,system-ui,sans-serif;line-height:1.55;padding:0 0 80px;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;text-wrap:balance;margin:0;}
+  h1{font-size:clamp(1.9rem,4vw,2.5rem);font-weight:700;letter-spacing:-.01em;}
+  h2{font-size:1.5rem;font-weight:600;}
+  h3{font-size:1.1rem;font-weight:600;}
+  p{margin:0;}
+
+  header.top{padding:44px 0 28px;border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:.75rem;padding:5px 11px;border-radius:100px;background:var(--paper-alt);border:1px solid var(--line);color:var(--ink-soft);}
+
+  .agenda{margin:28px 0 8px;display:grid;grid-template-columns:repeat(7,1fr);gap:0;}
+  .agenda-item{position:relative;padding:14px 10px 0;border-top:3px solid var(--stop-color,var(--line));font-size:.72rem;color:var(--ink-soft);}
+  .agenda-item b{display:block;font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--ink);margin-bottom:2px;}
+  .agenda-item span.min{color:var(--ink-faint);}
+  @media (max-width:720px){.agenda{grid-template-columns:repeat(4,1fr);row-gap:16px;}}
+
+  section.phase{margin-top:52px;padding-top:26px;border-top:1px solid var(--line);}
+  .phase-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;}
+  .phase-num{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--paper);background:var(--accent,var(--teal));width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+  .phase-meta{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--ink-faint);margin-left:auto;white-space:nowrap;}
+  .phase-goal{color:var(--ink-soft);font-size:.95rem;margin:8px 0 20px;max-width:64ch;}
+
+  .box{background:var(--paper-alt);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);}
+  .box + .box{margin-top:14px;}
+  .callout{border-radius:14px;padding:16px 20px;border:1px solid var(--teal-line);background:var(--teal-soft);margin:18px 0;}
+  .callout.ochre{border-color:var(--ochre-line);background:var(--ochre-soft);}
+  .callout.sage{border-color:var(--sage-line);background:var(--sage-soft);}
+  .callout.crimson{border-color:var(--crimson-line);background:var(--crimson-soft);}
+  .callout h3{margin-bottom:6px;}
+  .callout p + p{margin-top:8px;}
+
+  .g{font-family:'IBM Plex Mono',monospace;font-size:.68rem;padding:2px 7px;border-radius:6px;letter-spacing:.03em;}
+  .g.ndk{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-line);}
+  .g.dk{background:var(--ochre-soft);color:var(--ochre);border:1px solid var(--ochre-line);}
+
+  .tbl-scroll{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line);}
+  table{border-collapse:collapse;width:100%;min-width:560px;background:var(--paper);}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem;}
+  th{font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);background:var(--paper-alt);}
+  tr:last-child td{border-bottom:none;}
+  .pl-word{font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  .arrow{color:var(--ink-faint);padding:0 4px;}
+
+  .alt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0;}
+  .alt-chip{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:6px;}
+  .alt-chip b{color:var(--ochre);font-weight:600;}
+  .alt-chip .ex{margin-left:auto;color:var(--ink-faint);font-size:.78rem;}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+  @media (max-width:640px){.split{grid-template-columns:1fr;}}
+  .split-card{border-radius:12px;padding:16px 18px;border:1px solid var(--line);background:var(--paper);}
+  .split-card.ndk{border-color:var(--teal-line);}
+  .split-card.dk{border-color:var(--ochre-line);}
+  .split-card h4{font-family:'Fraunces',serif;font-weight:600;font-size:1rem;margin:0 0 8px;}
+  .split-card.ndk h4{color:var(--teal);}
+  .split-card.dk h4{color:var(--ochre);}
+  .split-card p{font-size:.88rem;color:var(--ink-soft);margin-top:6px;}
+
+  ol.ex-list{margin:14px 0 0;padding-left:0;list-style:none;counter-reset:ex;}
+  ol.ex-list li{counter-increment:ex;padding:10px 0 10px 34px;position:relative;border-bottom:1px dashed var(--line);font-size:.95rem;}
+  ol.ex-list li:last-child{border-bottom:none;}
+  ol.ex-list li::before{content:counter(ex);position:absolute;left:0;top:10px;font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--ink-faint);width:22px;height:22px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .blank{display:inline-block;min-width:90px;border-bottom:1.5px solid var(--ink-faint);margin:0 3px;}
+
+  details.reveal{margin-top:16px;}
+  details.reveal summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--teal);background:var(--teal-soft);border:1px solid var(--teal-line);padding:7px 14px;border-radius:100px;width:fit-content;user-select:none;}
+  details.reveal summary::-webkit-details-marker{display:none;}
+  details.reveal summary::before{content:"▸";transition:transform .15s ease;}
+  details.reveal[open] summary::before{transform:rotate(90deg);}
+  details.reveal .ans{margin-top:12px;padding:14px 18px;background:var(--sage-soft);border:1px solid var(--sage-line);border-radius:10px;font-size:.92rem;}
+  details.reveal .ans p{margin:4px 0;}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);}
+  .card .icon{font-size:1.3rem;margin-bottom:8px;display:block;}
+  .card .pl{font-weight:600;color:var(--ink);}
+  .card .ru{display:block;margin-top:5px;color:var(--ink-soft);font-size:.85rem;}
+
+  .hw-box{background:var(--ochre-soft);border:1px solid var(--ochre-line);border-radius:14px;padding:22px 24px;}
+  .hw-box h3{color:var(--ochre);}
+  .hw-example{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:var(--paper);border:1px solid var(--ochre-line);border-radius:8px;padding:10px 14px;margin-top:10px;}
+
+  .key-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;}
+  .key-grid h3{margin-bottom:8px;font-size:.9rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  .key-grid ol{margin:0 0 20px;padding-left:20px;font-size:.86rem;color:var(--ink);}
+  .key-grid li{margin-bottom:4px;}
+  @media (max-width:640px){.key-grid{grid-template-columns:1fr;}}
+
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);font-size:.78rem;color:var(--ink-faint);font-family:'IBM Plex Mono',monospace;}
+  @media print{details.reveal{break-inside:avoid;}details.reveal:not([open]) summary::before{content:"";}}
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Konspekt lekcji · Poziom A2 · dla native speakerów rosyjskiego / ukraińskiego</div>
+    <h1>Aspekt czasownika — dwa portrety jednej czynności</h1>
+    <p class="phase-goal" style="margin-top:12px;max-width:62ch;">
+      Temat „na stronie” od cyklu przypadków — ale nie od zera: pojęcie aspektu (вид) znasz już
+      świetnie z rosyjskiego/ukraińskiego. Dziś przekładamy tę intuicję na polskie czasowniki —
+      i sprawdzamy, gdzie ta intuicja pomaga, a gdzie zaskakuje.
+    </p>
+    <div class="tagrow">
+      <span class="tag">⏱ 60 minut</span>
+      <span class="tag">poziom A2</span>
+      <span class="tag">gramatyka: aspekt czasownika</span>
+      <span class="tag">1 uczeń / 1-on-1</span>
+    </div>
+
+    <div class="agenda">
+      <div class="agenda-item" style="--stop-color:var(--teal)"><b>1</b>Powtórka<br><span class="min">7 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--teal)"><b>2</b>Prezentacja<br><span class="min">18 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--ochre)"><b>3</b>Ćw. kontrolowane<br><span class="min">14 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--ochre)"><b>4</b>Ćw. częściowe<br><span class="min">11 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--sage)"><b>5</b>Mówienie<br><span class="min">7 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--crimson)"><b>6</b>Praca domowa<br><span class="min">3 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--ink-faint)"><b>7</b>Klucz<br><span class="min">—</span></div>
+    </div>
+  </header>
+
+  <!-- ============ PHASE 1 — WARM-UP ============ -->
+  <section class="phase" style="--accent:var(--teal)">
+    <div class="phase-head">
+      <span class="phase-num">1</span>
+      <h2>Powtórka: to pojęcie już znasz</h2>
+      <span class="phase-meta">7 min</span>
+    </div>
+    <p class="phase-goal">Cel: pokazać, że aspekt to nie nowa koncepcja, tylko znany mechanizm w nowym języku — obniżyć próg wejścia.</p>
+
+    <div class="box">
+      <p><b>Pytanie do ucznia:</b> <i>„W rosyjskim/ukraińskim czasownik «robić» ma dwie formy: делать/сделать, робити/зробити. Czym się różnią?”</i></p>
+      <p style="margin-top:8px;">Uczeń prawdopodobnie sam sformułuje odpowiedź: jedna forma = proces/powtarzalność, druga = wynik/jednorazowość. To dokładnie to samo, co za chwilę nazwiemy po polsku: <b>niedokonany</b> i <b>dokonany</b>.</p>
+    </div>
+
+    <div class="callout" style="margin-top:16px;">
+      <h3>Zgadnij, zanim powiem</h3>
+      <p>Spróbuj odgadnąć polskie odpowiedniki (nie musisz znać — spróbuj po brzmieniu/skojarzeniu):</p>
+      <p style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:.88rem;">пис<u>а</u>ть / нап<u>и</u>сать → pisać / ?<br>чит<u>а</u>ть / прочит<u>а</u>ть → czytać / ?</p>
+      <p style="margin-top:8px;">(Odpowiedzi pojawią się w prezentacji — to naturalny most do tematu.)</p>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 2 — PRESENTATION ============ -->
+  <section class="phase" style="--accent:var(--teal)">
+    <div class="phase-head">
+      <span class="phase-num">2</span>
+      <h2>Prezentacja: aspekt niedokonany i dokonany</h2>
+      <span class="phase-meta">18 min</span>
+    </div>
+    <p class="phase-goal">Cel: uczeń rozumie różnicę znaczeniową, rozpoznaje 3 wzorce tworzenia par aspektowych i wie, dlaczego forma dokonana nie ma czasu teraźniejszego.</p>
+
+    <div class="split">
+      <div class="split-card ndk">
+        <h4>Niedokonany <span class="g ndk">film</span></h4>
+        <p>Proces, powtarzalność, czynność bez wyniku/końca. Odpowiada na pytanie: <b>co robić?</b></p>
+        <p>Ma 3 czasy: przeszły, teraźniejszy, przyszły złożony (będę robić).</p>
+      </div>
+      <div class="split-card dk">
+        <h4>Dokonany <span class="g dk">zdjęcie</span></h4>
+        <p>Jednorazowa czynność z wynikiem, zakończona. Odpowiada na pytanie: <b>co zrobić?</b></p>
+        <p>Ma tylko 2 czasy: przeszły i przyszły prosty (zrobię). Brak teraźniejszego!</p>
+      </div>
+    </div>
+
+    <div class="callout crimson">
+      <h3>Pułapka: „robię” czy „zrobię”?</h3>
+      <p>Forma dokonana odmieniona „jak teraźniejszy” w rzeczywistości oznacza <b>przyszłość</b>:</p>
+      <p style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:.88rem;">robię = ja teraz robię (proces) &nbsp;|&nbsp; zrobię = ja to zrobię (przyszłość, jednorazowo)</p>
+      <p style="margin-top:8px;">To jedna z najczęstszych pomyłek u uczniów rosyjsko/ukraińskojęzycznych — w waszych językach mechanizm jest identyczny, ale forma bywa myląca, bo wygląda „krótko”, jakby to było teraz.</p>
+    </div>
+
+    <h3 style="margin-top:26px;">Kiedy który aspekt? — słowa-sygnały</h3>
+    <div class="tbl-scroll">
+      <table>
+        <tr><th>Niedokonany</th><th>Dokonany</th></tr>
+        <tr><td>zawsze, często, zwykle, codziennie, teraz, przez godzinę</td><td>wczoraj, nagle, w końcu, raz, już, w tym momencie</td></tr>
+      </table>
+    </div>
+
+    <h3 style="margin-top:26px;">3 sposoby tworzenia par aspektowych</h3>
+    <div class="alt-grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr));">
+      <div class="alt-chip" style="flex-direction:column;align-items:flex-start;gap:4px;"><b>1. Prefiks</b><span style="color:var(--ink-soft);font-family:'Karla',sans-serif;">pisać→napisać, czytać→przeczytać, robić→zrobić, gotować→ugotować</span></div>
+      <div class="alt-chip" style="flex-direction:column;align-items:flex-start;gap:4px;"><b>2. Zmiana w rdzeniu</b><span style="color:var(--ink-soft);font-family:'Karla',sans-serif;">kupować→kupić, wstawać→wstać, zapominać→zapomnieć</span></div>
+      <div class="alt-chip" style="flex-direction:column;align-items:flex-start;gap:4px;"><b>3. Inny rdzeń (suplecja)</b><span style="color:var(--ink-soft);font-family:'Karla',sans-serif;">mówić→powiedzieć, brać→wziąć, widzieć→zobaczyć, oglądać→obejrzeć</span></div>
+    </div>
+
+    <div class="callout ochre" style="margin-top:18px;">
+      <h3>Fałszywi przyjaciele między językami</h3>
+      <p>Mechanizm ten sam, ale konkretne pary czasem „nie pasują” do rosyjskiego/ukraińskiego wzorca:</p>
+      <p style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:.85rem;">
+        смотреть/посмотреть (prefiks) → oglądać/obejrzeć (<b>inny rdzeń!</b>)<br>
+        говорить/сказать (inny rdzeń) → mówić/powiedzieć (<b>też inny rdzeń — tu się zgadza</b>)<br>
+        писать/написать (prefiks) → pisać/napisać (<b>prefiks — też pasuje</b>)
+      </p>
+      <p style="margin-top:8px;">Wniosek: intuicja co do <i>istnienia</i> aspektu przenosi się 1:1, ale konkretną parę trzeba zapamiętać osobno dla każdego czasownika.</p>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 3 — CONTROLLED PRACTICE ============ -->
+  <section class="phase" style="--accent:var(--ochre)">
+    <div class="phase-head">
+      <span class="phase-num">3</span>
+      <h2>Praktyka kontrolowana</h2>
+      <span class="phase-meta">14 min</span>
+    </div>
+    <p class="phase-goal">Cel: rozpoznawanie aspektu po kontekście i automatyzacja wyboru formy.</p>
+
+    <div class="box">
+      <h3>A. Wybierz właściwą formę</h3>
+      <ol class="ex-list">
+        <li>Codziennie <span class="blank"></span> (piszę / napiszę) e-maile do klientów.</li>
+        <li>Wczoraj wieczorem <span class="blank"></span> (czytałam / przeczytałam) całą książkę.</li>
+        <li>Zawsze <span class="blank"></span> (robię / zrobię) śniadanie o siódmej.</li>
+        <li>W końcu <span class="blank"></span> (kupowałem / kupiłem) nowy telefon.</li>
+        <li>Jutro <span class="blank"></span> (będę oglądać / obejrzę) cały film jednym ciągiem.</li>
+        <li>Teraz <span class="blank"></span> (gotuję / ugotuję) obiad — jeszcze nie jest gotowy.</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>1. piszę &nbsp; 2. przeczytałam &nbsp; 3. robię &nbsp; 4. kupiłem &nbsp; 5. obejrzę &nbsp; 6. gotuję</p></div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>B. Wpisz właściwą formę czasownika z pary w nawiasie</h3>
+      <ol class="ex-list">
+        <li>Zwykle <span class="blank"></span> (pić/wypić) kawę rano.</li>
+        <li>Nagle ktoś <span class="blank"></span> (dzwonić/zadzwonić) do drzwi.</li>
+        <li>Przez godzinę <span class="blank"></span> (sprzątać/posprzątać) mieszkanie, ale jeszcze nie skończyłam.</li>
+        <li>W końcu <span class="blank"></span> (sprzątać/posprzątać) cały dom.</li>
+        <li>Często <span class="blank"></span> (brać/wziąć) taksówkę do pracy.</li>
+        <li>Raz <span class="blank"></span> (widzieć/zobaczyć) prawdziwego wilka w lesie.</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>1. piję &nbsp; 2. zadzwonił &nbsp; 3. sprzątałam &nbsp; 4. posprzątałam &nbsp; 5. biorę &nbsp; 6. zobaczyłem/-am</p></div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>C. Połącz czasownik z pasującym słowem-sygnałem</h3>
+      <div class="tbl-scroll">
+        <table>
+          <tr><th>Czasownik</th><th>Słowo-sygnał</th></tr>
+          <tr><td>zjadłam</td><td>a) codziennie</td></tr>
+          <tr><td>jem</td><td>b) w końcu</td></tr>
+          <tr><td>napiszę</td><td>c) jutro</td></tr>
+          <tr><td>piszę</td><td>d) teraz</td></tr>
+        </table>
+      </div>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>zjadłam → b &nbsp; jem → a &nbsp; napiszę → c &nbsp; piszę → d</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 4 — SEMI-CONTROLLED PRACTICE ============ -->
+  <section class="phase" style="--accent:var(--ochre)">
+    <div class="phase-head">
+      <span class="phase-num">4</span>
+      <h2>Praktyka częściowo kontrolowana</h2>
+      <span class="phase-meta">11 min</span>
+    </div>
+    <p class="phase-goal">Cel: samodzielna transformacja i rozpoznawanie pułapki „robię/zrobię” w kontekście.</p>
+
+    <div class="box">
+      <h3>A. Zamień czynność powtarzalną na jednorazową, zakończoną</h3>
+      <ol class="ex-list">
+        <li>Codziennie czytam gazetę. → Wczoraj ____________________________</li>
+        <li>Zawsze piszę do niej SMS-y. → Wczoraj ____________________________</li>
+        <li>Często gotuję zupę. → W niedzielę ____________________________</li>
+        <li>Zwykle biorę parasol. → Dzisiaj rano ____________________________</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż przykładowe odpowiedzi</summary>
+        <div class="ans">
+          <p>1. Wczoraj przeczytałam gazetę. &nbsp; 2. Wczoraj napisałam do niej SMS-a.</p>
+          <p>3. W niedzielę ugotowałam zupę. &nbsp; 4. Dzisiaj rano wzięłam parasol.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>B. Popraw błąd (zła forma / zły aspekt)</h3>
+      <ol class="ex-list">
+        <li>Jutro <i>robię</i> zadanie domowe i idę spać.</li>
+        <li>Codziennie <i>zjadam</i> śniadanie o ósmej.</li>
+        <li>Teraz <i>napiszę</i> list — widzisz, siedzę przy biurku.</li>
+        <li>Wczoraj cały wieczór <i>obejrzałam</i> serial (bez końca, długo).</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż poprawne zdania</summary>
+        <div class="ans">
+          <p>1. Jutro zrobię zadanie domowe i idę spać.</p>
+          <p>2. Codziennie jem śniadanie o ósmej.</p>
+          <p>3. Teraz piszę list — widzisz, siedzę przy biurku.</p>
+          <p>4. Wczoraj cały wieczór oglądałam serial.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>C. „Robię” czy „zrobię”? — dokończ zdania</h3>
+      <ol class="ex-list">
+        <li>Zaraz ____________ (zrobić) kawę, chcesz też?</li>
+        <li>Patrz, właśnie ____________ (robić) kawę — jeszcze się parzy.</li>
+        <li>Codziennie ____________ (robić) rano jogę.</li>
+        <li>Obiecuję, że ____________ (zrobić) to zadanie do jutra.</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>1. zrobię &nbsp; 2. robię &nbsp; 3. robię &nbsp; 4. zrobię</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 5 — SPEAKING ============ -->
+  <section class="phase" style="--accent:var(--sage)">
+    <div class="phase-head">
+      <span class="phase-num">5</span>
+      <h2>Mówienie: „Mój wczorajszy dzień”</h2>
+      <span class="phase-meta">7 min</span>
+    </div>
+    <p class="phase-goal">Cel: naturalne przełączanie się między aspektami w opowiadaniu — tło (niedokonany) i kluczowe wydarzenia (dokonany), tak jak robi to native speaker.</p>
+
+    <div class="cards">
+      <div class="card"><span class="icon">🌅</span><span class="pl">Co zwykle robisz rano? (tło — niedokonany)</span><span class="ru">codziennie, zawsze, zwykle</span></div>
+      <div class="card"><span class="icon">📖</span><span class="pl">Opowiedz o wczorajszym dniu — co się wydarzyło? (dokonany)</span><span class="ru">w końcu, nagle, potem</span></div>
+      <div class="card"><span class="icon">🎬</span><span class="pl">Opisz scenę: co robiłeś/aś, gdy nagle coś się stało?</span><span class="ru">tło (ndk) + przerwanie (dk)</span></div>
+      <div class="card"><span class="icon">📅</span><span class="pl">Co zrobisz jutro? A co będziesz robić przez cały dzień?</span><span class="ru">przyszły prosty vs złożony</span></div>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 6 — HOMEWORK ============ -->
+  <section class="phase" style="--accent:var(--crimson)">
+    <div class="phase-head">
+      <span class="phase-num">6</span>
+      <h2>Praca domowa</h2>
+      <span class="phase-meta">3 min na zadanie</span>
+    </div>
+
+    <div class="hw-box">
+      <h3>ДЗ</h3>
+      <p>Napisz krótkie opowiadanie „Mój wczorajszy dzień” (<b>8–10 zdań</b>). Użyj minimum <b>4 czasowników niedokonanych</b> (tło, powtarzalność) i minimum <b>4 czasowników dokonanych</b> (konkretne, zakończone wydarzenia). Podkreśl w tekście wszystkie czasowniki dokonane.</p>
+      <div class="hw-example">
+        Wczoraj rano piłam kawę i czytałam wiadomości (tło).<br>
+        Nagle zadzwonił telefon — to była moja siostra (wydarzenie).<br>
+        Rozmawiałyśmy przez pół godziny, a potem w końcu wstałam i zrobiłam śniadanie.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 7 — ANSWER KEY ============ -->
+  <section class="phase" style="--accent:var(--ink-faint)">
+    <div class="phase-head">
+      <span class="phase-num">7</span>
+      <h2>Klucz odpowiedzi (do wydruku)</h2>
+      <span class="phase-meta">materiał dla nauczyciela</span>
+    </div>
+
+    <div class="key-grid">
+      <div>
+        <h3>Ćw. 3A</h3>
+        <ol><li>piszę</li><li>przeczytałam</li><li>robię</li><li>kupiłem</li><li>obejrzę</li><li>gotuję</li></ol>
+        <h3>Ćw. 3B</h3>
+        <ol><li>piję</li><li>zadzwonił</li><li>sprzątałam</li><li>posprzątałam</li><li>biorę</li><li>zobaczyłem/-am</li></ol>
+        <h3>Ćw. 3C</h3>
+        <ol><li>zjadłam → b</li><li>jem → a</li><li>napiszę → c</li><li>piszę → d</li></ol>
+      </div>
+      <div>
+        <h3>Ćw. 4A (przykłady)</h3>
+        <ol>
+          <li>Wczoraj przeczytałam gazetę.</li>
+          <li>Wczoraj napisałam do niej SMS-a.</li>
+          <li>W niedzielę ugotowałam zupę.</li>
+          <li>Dzisiaj rano wzięłam parasol.</li>
+        </ol>
+        <h3>Ćw. 4B</h3>
+        <ol>
+          <li>Jutro zrobię zadanie domowe i idę spać.</li>
+          <li>Codziennie jem śniadanie o ósmej.</li>
+          <li>Teraz piszę list.</li>
+          <li>Wczoraj cały wieczór oglądałam serial.</li>
+        </ol>
+        <h3>Ćw. 4C</h3>
+        <ol><li>zrobię</li><li>robię</li><li>robię</li><li>zrobię</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Aspekt czasownika · A2 · 60 min — temat „na stronie” od cyklu przypadków<br>
+    Materiały zweryfikowane m.in. na podstawie verbpal.com, comfenglish.com i mamadu.pl (aspekt dokonany/niedokonany).
+  </footer>
+
+</div>
+
+</body></html>

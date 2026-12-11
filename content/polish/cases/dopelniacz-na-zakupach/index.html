@@ -1,0 +1,448 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dopełniacz na zakupach</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --paper:#f6f4ee; --paper-alt:#eeeadd; --ink:#23262b; --ink-soft:#5a5c5f; --ink-faint:#8b8d8a;
+    --line:#dcd5c4; --teal:#2b5f6b; --teal-soft:#e2eef0; --teal-line:#bcd6da;
+    --ochre:#a85526; --ochre-soft:#f4e5d5; --ochre-line:#e3c39f;
+    --sage:#4a7550; --sage-soft:#e3ecdf; --sage-line:#c3d6bc;
+    --crimson:#a13a3a; --crimson-soft:#f2dede; --crimson-line:#e0bcbc;
+    --shadow: 0 1px 2px rgba(35,38,43,.06), 0 6px 20px rgba(35,38,43,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#1c1e21; --paper-alt:#252831; --ink:#ece8dd; --ink-soft:#b8b6ad; --ink-faint:#82817c;
+      --line:#3a3d41; --teal:#7fb8c4; --teal-soft:#233238; --teal-line:#365158;
+      --ochre:#e0965d; --ochre-soft:#332821; --ochre-line:#57422d;
+      --sage:#93c299; --sage-soft:#26302a; --sage-line:#3f5140;
+      --crimson:#e08a8a; --crimson-soft:#332326; --crimson-line:#5a3838;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#1c1e21; --paper-alt:#252831; --ink:#ece8dd; --ink-soft:#b8b6ad; --ink-faint:#82817c;
+    --line:#3a3d41; --teal:#7fb8c4; --teal-soft:#233238; --teal-line:#365158;
+    --ochre:#e0965d; --ochre-soft:#332821; --ochre-line:#57422d;
+    --sage:#93c299; --sage-soft:#26302a; --sage-line:#3f5140;
+    --crimson:#e08a8a; --crimson-soft:#332326; --crimson-line:#5a3838;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box;}
+  body{background:var(--paper);color:var(--ink);font-family:'Karla',ui-sans-serif,system-ui,sans-serif;line-height:1.55;padding:0 0 80px;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;text-wrap:balance;margin:0;}
+  h1{font-size:clamp(1.9rem,4vw,2.5rem);font-weight:700;letter-spacing:-.01em;}
+  h2{font-size:1.5rem;font-weight:600;}
+  h3{font-size:1.1rem;font-weight:600;}
+  p{margin:0;}
+
+  header.top{padding:44px 0 28px;border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:.75rem;padding:5px 11px;border-radius:100px;background:var(--paper-alt);border:1px solid var(--line);color:var(--ink-soft);}
+
+  .agenda{margin:28px 0 8px;display:grid;grid-template-columns:repeat(7,1fr);gap:0;}
+  .agenda-item{position:relative;padding:14px 10px 0;border-top:3px solid var(--stop-color,var(--line));font-size:.72rem;color:var(--ink-soft);}
+  .agenda-item b{display:block;font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--ink);margin-bottom:2px;}
+  .agenda-item span.min{color:var(--ink-faint);}
+  @media (max-width:720px){.agenda{grid-template-columns:repeat(4,1fr);row-gap:16px;}}
+
+  section.phase{margin-top:52px;padding-top:26px;border-top:1px solid var(--line);}
+  .phase-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;}
+  .phase-num{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--paper);background:var(--accent,var(--teal));width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+  .phase-meta{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--ink-faint);margin-left:auto;white-space:nowrap;}
+  .phase-goal{color:var(--ink-soft);font-size:.95rem;margin:8px 0 20px;max-width:64ch;}
+
+  .box{background:var(--paper-alt);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);}
+  .box + .box{margin-top:14px;}
+  .callout{border-radius:14px;padding:16px 20px;border:1px solid var(--teal-line);background:var(--teal-soft);margin:18px 0;}
+  .callout.ochre{border-color:var(--ochre-line);background:var(--ochre-soft);}
+  .callout.sage{border-color:var(--sage-line);background:var(--sage-soft);}
+  .callout.crimson{border-color:var(--crimson-line);background:var(--crimson-soft);}
+  .callout h3{margin-bottom:6px;}
+  .callout p + p{margin-top:8px;}
+
+  .g{font-family:'IBM Plex Mono',monospace;font-size:.68rem;padding:2px 7px;border-radius:6px;letter-spacing:.03em;}
+  .g.m{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-line);}
+  .g.f{background:var(--ochre-soft);color:var(--ochre);border:1px solid var(--ochre-line);}
+  .g.n{background:var(--sage-soft);color:var(--sage);border:1px solid var(--sage-line);}
+
+  .tbl-scroll{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line);}
+  table{border-collapse:collapse;width:100%;min-width:560px;background:var(--paper);}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem;}
+  th{font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);background:var(--paper-alt);}
+  tr:last-child td{border-bottom:none;}
+  .pl-word{font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  .arrow{color:var(--ink-faint);padding:0 4px;}
+
+  .voc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:16px 0;}
+  .voc-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);}
+  .voc-card h4{font-family:'Fraunces',serif;font-size:1rem;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:8px;}
+  .voc-card table{min-width:0;box-shadow:none;}
+  .voc-card th,.voc-card td{padding:5px 4px;font-size:.82rem;}
+  .voc-card th{background:transparent;padding-bottom:6px;}
+
+  .alt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0;}
+  .alt-chip{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:6px;}
+  .alt-chip b{color:var(--ochre);font-weight:600;}
+  .alt-chip .ex{margin-left:auto;color:var(--ink-faint);font-size:.78rem;}
+
+  ol.ex-list{margin:14px 0 0;padding-left:0;list-style:none;counter-reset:ex;}
+  ol.ex-list li{counter-increment:ex;padding:10px 0 10px 34px;position:relative;border-bottom:1px dashed var(--line);font-size:.95rem;}
+  ol.ex-list li:last-child{border-bottom:none;}
+  ol.ex-list li::before{content:counter(ex);position:absolute;left:0;top:10px;font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--ink-faint);width:22px;height:22px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .blank{display:inline-block;min-width:90px;border-bottom:1.5px solid var(--ink-faint);margin:0 3px;}
+
+  details.reveal{margin-top:16px;}
+  details.reveal summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--teal);background:var(--teal-soft);border:1px solid var(--teal-line);padding:7px 14px;border-radius:100px;width:fit-content;user-select:none;}
+  details.reveal summary::-webkit-details-marker{display:none;}
+  details.reveal summary::before{content:"▸";transition:transform .15s ease;}
+  details.reveal[open] summary::before{transform:rotate(90deg);}
+  details.reveal .ans{margin-top:12px;padding:14px 18px;background:var(--sage-soft);border:1px solid var(--sage-line);border-radius:10px;font-size:.92rem;}
+  details.reveal .ans p{margin:4px 0;}
+
+  .wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+  .wordbank span{font-family:'IBM Plex Mono',monospace;font-size:.82rem;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 11px;}
+
+  .dialogue{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:14px;}
+  .dialogue p{margin:8px 0;font-size:.95rem;}
+  .dialogue b{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--teal);margin-right:6px;}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);}
+  .card .icon{font-size:1.3rem;margin-bottom:8px;display:block;}
+  .card .pl{font-weight:600;color:var(--ink);}
+  .card .ru{display:block;margin-top:5px;color:var(--ink-soft);font-size:.85rem;}
+
+  .hw-box{background:var(--ochre-soft);border:1px solid var(--ochre-line);border-radius:14px;padding:22px 24px;}
+  .hw-box h3{color:var(--ochre);}
+  .hw-example{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:var(--paper);border:1px solid var(--ochre-line);border-radius:8px;padding:10px 14px;margin-top:10px;}
+
+  .key-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;}
+  .key-grid h3{margin-bottom:8px;font-size:.9rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  .key-grid ol{margin:0 0 20px;padding-left:20px;font-size:.86rem;color:var(--ink);}
+  .key-grid li{margin-bottom:4px;}
+  @media (max-width:640px){.key-grid{grid-template-columns:1fr;}}
+
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);font-size:.78rem;color:var(--ink-faint);font-family:'IBM Plex Mono',monospace;}
+  @media print{details.reveal{break-inside:avoid;}details.reveal:not([open]) summary::before{content:"";}}
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Konspekt lekcji · Poziom A2 · dla native speakerów rosyjskiego / ukraińskiego</div>
+    <h1>Dopełniacz na zakupach</h1>
+    <p class="phase-goal" style="margin-top:12px;max-width:62ch;">
+      Czwarta lekcja z cyklu przypadków — ten sam Dopełniacz co ostatnio, ale utrwalony na nowym, bardzo praktycznym
+      temacie leksykalnym: <b>jedzenie i zakupy</b>. Dopełniacz i zakupy to zresztą naturalna para — prawie każde
+      zdanie na targu („poproszę kilogram…”, „nie ma już…”, „ile kosztuje…”) go wymaga.
+    </p>
+    <div class="tagrow">
+      <span class="tag">⏱ 60 minut</span>
+      <span class="tag">poziom A2</span>
+      <span class="tag">gramatyka: dopełniacz (powtórka)</span>
+      <span class="tag">leksyka: jedzenie i zakupy</span>
+      <span class="tag">1 uczeń / 1-on-1</span>
+    </div>
+
+    <div class="agenda">
+      <div class="agenda-item" style="--stop-color:var(--teal)"><b>1</b>Powtórka<br><span class="min">7 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--teal)"><b>2</b>Prezentacja<br><span class="min">16 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--ochre)"><b>3</b>Ćw. kontrolowane<br><span class="min">14 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--ochre)"><b>4</b>Ćw. częściowe<br><span class="min">12 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--sage)"><b>5</b>Mówienie<br><span class="min">8 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--crimson)"><b>6</b>Praca domowa<br><span class="min">3 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--ink-faint)"><b>7</b>Klucz<br><span class="min">—</span></div>
+    </div>
+  </header>
+
+  <!-- ============ PHASE 1 — WARM-UP ============ -->
+  <section class="phase" style="--accent:var(--teal)">
+    <div class="phase-head">
+      <span class="phase-num">1</span>
+      <h2>Powtórka: co pamiętasz o dopełniaczu?</h2>
+      <span class="phase-meta">7 min</span>
+    </div>
+    <p class="phase-goal">Cel: aktywować to, co uczeń już wie o dopełniaczu, i otworzyć temat zakupów jako naturalny kontekst do powtórki.</p>
+
+    <div class="box">
+      <p><b>Szybki quiz ustny</b> (bez notatek, z pamięci):</p>
+      <ol class="ex-list">
+        <li>Dokończ: „Nie mam…” (dowolne słowo w dopełniaczu)</li>
+        <li>Wymień 3 przyimki, które wymagają dopełniacza.</li>
+        <li>Jaka jest końcówka dopełniacza liczby mnogiej rodzaju żeńskiego? (podpowiedź: często żadna!)</li>
+      </ol>
+    </div>
+
+    <div class="callout" style="margin-top:16px;">
+      <h3>Dziś: dopełniacz + lodówka</h3>
+      <p><i>„Czego nie ma dzisiaj w Twojej lodówce?”</i> — swobodna odpowiedź otwiera temat jedzenia i naturalnie wymusza dopełniacz (nie ma + D.), bez żadnego wprowadzenia gramatycznego. Zapisz odpowiedzi ucznia — wrócicie do nich w ćwiczeniu 5.</p>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 2 — PRESENTATION ============ -->
+  <section class="phase" style="--accent:var(--teal)">
+    <div class="phase-head">
+      <span class="phase-num">2</span>
+      <h2>Prezentacja: słownictwo zakupowe + dopełniacz ilości</h2>
+      <span class="phase-meta">16 min</span>
+    </div>
+    <p class="phase-goal">Cel: uczeń poznaje słownictwo z kategorii jedzenie/zakupy i utrwala dopełniacz w jego najbardziej „życiowej” funkcji — wyrażaniu ilości.</p>
+
+    <h3>Słownictwo: co kupujemy?</h3>
+    <div class="voc-grid">
+      <div class="voc-card">
+        <h4>🍎 Owoce i warzywa</h4>
+        <table>
+          <tr><th>Mianownik (l.mn.)</th><th>Dopełniacz (l.mn.)</th></tr>
+          <tr><td>jabłka</td><td class="pl-word">jabłek</td></tr>
+          <tr><td>banany</td><td class="pl-word">bananów</td></tr>
+          <tr><td>pomarańcze</td><td class="pl-word">pomarańczy</td></tr>
+          <tr><td>pomidory</td><td class="pl-word">pomidorów</td></tr>
+          <tr><td>ogórki</td><td class="pl-word">ogórków</td></tr>
+          <tr><td>ziemniaki</td><td class="pl-word">ziemniaków</td></tr>
+        </table>
+      </div>
+      <div class="voc-card">
+        <h4>🥛 Nabiał i pieczywo</h4>
+        <table>
+          <tr><th>Mianownik</th><th>Dopełniacz</th></tr>
+          <tr><td>mleko</td><td class="pl-word">mleka</td></tr>
+          <tr><td>masło</td><td class="pl-word">masła</td></tr>
+          <tr><td>ser</td><td class="pl-word">sera</td></tr>
+          <tr><td>jajka (l.mn.)</td><td class="pl-word">jajek</td></tr>
+          <tr><td>chleb</td><td class="pl-word">chleba</td></tr>
+          <tr><td>bułki (l.mn.)</td><td class="pl-word">bułek</td></tr>
+        </table>
+      </div>
+      <div class="voc-card">
+        <h4>🥩 Mięso, napoje, przyprawy</h4>
+        <table>
+          <tr><th>Mianownik</th><th>Dopełniacz</th></tr>
+          <tr><td>mięso</td><td class="pl-word">mięsa</td></tr>
+          <tr><td>kurczak</td><td class="pl-word">kurczaka</td></tr>
+          <tr><td>woda</td><td class="pl-word">wody</td></tr>
+          <tr><td>sok</td><td class="pl-word">soku</td></tr>
+          <tr><td>cukier</td><td class="pl-word">cukru</td></tr>
+          <tr><td>sól</td><td class="pl-word">soli</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="margin-top:22px;">Miary i opakowania — zawsze + dopełniacz</h3>
+    <div class="alt-grid">
+      <div class="alt-chip">kilogram <b>+ D.</b> <span class="ex">kilogram jabłek</span></div>
+      <div class="alt-chip">pół kilo <b>+ D.</b> <span class="ex">pół kilo sera</span></div>
+      <div class="alt-chip">litr <b>+ D.</b> <span class="ex">litr mleka</span></div>
+      <div class="alt-chip">paczka <b>+ D.</b> <span class="ex">paczka masła</span></div>
+      <div class="alt-chip">puszka <b>+ D.</b> <span class="ex">puszka pomidorów</span></div>
+      <div class="alt-chip">tuzin <b>+ D.</b> <span class="ex">tuzin jajek</span></div>
+    </div>
+
+    <h3 style="margin-top:22px;">Zwroty na zakupach</h3>
+    <div class="box">
+      <p><b>Poproszę + D.</b> — Poproszę kilogram pomidorów. / Poproszę litr mleka.</p>
+      <p style="margin-top:8px;"><b>Czy jest/są…? — Niestety nie ma + D.</b> — Czy są świeże truskawki? — Niestety nie ma dziś truskawek.</p>
+      <p style="margin-top:8px;"><b>Ile kosztuje/kosztują…?</b> — Ile kosztuje kilogram jabłek?</p>
+    </div>
+
+    <div class="callout crimson">
+      <h3>Ciekawostka gramatyczna — nawet Polacy się mylą</h3>
+      <p>Dopełniacz liczby mnogiej bywa nieposłuszny nawet dla rodzimych użytkowników. Przykład idealnie pasujący do dzisiejszego tematu: <span class="pl-word">owoc → owoców</span> (nie „owocy”!), mimo że wiele podobnych słów kończy się na <span class="pl-word">-i</span>. Zapamiętaj to jako wyjątek do „osłuchania”, a nie wyprowadzania z reguły.</p>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 3 — CONTROLLED PRACTICE ============ -->
+  <section class="phase" style="--accent:var(--ochre)">
+    <div class="phase-head">
+      <span class="phase-num">3</span>
+      <h2>Praktyka kontrolowana</h2>
+      <span class="phase-meta">14 min</span>
+    </div>
+    <p class="phase-goal">Cel: automatyzacja dopełniacza po miarach, liczebnikach i w zwrotach zakupowych — na nowym słownictwie.</p>
+
+    <div class="box">
+      <h3>A. Wpisz poprawną formę w dopełniaczu</h3>
+      <ol class="ex-list">
+        <li>Poproszę kilogram <span class="blank"></span> (jabłko).</li>
+        <li>Czy mogę prosić o pół kilo <span class="blank"></span> (ser)?</li>
+        <li>Poproszę litr <span class="blank"></span> (mleko) i paczkę <span class="blank"></span> (masło).</li>
+        <li>Ile kosztuje puszka <span class="blank"></span> (pomidor)?</li>
+        <li>Poproszę tuzin <span class="blank"></span> (jajko).</li>
+        <li>Dodaj do koszyka trochę <span class="blank"></span> (cukier) i szczyptę <span class="blank"></span> (sól).</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>1. jabłek &nbsp; 2. sera &nbsp; 3. mleka / masła &nbsp; 4. pomidorów &nbsp; 5. jajek &nbsp; 6. cukru / soli</p></div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>B. Czego nie ma dziś w sklepie? (uzupełnij: nie ma + D.)</h3>
+      <ol class="ex-list">
+        <li>Niestety nie ma dziś świeżego <span class="blank"></span> (chleb).</li>
+        <li>Przykro mi, ale nie mamy już <span class="blank"></span> (kurczak).</li>
+        <li>W tym tygodniu nie ma polskich <span class="blank"></span> (pomidor).</li>
+        <li>Niestety zabrakło <span class="blank"></span> (woda) gazowanej.</li>
+        <li>Nie ma już świeżych <span class="blank"></span> (bułka).</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>1. chleba &nbsp; 2. kurczaka &nbsp; 3. pomidorów &nbsp; 4. wody &nbsp; 5. bułek</p></div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>C. Połącz liczebnik z poprawną formą rzeczownika</h3>
+      <div class="tbl-scroll">
+        <table>
+          <tr><th>Liczebnik</th><th>Rzeczownik (D. l.mn.)</th></tr>
+          <tr><td>pięć</td><td class="blank"></td></tr>
+          <tr><td>sześć</td><td class="blank"></td></tr>
+          <tr><td>dziesięć</td><td class="blank"></td></tr>
+        </table>
+      </div>
+      <div class="wordbank"><span>jabłek</span><span>jajek</span><span>bananów</span></div>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>Możliwe kombinacje: pięć jabłek, sześć jajek, dziesięć bananów (dowolna sensowna kolejność).</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 4 — SEMI-CONTROLLED PRACTICE ============ -->
+  <section class="phase" style="--accent:var(--ochre)">
+    <div class="phase-head">
+      <span class="phase-num">4</span>
+      <h2>Praktyka częściowo kontrolowana</h2>
+      <span class="phase-meta">12 min</span>
+    </div>
+    <p class="phase-goal">Cel: przetworzenie słownictwa i gramatyki w naturalnym dialogu oraz aktywne rozpoznawanie kategorii.</p>
+
+    <div class="box">
+      <h3>A. Uzupełnij dialog na targu</h3>
+      <div class="dialogue">
+        <p><b>SPRZEDAWCA:</b> Dzień dobry! Słucham?</p>
+        <p><b>KLIENT:</b> Dzień dobry. Poproszę kilogram <span class="blank"></span> (1 — pomidor) i pół kilo <span class="blank"></span> (2 — ogórek).</p>
+        <p><b>SPRZEDAWCA:</b> Oczywiście. Coś jeszcze?</p>
+        <p><b>KLIENT:</b> Tak, czy są dzisiaj świeże <span class="blank"></span> (3 — truskawka)?</p>
+        <p><b>SPRZEDAWCA:</b> Niestety nie ma już <span class="blank"></span> (4 — truskawka), skończyły się rano.</p>
+        <p><b>KLIENT:</b> Szkoda. To jeszcze tuzin <span class="blank"></span> (5 — jajko), proszę.</p>
+        <p><b>SPRZEDAWCA:</b> Już podaję. Ile <span class="blank"></span> (6 — to wszystko) razem…</p>
+      </div>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>1. pomidorów &nbsp; 2. ogórków &nbsp; 3. truskawki &nbsp; 4. truskawek &nbsp; 5. jajek &nbsp; 6. kosztuje</p></div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>B. Popraw błąd w każdym zdaniu</h3>
+      <ol class="ex-list">
+        <li>Poproszę kilogram <i>jabłka</i>.</li>
+        <li>Nie ma już <i>chleb</i>.</li>
+        <li>Czy jest litr <i>mleko</i>?</li>
+        <li>Kupiłam puszkę <i>pomidor</i>.</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż poprawne zdania</summary>
+        <div class="ans">
+          <p>1. Poproszę kilogram jabłek. &nbsp; 2. Nie ma już chleba.</p>
+          <p>3. Czy jest litr mleka? &nbsp; 4. Kupiłam puszkę pomidorów.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>C. Podziel słowa na kategorie</h3>
+      <div class="wordbank">
+        <span>jabłko</span><span>ser</span><span>pomidor</span><span>mleko</span><span>banan</span><span>jajko</span><span>ogórek</span><span>masło</span>
+      </div>
+      <div class="tbl-scroll" style="margin-top:14px;">
+        <table>
+          <tr><th>Owoce i warzywa</th><th>Nabiał</th></tr>
+          <tr><td style="height:70px;"></td><td></td></tr>
+        </table>
+      </div>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>Owoce/warzywa: jabłko, pomidor, banan, ogórek &nbsp;|&nbsp; Nabiał: ser, mleko, jajko, masło</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 5 — SPEAKING ============ -->
+  <section class="phase" style="--accent:var(--sage)">
+    <div class="phase-head">
+      <span class="phase-num">5</span>
+      <h2>Mówienie: rola „Na zakupach”</h2>
+      <span class="phase-meta">8 min</span>
+    </div>
+    <p class="phase-goal">Cel: swobodne użycie dopełniacza w realistycznym dialogu klient–sprzedawca.</p>
+
+    <div class="cards">
+      <div class="card"><span class="icon">🧺</span><span class="pl">Zrób listę zakupów na dzisiejszą kolację (5 pozycji z ilością).</span><span class="ru">kilogram / litr / paczka + D.</span></div>
+      <div class="card"><span class="icon">🗣️</span><span class="pl">Odegraj scenkę: Ty — klient, nauczyciel — sprzedawca.</span><span class="ru">poproszę + D., czy jest/są…?</span></div>
+      <div class="card"><span class="icon">🚫</span><span class="pl">Sprzedawca mówi, że czegoś dziś nie ma — zareaguj i zapytaj o coś innego.</span><span class="ru">niestety nie ma + D.</span></div>
+      <div class="card"><span class="icon">🧊</span><span class="pl">Wróć do listy z rozgrzewki: czego naprawdę nie było w Twojej lodówce?</span><span class="ru">nie było + D.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 6 — HOMEWORK ============ -->
+  <section class="phase" style="--accent:var(--crimson)">
+    <div class="phase-head">
+      <span class="phase-num">6</span>
+      <h2>Praca domowa</h2>
+      <span class="phase-meta">3 min na zadanie</span>
+    </div>
+
+    <div class="hw-box">
+      <h3>ДЗ</h3>
+      <p>Napisz krótki dialog na targu (<b>8–10 zdań</b>, klient + sprzedawca), używając dopełniacza z miarami (kilogram, litr, paczka, puszka, tuzin) i minimum <b>dwóch</b> zdań z „nie ma / niestety nie mamy”.</p>
+      <div class="hw-example">
+        — Dzień dobry, poproszę kilogram czerwonych jabłek.<br>
+        — Oczywiście. Coś jeszcze?<br>
+        — Tak, litr świeżego mleka i pół kilo żółtego sera.<br>
+        — Niestety nie mamy dziś żółtego sera, skończył się rano.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 7 — ANSWER KEY ============ -->
+  <section class="phase" style="--accent:var(--ink-faint)">
+    <div class="phase-head">
+      <span class="phase-num">7</span>
+      <h2>Klucz odpowiedzi (do wydruku)</h2>
+      <span class="phase-meta">materiał dla nauczyciela</span>
+    </div>
+
+    <div class="key-grid">
+      <div>
+        <h3>Ćw. 3A</h3>
+        <ol><li>jabłek</li><li>sera</li><li>mleka, masła</li><li>pomidorów</li><li>jajek</li><li>cukru, soli</li></ol>
+        <h3>Ćw. 3B</h3>
+        <ol><li>chleba</li><li>kurczaka</li><li>pomidorów</li><li>wody</li><li>bułek</li></ol>
+      </div>
+      <div>
+        <h3>Ćw. 4A — dialog</h3>
+        <ol><li>pomidorów</li><li>ogórków</li><li>truskawki</li><li>truskawek</li><li>jajek</li><li>kosztuje</li></ol>
+        <h3>Ćw. 4B — poprawki</h3>
+        <ol><li>Poproszę kilogram jabłek.</li><li>Nie ma już chleba.</li><li>Czy jest litr mleka?</li><li>Kupiłam puszkę pomidorów.</li></ol>
+        <h3>Ćw. 4C — kategorie</h3>
+        <ol><li>Owoce/warzywa: jabłko, pomidor, banan, ogórek</li><li>Nabiał: ser, mleko, jajko, masło</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Dopełniacz na zakupach · A2 · 60 min — czwarta lekcja z cyklu (Narzędnik → Miejscownik → Dopełniacz → Dopełniacz + zakupy)<br>
+    Słownictwo i przykłady zweryfikowane m.in. na podstawie e-polish.eu (nieregularny dopełniacz l.mn.) i wcześniej wykorzystanych materiałów otwartych.
+  </footer>
+
+</div>
+
+</body></html>

@@ -1,0 +1,667 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<title>Miejscownik po polsku</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --paper:#f6f4ee;
+    --paper-alt:#eeeadd;
+    --ink:#23262b;
+    --ink-soft:#5a5c5f;
+    --ink-faint:#8b8d8a;
+    --line:#dcd5c4;
+    --teal:#2b5f6b;
+    --teal-soft:#e2eef0;
+    --teal-line:#bcd6da;
+    --ochre:#a85526;
+    --ochre-soft:#f4e5d5;
+    --ochre-line:#e3c39f;
+    --sage:#4a7550;
+    --sage-soft:#e3ecdf;
+    --sage-line:#c3d6bc;
+    --crimson:#a13a3a;
+    --crimson-soft:#f2dede;
+    --crimson-line:#e0bcbc;
+    --shadow: 0 1px 2px rgba(35,38,43,.06), 0 6px 20px rgba(35,38,43,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#1c1e21;
+      --paper-alt:#252831;
+      --ink:#ece8dd;
+      --ink-soft:#b8b6ad;
+      --ink-faint:#82817c;
+      --line:#3a3d41;
+      --teal:#7fb8c4;
+      --teal-soft:#233238;
+      --teal-line:#365158;
+      --ochre:#e0965d;
+      --ochre-soft:#332821;
+      --ochre-line:#57422d;
+      --sage:#93c299;
+      --sage-soft:#26302a;
+      --sage-line:#3f5140;
+      --crimson:#e08a8a;
+      --crimson-soft:#332326;
+      --crimson-line:#5a3838;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#1c1e21;
+    --paper-alt:#252831;
+    --ink:#ece8dd;
+    --ink-soft:#b8b6ad;
+    --ink-faint:#82817c;
+    --line:#3a3d41;
+    --teal:#7fb8c4;
+    --teal-soft:#233238;
+    --teal-line:#365158;
+    --ochre:#e0965d;
+    --ochre-soft:#332821;
+    --ochre-line:#57422d;
+    --sage:#93c299;
+    --sage-soft:#26302a;
+    --sage-line:#3f5140;
+    --crimson:#e08a8a;
+    --crimson-soft:#332326;
+    --crimson-line:#5a3838;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Karla',ui-sans-serif,system-ui,sans-serif;
+    line-height:1.55;
+    padding:0 0 80px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;text-wrap:balance;margin:0;}
+  h1{font-size:clamp(1.9rem,4vw,2.5rem);font-weight:700;letter-spacing:-.01em;}
+  h2{font-size:1.5rem;font-weight:600;color:var(--ink);}
+  h3{font-size:1.1rem;font-weight:600;}
+  p{margin:0;}
+  .pl{font-style:italic;}
+
+  /* ---------- HEADER ---------- */
+  header.top{
+    padding:44px 0 28px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:10px;
+  }
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.75rem;
+    padding:5px 11px;
+    border-radius:100px;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    color:var(--ink-soft);
+  }
+
+  /* ---------- AGENDA TIMELINE ---------- */
+  .agenda{
+    margin:28px 0 8px;
+    padding:0;
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:0;
+  }
+  .agenda-item{
+    position:relative;
+    padding:14px 10px 0;
+    border-top:3px solid var(--stop-color, var(--line));
+    font-size:.72rem;
+    color:var(--ink-soft);
+  }
+  .agenda-item b{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.78rem;
+    color:var(--ink);
+    margin-bottom:2px;
+  }
+  .agenda-item span.min{
+    color:var(--ink-faint);
+  }
+  @media (max-width:720px){
+    .agenda{grid-template-columns:repeat(4,1fr);row-gap:16px;}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section.phase{
+    margin-top:52px;
+    padding-top:26px;
+    border-top:1px solid var(--line);
+  }
+  .phase-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:6px;
+  }
+  .phase-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.85rem;
+    color:var(--paper);
+    background:var(--accent,var(--teal));
+    width:28px;height:28px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;justify-content:center;
+    flex:none;
+  }
+  .phase-meta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.75rem;
+    color:var(--ink-faint);
+    margin-left:auto;
+    white-space:nowrap;
+  }
+  .phase-goal{
+    color:var(--ink-soft);
+    font-size:.95rem;
+    margin:8px 0 20px;
+    max-width:62ch;
+  }
+
+  /* ---------- CARDS / BOXES ---------- */
+  .box{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    box-shadow:var(--shadow);
+  }
+  .box + .box{margin-top:14px;}
+  .callout{
+    border-radius:14px;
+    padding:16px 20px;
+    border:1px solid var(--teal-line);
+    background:var(--teal-soft);
+    margin:18px 0;
+  }
+  .callout.ochre{border-color:var(--ochre-line);background:var(--ochre-soft);}
+  .callout.sage{border-color:var(--sage-line);background:var(--sage-soft);}
+  .callout.crimson{border-color:var(--crimson-line);background:var(--crimson-soft);}
+  .callout h3{margin-bottom:6px;}
+  .callout p + p{margin-top:8px;}
+
+  /* gender chips */
+  .g{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.68rem;
+    padding:2px 7px;
+    border-radius:6px;
+    letter-spacing:.03em;
+  }
+  .g.m{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-line);}
+  .g.f{background:var(--ochre-soft);color:var(--ochre);border:1px solid var(--ochre-line);}
+  .g.n{background:var(--sage-soft);color:var(--sage);border:1px solid var(--sage-line);}
+
+  /* declension table */
+  .tbl-scroll{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line);}
+  table{border-collapse:collapse;width:100%;min-width:560px;background:var(--paper);}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem;}
+  th{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.7rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--ink-faint);
+    background:var(--paper-alt);
+  }
+  tr:last-child td{border-bottom:none;}
+  .pl-word{font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  .arrow{color:var(--ink-faint);padding:0 4px;}
+
+  /* alternation chips */
+  .alt-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:10px;
+    margin:16px 0;
+  }
+  .alt-chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.85rem;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:9px 12px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .alt-chip b{color:var(--ochre);font-weight:600;}
+  .alt-chip .ex{margin-left:auto;color:var(--ink-faint);font-size:.78rem;}
+
+  /* exercises */
+  ol.ex-list{margin:14px 0 0;padding-left:0;list-style:none;counter-reset:ex;}
+  ol.ex-list li{
+    counter-increment:ex;
+    padding:10px 0 10px 34px;
+    position:relative;
+    border-bottom:1px dashed var(--line);
+    font-size:.95rem;
+  }
+  ol.ex-list li:last-child{border-bottom:none;}
+  ol.ex-list li::before{
+    content:counter(ex);
+    position:absolute;left:0;top:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.75rem;
+    color:var(--ink-faint);
+    width:22px;height:22px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .blank{
+    display:inline-block;
+    min-width:90px;
+    border-bottom:1.5px solid var(--ink-faint);
+    margin:0 3px;
+  }
+
+  details.reveal{margin-top:16px;}
+  details.reveal summary{
+    cursor:pointer;
+    list-style:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.78rem;
+    color:var(--teal);
+    background:var(--teal-soft);
+    border:1px solid var(--teal-line);
+    padding:7px 14px;
+    border-radius:100px;
+    width:fit-content;
+    user-select:none;
+  }
+  details.reveal summary::-webkit-details-marker{display:none;}
+  details.reveal summary::before{content:"▸";transition:transform .15s ease;}
+  details.reveal[open] summary::before{transform:rotate(90deg);}
+  details.reveal .ans{
+    margin-top:12px;
+    padding:14px 18px;
+    background:var(--sage-soft);
+    border:1px solid var(--sage-line);
+    border-radius:10px;
+    font-size:.92rem;
+  }
+  details.reveal .ans p{margin:4px 0;}
+
+  /* speaking cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px;}
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    box-shadow:var(--shadow);
+  }
+  .card .icon{font-size:1.3rem;margin-bottom:8px;display:block;}
+  .card .pl{font-weight:600;color:var(--ink);}
+  .card .ru{display:block;margin-top:5px;color:var(--ink-soft);font-size:.85rem;}
+
+  /* homework */
+  .hw-box{
+    background:var(--ochre-soft);
+    border:1px solid var(--ochre-line);
+    border-radius:14px;
+    padding:22px 24px;
+  }
+  .hw-box h3{color:var(--ochre);}
+  .hw-example{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.85rem;
+    background:var(--paper);
+    border:1px solid var(--ochre-line);
+    border-radius:8px;
+    padding:10px 14px;
+    margin-top:10px;
+  }
+
+  /* answer key */
+  .key-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;}
+  .key-grid h3{margin-bottom:8px;font-size:.95rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  .key-grid ol{margin:0 0 20px;padding-left:20px;font-size:.88rem;color:var(--ink);}
+  .key-grid li{margin-bottom:4px;}
+  @media (max-width:640px){.key-grid{grid-template-columns:1fr;}}
+
+  footer{
+    margin-top:60px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-size:.8rem;
+    color:var(--ink-faint);
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  @media print{
+    details.reveal{break-inside:avoid;}
+    details.reveal:not([open]) summary::before{content:"";}
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Konspekt lekcji · Poziom A2 · dla native speakerów rosyjskiego / ukraińskiego</div>
+    <h1>Miejscownik — gdzie? o czym? o kim?</h1>
+    <p class="phase-goal" style="margin-top:12px;max-width:60ch;">
+      Kontynuacja po temacie „spójenie czasowników w zdaniu" i pracy domowej na Narzędnik.
+      Dziś: przypadek miejscownik po przyimkach <b>w, na, o, przy, po</b>.
+    </p>
+    <div class="tagrow">
+      <span class="tag">⏱ 60 minut</span>
+      <span class="tag">poziom A2</span>
+      <span class="tag">gramatyka + mówienie</span>
+      <span class="tag">1 uczeń / 1-on-1</span>
+    </div>
+
+    <div class="agenda">
+      <div class="agenda-item" style="--stop-color:var(--teal)"><b>1</b>Powtórka<br><span class="min">8 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--teal)"><b>2</b>Prezentacja<br><span class="min">15 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--ochre)"><b>3</b>Ćw. kontrolowane<br><span class="min">12 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--ochre)"><b>4</b>Ćw. częściowe<br><span class="min">10 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--sage)"><b>5</b>Mówienie<br><span class="min">10 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--crimson)"><b>6</b>Praca domowa<br><span class="min">3 min</span></div>
+      <div class="agenda-item" style="--stop-color:var(--ink-faint)"><b>7</b>Klucz<br><span class="min">—</span></div>
+    </div>
+  </header>
+
+  <!-- ============ PHASE 1 — WARM-UP / REVIEW ============ -->
+  <section class="phase" style="--accent:var(--teal)">
+    <div class="phase-head">
+      <span class="phase-num">1</span>
+      <h2>Powtórka: od Narzędnika do Miejscownika</h2>
+      <span class="phase-meta">8 min</span>
+    </div>
+    <p class="phase-goal">Cel: przypomnieć Narzędnik (jestem kim? jest jakim?) i pokazać, że to samo słowo zmienia formę w innym przypadku — most do dzisiejszego tematu.</p>
+
+    <div class="box">
+      <p><b>Ustnie:</b> poproś ucznia, żeby przeczytał 2–3 zdania z pracy domowej (przymiotnik + rzeczownik w Narzędniku), np.:</p>
+      <p style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:.9rem;color:var(--ink-soft);">
+        Bruno jest dobrym kotem. → Jestem ładną kobietą.
+      </p>
+    </div>
+
+    <div class="callout" style="margin-top:16px;">
+      <h3>Mostek gramatyczny</h3>
+      <p>To samo słowo <span class="g m">kot</span> wygląda inaczej w różnych przypadkach — to normalne w językach słowiańskich, ale końcówki w polskim różnią się od rosyjskich/ukraińskich.</p>
+      <div class="tbl-scroll" style="margin-top:12px;">
+        <table>
+          <tr><th>Mianownik</th><th>Narzędnik (ДЗ)</th><th>Miejscownik (dziś)</th></tr>
+          <tr><td class="pl-word">kot</td><td class="pl-word">(jest) kotem</td><td class="pl-word">(opowiadam) o kocie</td></tr>
+          <tr><td class="pl-word">kobieta</td><td class="pl-word">(jestem) kobietą</td><td class="pl-word">(myślę) o kobiecie</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px;">Pytanie do ucznia: <i>„Jak myślisz, dlaczego końcówka znowu się zmieniła?"</i> — prowadzi do wniosku: nowy przypadek = nowe pytanie = nowa końcówka.</p>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 2 — PRESENTATION ============ -->
+  <section class="phase" style="--accent:var(--teal)">
+    <div class="phase-head">
+      <span class="phase-num">2</span>
+      <h2>Prezentacja: Miejscownik</h2>
+      <span class="phase-meta">15 min</span>
+    </div>
+    <p class="phase-goal">Cel: uczeń rozumie, kiedy używać miejscownika, zna pytania i najważniejsze końcówki liczby pojedynczej oraz uniwersalną końcówkę liczby mnogiej.</p>
+
+    <div class="box">
+      <h3>Kiedy używamy?</h3>
+      <p>Miejscownik (М.п. / Місцевий відмінок) używany jest <b>zawsze po przyimku</b> — nigdy samodzielnie. Najczęstsze przyimki:</p>
+      <div class="tagrow" style="margin-top:10px;">
+        <span class="tag" style="border-color:var(--teal-line);color:var(--teal);">w — где / у (в середині)</span>
+        <span class="tag" style="border-color:var(--teal-line);color:var(--teal);">na — на (поверхня / подія)</span>
+        <span class="tag" style="border-color:var(--teal-line);color:var(--teal);">o — про (розмова, думки)</span>
+        <span class="tag" style="border-color:var(--teal-line);color:var(--teal);">po — після</span>
+        <span class="tag" style="border-color:var(--teal-line);color:var(--teal);">przy — біля</span>
+      </div>
+      <p style="margin-top:12px;">Pytania: <b>gdzie?</b> · <b>(o) kim?</b> · <b>(o) czym?</b></p>
+    </div>
+
+    <div class="callout crimson">
+      <h3>Uwaga — pułapka dla RU/UA</h3>
+      <p>Rosyjskie „на работе", „в школе" nie zawsze pokrywają się z polskim <i>w / na</i>. Polski czasem wybiera inny przyimek niż rosyjski/ukraiński dla tego samego miejsca:</p>
+      <div class="tagrow" style="margin-top:8px;">
+        <span class="tag">na poczcie</span><span class="tag">na uniwersytecie</span><span class="tag">na ulicy</span>
+        <span class="tag">na dworcu</span><span class="tag">na lotnisku</span><span class="tag">na plaży</span>
+      </div>
+      <p style="margin-top:8px;">Reszta zwykle idzie z <b>w</b>: w domu, w szkole, w pracy, w Polsce, w mieście.</p>
+    </div>
+
+    <h3 style="margin-top:26px;">Najważniejsze zmiany spółgłosek (liczba pojedyncza)</h3>
+    <p style="color:var(--ink-soft);font-size:.9rem;margin-top:6px;">Przed końcówką <span class="pl-word">-e</span> ostatnia spółgłoska tematu często „mięknie". To nie jest przypadkowe — to jeden z sześciu wzorców, który warto rozpoznawać.</p>
+    <div class="alt-grid">
+      <div class="alt-chip">k <b>→</b> c <span class="ex">Polska→Polsce</span></div>
+      <div class="alt-chip">g <b>→</b> dz <span class="ex">noga→nodze</span></div>
+      <div class="alt-chip">r <b>→</b> rz <span class="ex">siostra→siostrze</span></div>
+      <div class="alt-chip">ł <b>→</b> l <span class="ex">stół→stole</span></div>
+      <div class="alt-chip">t <b>→</b> ci <span class="ex">kot→kocie</span></div>
+      <div class="alt-chip">d <b>→</b> dzi <span class="ex">samochód→samochodzie</span></div>
+      <div class="alt-chip">st <b>→</b> ście <span class="ex">miasto→mieście</span></div>
+    </div>
+
+    <h3 style="margin-top:26px;">Odmiana — słowa z dzisiejszej lekcji</h3>
+    <div class="tbl-scroll">
+      <table>
+        <tr><th>Rodzaj</th><th>Mianownik</th><th></th><th>Miejscownik</th><th>Przykład</th></tr>
+        <tr><td><span class="g m">m.</span></td><td class="pl-word">dom</td><td class="arrow">→</td><td class="pl-word">w domu</td><td>Mieszkam w dużym domu.</td></tr>
+        <tr><td><span class="g m">m.</span></td><td class="pl-word">telefon</td><td class="arrow">→</td><td class="pl-word">w telefonie</td><td>Mam zdjęcie w telefonie.</td></tr>
+        <tr><td><span class="g m">m.</span></td><td class="pl-word">stół</td><td class="arrow">→</td><td class="pl-word">na stole</td><td>Klucze są na stole.</td></tr>
+        <tr><td><span class="g m">m.</span></td><td class="pl-word">samochód</td><td class="arrow">→</td><td class="pl-word">w samochodzie</td><td>Czekam w samochodzie.</td></tr>
+        <tr><td><span class="g m">m.</span></td><td class="pl-word">brat</td><td class="arrow">→</td><td class="pl-word">o bracie</td><td>Opowiadam o starszym bracie.</td></tr>
+        <tr><td><span class="g m">m.</span></td><td class="pl-word">kot</td><td class="arrow">→</td><td class="pl-word">o kocie</td><td>Myślę o naszym kocie.</td></tr>
+        <tr><td><span class="g m">m.</span></td><td class="pl-word">pies</td><td class="arrow">→</td><td class="pl-word">o psie</td><td>Rozmawiamy o psie sąsiada.</td></tr>
+        <tr><td><span class="g f">ż.</span></td><td class="pl-word">Polska</td><td class="arrow">→</td><td class="pl-word">w Polsce</td><td>Mieszkam w Polsce.</td></tr>
+        <tr><td><span class="g f">ż.</span></td><td class="pl-word">praca</td><td class="arrow">→</td><td class="pl-word">w pracy</td><td>Jestem teraz w pracy.</td></tr>
+        <tr><td><span class="g f">ż.</span></td><td class="pl-word">szkoła</td><td class="arrow">→</td><td class="pl-word">w szkole</td><td>Dzieci są w szkole.</td></tr>
+        <tr><td><span class="g f">ż.</span></td><td class="pl-word">siostra</td><td class="arrow">→</td><td class="pl-word">o siostrze</td><td>Piszę o mojej siostrze.</td></tr>
+        <tr><td><span class="g n">n.</span></td><td class="pl-word">miasto</td><td class="arrow">→</td><td class="pl-word">w mieście</td><td>Mieszkam w małym mieście.</td></tr>
+        <tr><td><span class="g n">n.</span></td><td class="pl-word">okno</td><td class="arrow">→</td><td class="pl-word">w oknie / na oknie</td><td>Kwiaty stoją na oknie.</td></tr>
+      </table>
+    </div>
+
+    <div class="callout sage" style="margin-top:18px;">
+      <h3>Dobra wiadomość: liczba mnoga</h3>
+      <p>W liczbie mnogiej miejscownik ma <b>zawsze końcówkę -ach</b>, niezależnie od rodzaju — bez wyjątków, bez zmian spółgłosek.</p>
+      <p style="margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:.88rem;">domy → <b>w domach</b> · szkoły → <b>w szkołach</b> · koty → <b>o kotach</b></p>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 3 — CONTROLLED PRACTICE ============ -->
+  <section class="phase" style="--accent:var(--ochre)">
+    <div class="phase-head">
+      <span class="phase-num">3</span>
+      <h2>Praktyka kontrolowana</h2>
+      <span class="phase-meta">12 min</span>
+    </div>
+    <p class="phase-goal">Cel: automatyzacja wyboru przyimka oraz poprawnej końcówki miejscownika w kontrolowanym kontekście.</p>
+
+    <div class="box">
+      <h3>A. Wybierz właściwy przyimek: w / na / o</h3>
+      <ol class="ex-list">
+        <li>Codziennie rozmawiam <span class="blank"></span> pracy z kolegami.</li>
+        <li>Twoje okulary są <span class="blank"></span> stole.</li>
+        <li>Moi rodzice mieszkają <span class="blank"></span> Warszawie.</li>
+        <li>Muszę załatwić sprawę <span class="blank"></span> poczcie.</li>
+        <li>Często myślę <span class="blank"></span> wakacjach.</li>
+        <li>Spotkajmy się <span class="blank"></span> dworcu o ósmej.</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans">
+          <p>1. w pracy &nbsp; 2. na stole &nbsp; 3. w Warszawie &nbsp; 4. na poczcie &nbsp; 5. o wakacjach &nbsp; 6. na dworcu</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>B. Wpisz poprawną formę rzeczownika w miejscowniku</h3>
+      <ol class="ex-list">
+        <li>Nasz kot śpi na <span class="blank"></span> (stół).</li>
+        <li>Dzieci bawią się w <span class="blank"></span> (pokój).</li>
+        <li>Opowiedz mi o swoim <span class="blank"></span> (brat).</li>
+        <li>Pracuję w dużym <span class="blank"></span> (miasto).</li>
+        <li>Twój telefon jest w <span class="blank"></span> (samochód).</li>
+        <li>Uczniowie są teraz w <span class="blank"></span> (szkoła).</li>
+        <li>Lubię rozmawiać o mojej <span class="blank"></span> (siostra).</li>
+        <li>Mieszkamy w małej <span class="blank"></span> (wieś → wsi).</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans">
+          <p>1. stole &nbsp; 2. pokoju &nbsp; 3. bracie &nbsp; 4. mieście &nbsp; 5. samochodzie &nbsp; 6. szkole &nbsp; 7. siostrze &nbsp; 8. wsi</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 4 — SEMI-CONTROLLED PRACTICE ============ -->
+  <section class="phase" style="--accent:var(--ochre)">
+    <div class="phase-head">
+      <span class="phase-num">4</span>
+      <h2>Praktyka częściowo kontrolowana</h2>
+      <span class="phase-meta">10 min</span>
+    </div>
+    <p class="phase-goal">Cel: uczeń samodzielnie zauważa i poprawia typowe błędy oraz łączy pytania z logiczną odpowiedzią.</p>
+
+    <div class="box">
+      <h3>A. Popraw błąd w każdym zdaniu</h3>
+      <ol class="ex-list">
+        <li>Mieszkam w <i>Polska</i>. <span style="color:var(--ink-faint);">(forma niepoprawna)</span></li>
+        <li>Klucze leżą na <i>stół</i>.</li>
+        <li>Opowiadam o moim <i>kot</i>.</li>
+        <li>Dzieci są w <i>szkoła</i>.</li>
+        <li>Czekam na ciebie w <i>samochód</i>.</li>
+      </ol>
+      <details class="reveal">
+        <summary>Pokaż poprawne zdania</summary>
+        <div class="ans">
+          <p>1. Mieszkam w Polsce.</p>
+          <p>2. Klucze leżą na stole.</p>
+          <p>3. Opowiadam o moim kocie.</p>
+          <p>4. Dzieci są w szkole.</p>
+          <p>5. Czekam na ciebie w samochodzie.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="box">
+      <h3>B. Połącz pytanie z logiczną odpowiedzią</h3>
+      <div class="tbl-scroll">
+        <table>
+          <tr><th>Pytanie</th><th>Odpowiedź</th></tr>
+          <tr><td>Gdzie jest twój telefon?</td><td>a) O naszej podróży do Krakowa.</td></tr>
+          <tr><td>O czym rozmawiacie?</td><td>b) Jest na stole, obok laptopa.</td></tr>
+          <tr><td>Gdzie pracujesz?</td><td>c) Pracuję w małej firmie w centrum.</td></tr>
+          <tr><td>O kim myślisz?</td><td>d) Myślę o mojej babci.</td></tr>
+        </table>
+      </div>
+      <details class="reveal">
+        <summary>Pokaż odpowiedzi</summary>
+        <div class="ans"><p>Gdzie jest telefon? → b &nbsp; O czym rozmawiacie? → a &nbsp; Gdzie pracujesz? → c &nbsp; O kim myślisz? → d</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 5 — SPEAKING ============ -->
+  <section class="phase" style="--accent:var(--sage)">
+    <div class="phase-head">
+      <span class="phase-num">5</span>
+      <h2>Mówienie: swobodna produkcja</h2>
+      <span class="phase-meta">10 min</span>
+    </div>
+    <p class="phase-goal">Cel: użycie miejscownika w naturalnej, spontanicznej rozmowie o realnym życiu ucznia. Nauczyciel dopytuje i delikatnie poprawia formy.</p>
+
+    <div class="cards">
+      <div class="card"><span class="icon">🏠</span><span class="pl">Gdzie mieszkasz? Opisz swój dom.</span><span class="ru">Что стоит на столе, на окне, в комнате?</span></div>
+      <div class="card"><span class="icon">💬</span><span class="pl">O czym lubisz rozmawiać z przyjaciółmi?</span><span class="ru">Используй: o pracy, o filmach, o planach</span></div>
+      <div class="card"><span class="icon">🚗</span><span class="pl">Na czym jeździsz do pracy / szkoły?</span><span class="ru">na rowerze, na motocyklu, w samochodzie</span></div>
+      <div class="card"><span class="icon">👨‍👩‍👧</span><span class="pl">Opowiedz o kimś z rodziny.</span><span class="ru">o bracie / o siostrze / o mamie</span></div>
+      <div class="card"><span class="icon">🏖️</span><span class="pl">Gdzie spędziłeś/aś ostatnie wakacje?</span><span class="ru">na plaży, w górach, w innym mieście</span></div>
+      <div class="card"><span class="icon">📱</span><span class="pl">Co masz teraz w telefonie / w torbie?</span><span class="ru">w telefonie, w torbie, w kieszeni</span></div>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 6 — HOMEWORK ============ -->
+  <section class="phase" style="--accent:var(--crimson)">
+    <div class="phase-head">
+      <span class="phase-num">6</span>
+      <h2>Praca domowa</h2>
+      <span class="phase-meta">3 min na zadanie</span>
+    </div>
+
+    <div class="hw-box">
+      <h3>ДЗ</h3>
+      <p>Ułóż <b>8 zdań</b>, używając miejscownika po przyimkach <b>w / na / o / po / przy</b>.<br>
+      W każdym zdaniu użyj konstrukcji <b>przymiotnik + rzeczownik</b> (tak jak w poprzednim zadaniu domowym, ale teraz w miejscowniku).</p>
+      <div class="hw-example">
+        Mieszkam w małym mieście.<br>
+        Opowiadam o moim starszym bracie.<br>
+        Myślę o naszych wspólnych wakacjach.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 7 — ANSWER KEY ============ -->
+  <section class="phase" style="--accent:var(--ink-faint)">
+    <div class="phase-head">
+      <span class="phase-num">7</span>
+      <h2>Klucz odpowiedzi (do wydruku)</h2>
+      <span class="phase-meta">materiał dla nauczyciela</span>
+    </div>
+
+    <div class="key-grid">
+      <div>
+        <h3>Ćw. 3A — przyimki</h3>
+        <ol>
+          <li>w pracy</li><li>na stole</li><li>w Warszawie</li>
+          <li>na poczcie</li><li>o wakacjach</li><li>na dworcu</li>
+        </ol>
+        <h3>Ćw. 3B — formy</h3>
+        <ol>
+          <li>stole</li><li>pokoju</li><li>bracie</li><li>mieście</li>
+          <li>samochodzie</li><li>szkole</li><li>siostrze</li><li>wsi</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Ćw. 4A — poprawki</h3>
+        <ol>
+          <li>w Polsce</li><li>na stole</li><li>o kocie</li><li>w szkole</li><li>w samochodzie</li>
+        </ol>
+        <h3>Ćw. 4B — dopasowanie</h3>
+        <ol>
+          <li>Gdzie telefon? → b</li>
+          <li>O czym rozmawiacie? → a</li>
+          <li>Gdzie pracujesz? → c</li>
+          <li>O kim myślisz? → d</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Miejscownik · A2 · 60 min — materiał przygotowany do lekcji indywidualnej
+  </footer>
+
+</div>
+
+</body></html>

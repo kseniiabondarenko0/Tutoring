@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Notebook — Love, Rules & Choices</title>
+<meta name="claude:search" content="An interactive A1+ English lesson built around the romantic film The Notebook, practising modal verbs: can, must, have to, should, may and might. Students tick film memories, learn vocabulary with flip cards, put the story in order, do graded modal-verb exercises and speak with countdown timers. Styled like a vintage 1940s love letter on cream paper with sepia ink and lake-blue accents. Similar to an ESL film worksheet or movie discussion lesson.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design plan: vintage 1940s letter — cream paper, sepia ink, lake blue, faded rose. Fraunces headings, Caveat handwriting, JetBrains Mono labels. */
+:root{--paper:#F3EADB;--card:#FBF6EC;--ink:#2E2621;--soft:#6B5A4C;--sepia:#7A5235;--lake:#3F6B78;--rose:#A9473C;--line:#DCCDB3;--ok:#4F7A4A;--okbg:#E4EEDC;--bad:#A9473C;--badbg:#F6DFD9}
+@media (prefers-color-scheme:dark){:root{--paper:#1E1A17;--card:#28221E;--ink:#F0E6D6;--soft:#B9A893;--sepia:#D3A47A;--lake:#7FB0BE;--rose:#E08A7C;--line:#43392F;--ok:#9BCB8F;--okbg:#2B3A27;--bad:#E08A7C;--badbg:#45282299}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .4em}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sepia)}
+.hand{font-family:Caveat,cursive;font-size:1.35rem;color:var(--lake)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;color:var(--soft);font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:6px 10px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+nav.top a.on{color:var(--card);background:var(--sepia)}
+.bar{height:3px;background:var(--lake);width:0;transition:width .2s}
+</style>
+<nav class="top" aria-label="Lesson sections">
+  <div class="wrap" id="navlinks">
+    <a href="#warmup">1 · Warm-up</a><a href="#memory">2 · Film memory</a><a href="#words">3 · Words</a><a href="#story">4 · Story</a><a href="#modals">5 · Modals</a><a href="#practice">6 · Practice</a><a href="#advice">7 · Dear Allie</a><a href="#boss">8 · Final Boss</a><a href="#homework">9 · Homework</a><a href="#key">Key</a>
+  </div>
+  <div class="bar" id="bar"></div>
+</nav>
+
+<style>
+.hero{padding:56px 0 40px;position:relative}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-style:italic;font-weight:400}
+.hero h1 b{font-style:normal;font-weight:600;color:var(--rose)}
+.hero p.lead{max-width:560px;color:var(--soft);font-size:1.05rem}
+.stamp{position:absolute;right:20px;top:46px;width:120px;height:120px;border:2px dashed var(--rose);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);color:var(--rose);font-family:"JetBrains Mono",monospace;font-size:.7rem;line-height:1.3;opacity:.85}
+.stamp b{display:block;font-family:Fraunces,serif;font-size:1.4rem;font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:.85rem}
+@media (max-width:640px){.stamp{position:static;transform:rotate(-6deg);margin-bottom:16px}}
+</style>
+<header class="hero wrap">
+  <div class="stamp"><div>SEABROOK<b>Summer</b>1940 ✉</div></div>
+  <div class="mono">English · A1+ · Film lesson</div>
+  <h1>The <b>Notebook</b><br>Love, Rules &amp; Choices</h1>
+  <p class="lead">We watched the film. Now let's talk about it — and practise <strong>can, must, have to, should, may</strong> and <strong>might</strong> with Noah and Allie.</p>
+  <p class="hand">“Every story starts with one summer…”</p>
+  <div class="meta"><span>⏱ 60 min</span><span>🎬 The Notebook (2004)</span><span>🗣 Speaking first</span></div>
+</header>
+
+<style>
+section.s{padding:40px 0;border-top:1px solid var(--line)}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:1.9rem}
+.shead .num{font-family:Fraunces,serif;font-style:italic;color:var(--rose);font-size:1.9rem}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 1px 0 var(--line)}
+.task h3{font-size:1.2rem}
+.instr{color:var(--soft);margin:0 0 14px}
+.pl{font-size:.85rem;color:var(--lake);border-left:3px solid var(--lake);padding:4px 10px;margin:10px 0;background:color-mix(in srgb,var(--lake) 8%,transparent);border-radius:0 6px 6px 0}
+.btn{border:1px solid var(--sepia);background:var(--sepia);color:var(--card);border-radius:8px;padding:8px 16px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--sepia)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--sepia)}
+.timer{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 14px;background:var(--paper)}
+.timer .t{font-family:"JetBrains Mono",monospace;font-weight:600;min-width:46px}
+.timer.done .t{color:var(--rose)}
+.timer button{border:none;background:var(--lake);color:#fff;border-radius:99px;padding:4px 12px;font-size:.8rem}
+.timer button.r{background:transparent;color:var(--soft)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.flip{perspective:900px;height:140px;border:none;background:none;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line)}
+.flip .f{background:var(--paper);color:var(--ink);font-family:Fraunces,serif;font-size:1.05rem}
+.flip .b{background:var(--lake);color:#fff;transform:rotateY(180deg);font-size:.9rem}
+.flip .f small{font-family:"JetBrains Mono",monospace;font-size:.65rem;color:var(--soft);margin-top:8px}
+</style>
+
+<section class="s wrap" id="warmup">
+  <div class="shead"><span class="num">01</span><h2>Warm-up: Did you like it?</h2></div>
+  <p class="instr">Click a card. Answer the question. Speak for one minute.</p>
+  <div class="task">
+    <div class="flips" id="warmFlips"></div>
+    <div class="row"><span class="timer" data-sec="60"></span><button class="btn ghost" data-reset="warmFlips">↺ Reset cards</button></div>
+  </div>
+  <style>
+  .scale{display:flex;gap:8px;flex-wrap:wrap}
+  .scale button{flex:1;min-width:110px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 6px;color:var(--ink)}
+  .scale button span{display:block;font-size:1.8rem}
+  .scale button.sel{background:var(--rose);color:#fff;border-color:var(--rose)}
+  </style>
+  <div class="task">
+    <h3>The film was…</h3>
+    <p class="instr">Choose one and say why: <em>“The film was ___ because…”</em></p>
+    <div class="scale" id="scale">
+      <button><span>😴</span>boring</button><button><span>😐</span>OK</button><button><span>🙂</span>good</button><button><span>🌅</span>beautiful</button><button><span>😭</span>amazing</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.ticks button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 12px;text-align:left}
+.ticks button .e{font-size:1.4rem}
+.ticks button.sel{border-color:var(--lake);background:color-mix(in srgb,var(--lake) 15%,var(--paper))}
+.ticks button.ok{border-color:var(--ok);background:var(--okbg)}
+.ticks button.bad{border-color:var(--bad);background:var(--badbg)}
+.ticks button.miss{border-style:dashed;border-color:var(--ok)}
+</style>
+<section class="s wrap" id="memory">
+  <div class="shead"><span class="num">02</span><h2>Film memory: What did you see?</h2></div>
+  <p class="instr">Some things are in the film. Some things are <em>not</em> 😄 Click the things you saw.</p>
+  <div class="task">
+    <div class="ticks" id="ticks"></div>
+    <div class="row"><button class="btn" id="tickCheck">Check</button><button class="btn ghost" id="tickReset">↺ Reset</button><span class="score" id="tickScore"></span></div>
+    <div class="row"><span class="hand">Now say it: “I saw a lake. I didn't see a spaceship.”</span><span class="timer" data-sec="60"></span></div>
+    <div class="row"><a class="btn ghost" href="https://www.youtube.com/results?search_query=The+Notebook+2004+official+trailer" target="_blank" rel="noopener">▶ Watch the trailer again (YouTube)</a></div>
+  </div>
+</section>
+
+<style>
+.match{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.match button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:left;min-height:44px}
+.match button.sel{border-color:var(--lake);box-shadow:0 0 0 2px var(--lake)}
+.match button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink);opacity:.75}
+.match button.bad{background:var(--badbg);border-color:var(--bad)}
+.who{display:flex;flex-direction:column;gap:12px}
+.who .q{border-bottom:1px dashed var(--line);padding-bottom:10px}
+.who .q p{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 13px;font-size:.9rem}
+.opts button.sel{background:var(--lake);border-color:var(--lake);color:#fff}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+@media (max-width:600px){.match{grid-template-columns:1fr}}
+</style>
+<section class="s wrap" id="words">
+  <div class="shead"><span class="num">03</span><h2>Words from the film</h2></div>
+  <p class="instr">Click a card to see the meaning. Say a sentence about the film with each word.</p>
+  <div class="task">
+    <div class="flips" id="vocabFlips"></div>
+    <div class="row"><button class="btn ghost" data-reset="vocabFlips">↺ Reset cards</button></div>
+  </div>
+  <div class="task">
+    <h3>A · Match the word and the meaning</h3>
+    <p class="instr">Click a word, then click its meaning.</p>
+    <div class="match"><div class="col" id="mLeft"></div><div class="col" id="mRight"></div></div>
+    <div class="row"><button class="btn ghost" id="mReset">↺ Reset</button><span class="score" id="mScore"></span></div>
+  </div>
+  <div class="task">
+    <h3>B · Who is it?</h3>
+    <p class="instr">Read and click the right person.</p>
+    <div class="who" id="who"></div>
+    <div class="row"><button class="btn" data-check="who">Check</button><button class="btn ghost" data-clear="who">↺ Reset</button><span class="score" id="whoScore"></span></div>
+  </div>
+</section>
+
+<style>
+.order{display:flex;flex-direction:column;gap:8px}
+.order button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 14px}
+.order button .n{flex:none;width:28px;height:28px;border-radius:50%;border:1px dashed var(--sepia);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--sepia)}
+.order button.sel .n{background:var(--sepia);color:var(--card);border-style:solid}
+.order button.ok{border-color:var(--ok);background:var(--okbg)}
+.order button.bad{border-color:var(--bad);background:var(--badbg)}
+.tf{display:flex;flex-direction:column;gap:8px}
+.tf .q{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px dashed var(--line);padding:6px 0;flex-wrap:wrap}
+</style>
+<section class="s wrap" id="story">
+  <div class="shead"><span class="num">04</span><h2>The story</h2></div>
+  <div class="task">
+    <h3>A · Put the story in order</h3>
+    <p class="instr">Click the sentences in the right order: first, second, third… Click again to undo.</p>
+    <div class="order" id="order"></div>
+    <div class="row"><button class="btn" id="oCheck">Check</button><button class="btn ghost" id="oReset">↺ Reset</button><span class="score" id="oScore"></span></div>
+  </div>
+  <div class="task">
+    <h3>B · True or False?</h3>
+    <p class="instr">If it's false — say the correct sentence!</p>
+    <div class="tf" id="tf"></div>
+    <div class="row"><button class="btn" data-check="tf">Check</button><button class="btn ghost" data-clear="tf">↺ Reset</button><span class="score" id="tfScore"></span></div>
+  </div>
+  <div class="task">
+    <h3>🗣 Tell me the story</h3>
+    <p class="instr">Close your eyes 🙈 and tell the story in 5 sentences. Use: <em>first, then, after that, in the end.</em></p>
+    <span class="timer" data-sec="120"></span>
+  </div>
+</section>
+
+<style>
+.rule{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mcard{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper);position:relative}
+.mcard h4{margin:0 0 4px;font-family:Fraunces,serif;font-size:1.25rem;color:var(--rose)}
+.mcard .use{font-family:"JetBrains Mono",monospace;font-size:.7rem;text-transform:uppercase;color:var(--sepia);letter-spacing:.06em}
+.mcard p{margin:8px 0 0;font-size:.93rem}
+.mcard .ex{font-family:Caveat,cursive;font-size:1.25rem;color:var(--lake);line-height:1.25}
+.mcard .plw{font-size:.8rem;color:var(--soft)}
+.formula{margin-top:16px;border:2px solid var(--rose);border-radius:12px;padding:14px 18px;background:var(--card)}
+.formula code{font-family:"JetBrains Mono",monospace;background:var(--paper);padding:2px 6px;border-radius:4px}
+.formula .x{color:var(--bad);text-decoration:line-through}
+</style>
+<section class="s wrap" id="modals">
+  <div class="shead"><span class="num">05</span><h2>Modals: rules, skills &amp; advice</h2></div>
+  <p class="instr">Allie's parents have a lot of rules. Noah has a lot of skills. And we have a lot of advice for Allie. 😏</p>
+  <div class="rule">
+    <div class="mcard"><span class="use">ability · permission</span><h4>can / can't</h4><p class="ex">Noah can build a house.<br>Allie can't see Noah.</p></div>
+    <div class="mcard"><span class="use">strong rule · “I say so!”</span><h4>must / mustn't</h4><p class="ex">“You must come home!”<br>“You mustn't see that boy!”</p></div>
+    <div class="mcard"><span class="use">rule · necessity</span><h4>have to / don't have to</h4><p class="ex">Noah has to work every day.<br>Allie doesn't have to work.</p></div>
+    <div class="mcard"><span class="use">advice</span><h4>should / shouldn't</h4><p class="ex">Allie should follow her heart.<br>She shouldn't marry Lon.</p></div>
+    <div class="mcard"><span class="use">maybe · polite asking</span><h4>may / might</h4><p class="ex">Noah might come back.<br>“May I sit here?”</p></div>
+  </div>
+  <div class="formula">
+    <strong>The golden rule ✉</strong><br>
+    modal + verb: <code>She can swim.</code> &nbsp;— no <code>to</code>, no <code>-s</code>: <span class="x">She cans to swim</span><br>
+    ⚠️ <strong>have to</strong> is different: <code>He has to work.</code> <code>She doesn't have to work.</code><br>⚠️ <strong>mustn't</strong> = it's forbidden ❌ &nbsp;·&nbsp; <strong>don't have to</strong> = it's not necessary, but you can 🙂
+  </div>
+</section>
+
+<style>
+.mc{display:flex;flex-direction:column;gap:12px}
+.mc .q{border-bottom:1px dashed var(--line);padding-bottom:10px}
+.mc .q p{margin:0 0 6px}
+.mc .q .n,.fix .n{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--sepia);margin-right:6px}
+.fix{display:flex;flex-direction:column;gap:10px}
+.fix .q{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center}
+.fix .wrong{text-decoration:line-through wavy var(--rose);text-decoration-thickness:1px}
+.fix input,textarea{width:100%;font:inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 10px}
+.fix input.ok{border-color:var(--ok);background:var(--okbg)}
+.fix input.bad{border-color:var(--bad);background:var(--badbg)}
+.write{display:grid;gap:8px}
+.write label{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center}
+.write label span{font-family:Caveat,cursive;font-size:1.3rem;color:var(--lake)}
+@media (max-width:600px){.fix .q,.write label{grid-template-columns:1fr}}
+</style>
+<section class="s wrap" id="practice">
+  <div class="shead"><span class="num">06</span><h2>Practice</h2></div>
+  <div class="task">
+    <h3>A · Choose the right modal</h3>
+    <p class="instr">Read the sentence. Click the best word.</p>
+    <div class="mc" id="mcA"></div>
+    <div class="row"><button class="btn" data-check="mcA">Check</button><button class="btn ghost" data-clear="mcA">↺ Reset</button><span class="score" id="mcAScore"></span></div>
+  </div>
+  <div class="task">
+    <h3>B · Find the mistake</h3>
+    <p class="instr">Every sentence has one mistake. Write the correct sentence.</p>
+    <div class="fix" id="fix"></div>
+    <div class="row"><button class="btn" id="fixCheck">Check</button><button class="btn ghost" id="fixReset">↺ Reset</button><span class="score" id="fixScore"></span></div>
+  </div>
+  <div class="task">
+    <h3>C · Mom's rules vs. your rules</h3>
+    <p class="instr">Allie's mother is very strict. Write her rules. Then write <em>your</em> rules for Allie.</p>
+    <div class="write">
+      <label><span>Allie must…</span><input></label>
+      <label><span>Allie mustn't…</span><input></label>
+      <label><span>Allie has to…</span><input></label>
+      <label><span>Allie can't…</span><input></label>
+      <label><span>My rule: Allie can…</span><input></label>
+      <label><span>Allie should…</span><input></label>
+      <label><span>Allie doesn't have to…</span><input></label>
+      <label><span>Allie might…</span><input></label>
+    </div>
+  </div>
+  <div class="task">
+    <h3>🗣 And you?</h3>
+    <p class="instr">Talk about rules in <strong>your</strong> family (when you were a child or now).</p>
+    <p class="hand">In my family, I have to… · I don't have to… · I can't… · My parents say I must…</p>
+    <span class="timer" data-sec="90"></span>
+  </div>
+</section>
+
+<style>
+.adv .flip{height:190px}
+.adv .flip .f{font-size:1rem;line-height:1.4}
+.opinion{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.opinion div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:8px;padding:12px 14px;font-family:Fraunces,serif}
+</style>
+<section class="s wrap" id="advice">
+  <div class="shead"><span class="num">07</span><h2>Dear Allie… 💌</h2></div>
+  <div class="task adv">
+    <h3>Advice cards</h3>
+    <p class="instr">Read the problem. Give advice with <strong>should / shouldn't</strong>. Click the card for help words. One minute per card.</p>
+    <div class="flips" id="advFlips"></div>
+    <div class="row"><span class="timer" data-sec="60"></span><button class="btn ghost" data-reset="advFlips">↺ Reset cards</button></div>
+  </div>
+  <div class="task">
+    <h3>Opinion corner</h3>
+    <p class="instr">What do you think? Say <em>I think… / I don't think… / Maybe…</em></p>
+    <div class="opinion">
+      <div>Is Allie's mother a bad person? Why did she hide the letters?</div>
+      <div>Can you love one person all your life?</div>
+      <div>Is the film realistic — or only a fairy tale?</div>
+      <div>Should parents choose a husband or wife for their children?</div>
+      <div>What might happen if Allie chooses Lon?</div>
+      <div>Would you watch the film again? Who should watch it?</div>
+    </div>
+    <div class="row"><span class="timer" data-sec="120"></span></div>
+  </div>
+</section>
+
+<style>
+.boss{background:linear-gradient(135deg,var(--sepia),var(--rose));color:#fff;border-radius:16px;padding:26px}
+.boss h3{font-size:1.6rem}
+.boss textarea{min-height:160px;margin-top:10px;font-family:Caveat,cursive;font-size:1.4rem;line-height:1.35}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:14px}
+.checks div{background:rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;font-size:.9rem;transition:background .3s}
+.checks div.lit{background:#fff;color:var(--sepia);font-weight:600}
+.checks div::before{content:"○ "}.checks div.lit::before{content:"✓ "}
+</style>
+<section class="s wrap" id="boss">
+  <div class="shead"><span class="num">08</span><h2>🏆 Final Boss: You are the director</h2></div>
+  <div class="boss">
+    <h3>Change the ending!</h3>
+    <p>Allie, Noah and Lon need a new ending. Write <strong>at least 5 sentences</strong> and use <strong>every</strong> modal group. The list lights up when you do it.</p>
+    <p class="hand" style="color:#fff">In my film, Allie… · Noah can… · Lon has to… · They might…</p>
+    <textarea id="bossText" placeholder="Write your ending here…"></textarea>
+    <div class="checks">
+      <div data-c="can">can / can't</div><div data-c="must">must / mustn't</div><div data-c="have">have to / has to / don't have to</div><div data-c="should">should / shouldn't</div><div data-c="might">may / might</div><div data-c="five">5 sentences</div>
+    </div>
+    <div class="row"><span class="timer" data-sec="300"></span><span id="bossWin" style="font-family:Fraunces,serif;font-style:italic"></span></div>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:6px 16px}
+.tabs button.on{background:var(--ink);color:var(--paper)}
+.hw{display:none}.hw.on{display:block}
+.box{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.box span{border:1px dashed var(--sepia);border-radius:6px;padding:2px 10px;font-family:"JetBrains Mono",monospace;font-size:.8rem}
+.hw ol{padding-left:22px}.hw li{margin-bottom:6px}
+.letter{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:Caveat,cursive;font-size:1.35rem;line-height:1.5;color:var(--lake)}
+</style>
+<section class="s wrap" id="homework">
+  <div class="shead"><span class="num">09</span><h2>Homework</h2></div>
+  <p class="instr">Choose one — or do all three if you're brave. 😉</p>
+  <div class="task">
+    <div class="tabs" id="hwTabs"><button class="on" data-hw="0">🟢 Easy</button><button data-hw="1">🟡 Medium</button><button data-hw="2">🔴 Challenge</button></div>
+    <div class="hw on">
+      <h3>Fill in the gaps</h3>
+      <p class="instr">Use the words in the box. Use every word once.</p>
+      <div class="box"><span>can</span><span>can't</span><span>must</span><span>mustn't</span><span>has to</span><span>doesn't have to</span><span>should</span><span>shouldn't</span><span>might</span><span>May</span></div>
+      <ol>
+        <li>Noah ______ swim very well.</li>
+        <li>Allie's father says: “You ______ go out after ten o'clock!”</li>
+        <li>Noah works in a factory. He ______ get up at 6 a.m. every day.</li>
+        <li>Allie is rich, so she ______ cook dinner.</li>
+        <li>“______ I come in?” — “Yes, of course.”</li>
+        <li>I think Allie ______ talk to her mother.</li>
+        <li>Old Allie ______ remember Noah.</li>
+        <li>Take an umbrella! It ______ rain today.</li>
+        <li>You ______ watch this film without tissues! 😅</li>
+        <li>Soldiers ______ follow the rules.</li>
+      </ol>
+    </div>
+    <div class="hw">
+      <h3>Noah's letter</h3>
+      <p class="instr">You are Noah. Write a letter to Allie (6–8 sentences). Use at least 4 different modals.</p>
+      <div class="letter">Dear Allie,<br>It's letter number 365. I can't… I must… You should… Maybe you might… I don't have to… but I want to… I have to…<br>Love, Noah</div>
+    </div>
+    <div class="hw">
+      <h3>My review of <em>The Notebook</em></h3>
+      <p class="instr">Write a short review (about 80 words). Give the film ⭐ from 1 to 5. Use at least 3 modals.</p>
+      <ul>
+        <li>What is the film about? (2–3 sentences)</li>
+        <li>What did you like? What didn't you like?</li>
+        <li>Who should watch it? Who shouldn't? 🍿</li>
+        <li><em>“You might cry, but you must…”</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+details.key{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:18px 0 60px}
+details.key summary{cursor:pointer;font-family:Fraunces,serif;font-size:1.3rem}
+details.key h4{font-family:"JetBrains Mono",monospace;font-size:.78rem;text-transform:uppercase;color:var(--sepia);margin:18px 0 6px;letter-spacing:.06em}
+details.key p{margin:0;font-size:.95rem}
+</style>
+<section class="wrap" id="key">
+  <details class="key">
+    <summary>🔑 Answer key (for the teacher)</summary>
+    <div id="keyBody"></div>
+  </details>
+</section>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.!?,]/g,"").replace(/\s+/g," ").trim();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- Data ---------- */
+const warm=[["Did you like the film?","Yes, I did / No, I didn't, because…"],["Who is your favourite character?","My favourite character is… because he/she…"],["Did you cry? 😭","I cried when… / I didn't cry."],["Is it a happy or a sad film?","I think it's… because…"],["What is your favourite scene?","My favourite scene is when…"],["Do you like romantic films?","I like / I don't like… I prefer…"]];
+const vocab=[["💘","fall in love","start to love someone","zakochać się"],["💰","rich","has a lot of money","bogaty"],["🪙","poor","has very little money","biedny"],["👨‍👩‍👧","parents","mother and father","rodzice"],["✉️","a letter","a message on paper","list"],["✍️","write","make words with a pen","pisać"],["⏳","wait","stay until something happens","czekać"],["🧠","remember","keep in your head","pamiętać"],["🌫️","forget","not remember","zapomnieć"],["🤔","choose","take one from two or more","wybrać"],["🏡","build","make a house or a wall","budować"],["⚔️","a war","countries fight","wojna"],["😠","angry","very not happy with someone","zły"],["☀️","a summer","June, July, August","lato"]];
+const matchPairs=[["rich","has a lot of money"],["poor","has very little money"],["forget","not remember"],["choose","take one from two or more"],["wait","stay until something happens"],["a war","countries fight"],["build","make a house or a wall"]];
+const people=["Noah","Allie","Allie's mother","Lon","old Noah","old Allie"];
+const who=[["He is poor, but he can build a house. He loves Allie.","Noah"],["She is rich and she likes painting.","Allie"],["She hides the letters. She doesn't like Noah.","Allie's mother"],["He is rich and handsome. He wants to marry Allie.","Lon"],["He reads a story from a notebook every day.","old Noah"],["She lives in a care home. She can't remember her family.","old Allie"]];
+const story=["It is summer 1940. Noah sees Allie at a carnival and falls in love.","They spend a beautiful summer together.","Allie's parents are angry because Noah is poor. Allie must go home.","Noah writes a letter every day for a year, but Allie's mother hides the letters.","There is a war. Noah and Allie are far apart.","Allie meets Lon. He is rich, and they want to get married.","Noah builds the big white house. Allie sees his photo in a newspaper and visits him.","Allie chooses Noah. Many years later, old Noah reads their story to Allie."];
+const tf=[["Noah and Allie meet in the winter.","False"],["Allie's family is rich.","True"],["Noah writes 365 letters.","True"],["Allie reads all the letters.","False"],["Lon is poor.","False"],["Noah builds a house.","True"],["Allie chooses Lon.","False"],["Old Allie can remember everything.","False"]];
+const things=[["🚣","a boat",1],["🌊","a lake",1],["🦢","birds",1],["🌧️","rain",1],["🏡","a big white house",1],["✉️","letters",1],["🎡","a carnival",1],["💃","a dance in the street",1],["🎨","a painting",1],["📓","a notebook",1],["📱","a mobile phone",0],["🚀","a spaceship",0],["🐘","an elephant",0],["💻","a laptop",0],["⛄","a snowman",0]];
+const mcA=[["Noah ___ build a house. He is very good with his hands.",["can","must","might"],"can"],["Allie's mother says: “You ___ see that boy again!”",["mustn't","don't have to","might"],"mustn't"],["Allie is rich. She ___ work. Her parents pay for everything.",["doesn't have to","mustn't","can't"],"doesn't have to"],["There's no umbrella and it's raining! They ___ run to the house.",["have to","don't have to","may"],"have to"],["Allie is sad. Her friend says: “You ___ talk to your mother.”",["should","mustn't","can't"],"should"],["“Where is Noah?” — “I don't know. He ___ be at the lake.”",["might","mustn't","doesn't have to"],"might"],["Old Allie ___ remember her children.",["can't","mustn't","shouldn't"],"can't"],["Noah: “___ I sit here?” — Allie: “Yes, you can.”",["May","Must","Should"],"May"],["It's a big party. Allie ___ wear a nice dress. It's the rule!",["has to","might","doesn't have to"],"has to"],["Allie ___ marry Lon. She doesn't love him!",["shouldn't","can","has to"],"shouldn't"],["Noah writes: “I ___ forget you. Never!”",["can't","don't have to","may"],"can't"],["Allie ___ come back one day. Nobody knows.",["might","must","has to"],"might"]];
+const fix=[["Noah cans dance.",["noah can dance"]],["Allie must to go home.",["allie must go home"]],["She have to study.",["she has to study"]],["You should to read the letters.",["you should read the letters"]],["Lon can plays tennis.",["lon can play tennis"]],["Allie don't have to work.",["allie doesn't have to work","allie does not have to work"]],["Noah might comes back.",["noah might come back"]],["Do you can swim?",["can you swim"]],["She mustn't to cry.",["she mustn't cry","she must not cry"]],["Should Allie marries Lon?",["should allie marry lon"]]];
+const adv=[["Allie has two men: Noah and Lon. Who should she choose?","She should choose… because… She shouldn't…"],["Allie finds the letters. Her mother hid them for years. What should Allie do?","She should talk to… / She shouldn't be…"],["Noah writes 365 letters, but Allie doesn't answer. What should he do?","He should… / He shouldn't stop…"],["Allie's parents say: “Noah is poor. You can't love him.” Are they right?","They should… / Money is (not) important because…"],["Old Allie can't remember Noah. What should Noah do?","He should read… / He shouldn't leave…"],["Your friend loves a boy, but her parents say “No!” What should she do?","She should… / She might… / She doesn't have to…"]];
+const hwKey=["can","mustn't","has to","doesn't have to","May","should","can't","might","shouldn't","must"];
+
+/* ---------- Flip cards ---------- */
+function flips(id,data,front,back){const el=$("#"+id);el.innerHTML=data.map(d=>`<button class="flip"><div class="in"><div class="f">${front(d)}</div><div class="b">${back(d)}</div></div></button>`).join("");}
+flips("warmFlips",warm,d=>`${d[0]}<small>click for help</small>`,d=>`<em>${d[1]}</em>`);
+flips("vocabFlips",vocab,d=>`<span style="font-size:2rem">${d[0]}</span>${d[1]}`,d=>`${d[2]}`);
+flips("advFlips",adv,d=>`${d[0]}<small>click for help</small>`,d=>`<em>${d[1]}</em>`);
+document.addEventListener("click",e=>{const f=e.target.closest(".flip");if(f)f.classList.toggle("on");const r=e.target.closest("[data-reset]");if(r)$$(".flip",$("#"+r.dataset.reset)).forEach(x=>x.classList.remove("on"));});
+
+/* ---------- Timers ---------- */
+$$(".timer").forEach(t=>{let sec=+t.dataset.sec,left=sec,iv=null;const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+ t.innerHTML=`⏱ <span class="t">${fmt(sec)}</span><button>Start</button><button class="r">↺</button>`;const [go,rs]=$$("button",t),out=$(".t",t);
+ go.onclick=()=>{if(iv){clearInterval(iv);iv=null;go.textContent="Start";return}if(left<=0)left=sec;t.classList.remove("done");go.textContent="Pause";iv=setInterval(()=>{left--;out.textContent=fmt(left);if(left<=0){clearInterval(iv);iv=null;go.textContent="Start";t.classList.add("done");out.textContent="Time!"}},1000)};
+ rs.onclick=()=>{clearInterval(iv);iv=null;left=sec;out.textContent=fmt(sec);go.textContent="Start";t.classList.remove("done")};});
+
+/* ---------- Scale ---------- */
+$$("#scale button").forEach(b=>b.onclick=()=>{$$("#scale button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")});
+
+/* ---------- Film memory ---------- */
+const tk=$("#ticks");tk.innerHTML=shuffle(things).map(t=>`<button data-in="${t[2]}"><span class="e">${t[0]}</span>${t[1]}</button>`).join("");
+$$("button",tk).forEach(b=>b.onclick=()=>{b.classList.remove("ok","bad","miss");b.classList.toggle("sel")});
+$("#tickCheck").onclick=()=>{let ok=0;$$("button",tk).forEach(b=>{const sel=b.classList.contains("sel"),inF=b.dataset.in==="1";b.classList.remove("ok","bad","miss");if(sel&&inF){b.classList.add("ok");ok++}else if(sel&&!inF)b.classList.add("bad");else if(!sel&&inF)b.classList.add("miss");else ok++;});$("#tickScore").textContent=`${ok} / ${things.length} correct`;};
+$("#tickReset").onclick=()=>{$$("button",tk).forEach(b=>b.classList.remove("sel","ok","bad","miss"));$("#tickScore").textContent=""};
+
+/* ---------- Matching ---------- */
+function buildMatch(){let pick=null,done=0;$("#mLeft").innerHTML=shuffle(matchPairs).map(p=>`<button data-w="${p[0]}">${p[0]}</button>`).join("");$("#mRight").innerHTML=shuffle(matchPairs).map(p=>`<button data-w="${p[0]}">${p[1]}</button>`).join("");$("#mScore").textContent="";
+ $$("#mLeft button").forEach(b=>b.onclick=()=>{if(b.classList.contains("ok"))return;$$("#mLeft button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");pick=b});
+ $$("#mRight button").forEach(b=>b.onclick=()=>{if(!pick||b.classList.contains("ok"))return;if(b.dataset.w===pick.dataset.w){b.classList.add("ok");pick.classList.add("ok");pick.classList.remove("sel");pick=null;done++;$("#mScore").textContent=`${done} / ${matchPairs.length}`+(done===matchPairs.length?" — perfect! ✉":"")}else{b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),600)}});}
+buildMatch();$("#mReset").onclick=buildMatch;
+
+/* ---------- Generic option tasks ---------- */
+function optTask(id,items,optsFn,ansFn,textFn){$("#"+id).innerHTML=items.map((it,i)=>`<div class="q" data-a="${ansFn(it)}"><p><span class="n">${i+1}.</span>${textFn(it)}</p><div class="opts">${optsFn(it).map(o=>`<button>${o}</button>`).join("")}</div></div>`).join("");
+ $$("#"+id+" .opts button").forEach(b=>b.onclick=()=>{$$("button",b.parentNode).forEach(x=>x.classList.remove("sel","ok","bad"));b.classList.add("sel")});}
+optTask("who",who,()=>people,it=>it[1],it=>it[0]);
+optTask("tf",tf,()=>["True","False"],it=>it[1],it=>it[0]);
+optTask("mcA",mcA,it=>it[1],it=>it[2],it=>it[0].replace("___",'<strong style="color:var(--rose)">_____</strong>'));
+$$("[data-check]").forEach(b=>b.onclick=()=>{const id=b.dataset.check;let ok=0,qs=$$("#"+id+" .q");qs.forEach(q=>{const s=$(".sel,.ok,.bad",q);$$("button",q).forEach(x=>x.classList.remove("ok","bad"));if(!s)return;if(s.textContent===q.dataset.a){s.classList.add("ok");ok++}else s.classList.add("bad")});$("#"+id+"Score").textContent=`${ok} / ${qs.length}`+(ok===qs.length?" — brilliant! 💌":"");});
+$$("[data-clear]").forEach(b=>b.onclick=()=>{const id=b.dataset.clear;$$("#"+id+" .opts button").forEach(x=>x.classList.remove("sel","ok","bad"));$("#"+id+"Score").textContent=""});
+
+/* ---------- Story order ---------- */
+let seq=[];function buildOrder(){seq=[];const o=$("#order");o.innerHTML=shuffle(story.map((s,i)=>[s,i])).map(s=>`<button data-i="${s[1]}"><span class="n">·</span><span>${s[0]}</span></button>`).join("");$("#oScore").textContent="";
+ $$("button",o).forEach(b=>b.onclick=()=>{$$("button",o).forEach(x=>x.classList.remove("ok","bad"));const i=b.dataset.i,k=seq.indexOf(i);if(k>-1)seq.splice(k,1);else seq.push(i);$$("button",o).forEach(x=>{const p=seq.indexOf(x.dataset.i);x.classList.toggle("sel",p>-1);$(".n",x).textContent=p>-1?p+1:"·"})});}
+buildOrder();$("#oReset").onclick=buildOrder;
+$("#oCheck").onclick=()=>{let ok=0;$$("#order button").forEach(b=>{const p=seq.indexOf(b.dataset.i);b.classList.remove("ok","bad");if(p<0)return;if(p===+b.dataset.i){b.classList.add("ok");ok++}else b.classList.add("bad")});$("#oScore").textContent=`${ok} / ${story.length} in the right place`;};
+
+/* ---------- Find the mistake ---------- */
+$("#fix").innerHTML=fix.map((f,i)=>`<div class="q"><div><span class="n">${i+1}.</span><span class="wrong">${f[0]}</span></div><input data-i="${i}" placeholder="Write the correct sentence"></div>`).join("");
+$("#fixCheck").onclick=()=>{let ok=0;$$("#fix input").forEach(inp=>{inp.classList.remove("ok","bad");if(!inp.value.trim())return;const good=fix[inp.dataset.i][1].includes(norm(inp.value));inp.classList.add(good?"ok":"bad");if(good)ok++});$("#fixScore").textContent=`${ok} / ${fix.length}`;};
+$("#fixReset").onclick=()=>{$$("#fix input").forEach(i=>{i.value="";i.classList.remove("ok","bad")});$("#fixScore").textContent=""};
+
+/* ---------- Final Boss ---------- */
+const tests={can:/\b(can|can't|cannot)\b/i,must:/\b(must|mustn't)\b/i,have:/\b(have to|has to|had to|don't have to|doesn't have to)\b/i,should:/\b(should|shouldn't)\b/i,might:/\b(may|might)\b/i};
+$("#bossText").addEventListener("input",e=>{const v=e.target.value.replace(/[’]/g,"'");let all=true;for(const k in tests){const on=tests[k].test(v);$(`[data-c="${k}"]`).classList.toggle("lit",on);all=all&&on}const n=v.split(/[.!?]+/).filter(s=>s.trim().split(/\s+/).length>=3).length;$('[data-c="five"]').classList.toggle("lit",n>=5);$("#bossWin").textContent=all&&n>=5?"🎬 And… cut! Boss defeated.":""});
+
+/* ---------- Homework tabs ---------- */
+$$("#hwTabs button").forEach(b=>b.onclick=()=>{$$("#hwTabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".hw").forEach((h,i)=>h.classList.toggle("on",i==b.dataset.hw))});
+
+/* ---------- Answer key ---------- */
+$("#keyBody").innerHTML=`
+<h4>2 · Film memory</h4><p>In the film: ${things.filter(t=>t[2]).map(t=>t[1]).join(", ")}. Not in the film: ${things.filter(t=>!t[2]).map(t=>t[1]).join(", ")}.</p>
+<h4>3A · Matching</h4><p>${matchPairs.map(p=>`${p[0]} — ${p[1]}`).join("; ")}</p>
+<h4>3B · Who is it?</h4><p>${who.map((w,i)=>`${i+1} ${w[1]}`).join(" · ")}</p>
+<h4>4A · Story order</h4><p>${story.map((s,i)=>`${i+1}. ${s}`).join("<br>")}</p>
+<h4>4B · True / False</h4><p>${tf.map((t,i)=>`${i+1} ${t[1][0]}`).join(" · ")} — 1 summer · 4 her mother hides them · 5 Lon is rich · 7 she chooses Noah · 8 she can't remember</p>
+<h4>6A · Choose the modal</h4><p>${mcA.map((m,i)=>`${i+1} ${m[2]}`).join(" · ")}</p>
+<h4>6B · Find the mistake</h4><p>${fix.map((f,i)=>`${i+1}. ${f[1][0].replace(/^./,c=>c.toUpperCase())}${f[0].endsWith("?")?"?":"."}`).join("<br>")}</p>
+<h4>Homework · Easy</h4><p>${hwKey.map((k,i)=>`${i+1} ${k}`).join(" · ")}</p>
+<h4>6C, 7, 8, Medium &amp; Challenge</h4><p>Open answers — teacher checks. Watch for: <em>must to / cans / she have to</em>, and <em>mustn't</em> vs <em>don't have to</em>.</p>`;
+
+/* ---------- Nav tracking ---------- */
+const secs=$$("#navlinks a").map(a=>$(a.getAttribute("href")));
+addEventListener("scroll",()=>{const y=scrollY+120;let cur=0;secs.forEach((s,i)=>{if(s&&s.offsetTop<=y)cur=i});$$("#navlinks a").forEach((a,i)=>a.classList.toggle("on",i===cur));$("#bar").style.width=Math.min(100,scrollY/(document.body.scrollHeight-innerHeight)*100)+"%";},{passive:true});
+</script>
+</body>
+</html>

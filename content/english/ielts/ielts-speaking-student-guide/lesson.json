@@ -1,0 +1,14 @@
+{
+  "title": "IELTS Speaking: Student Guide",
+  "description": "Памятка для ученика: три части Speaking, критерии оценки, полезные фразы, типичные ошибки и как готовиться к экзамену.",
+  "type": "reference",
+  "level": "",
+  "lang": "en",
+  "exercises": false,
+  "added": "2026-10-05",
+  "tags": [
+    "IELTS speaking"
+  ],
+  "order": 40,
+  "entry": "content.md"
+}

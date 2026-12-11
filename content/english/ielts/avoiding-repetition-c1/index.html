@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avoiding Repetition in a Text — C1 Lesson</title>
+<meta name="claude:search" content="An interactive 45-minute C1 English grammar lesson on avoiding repetition in writing with it, this, that, those who, that of, such, do so and synonyms. Learners work through flip cards, multiple-choice and transformation tasks, paragraph repair, timed speaking and writing with a live repetition detector. Clean editorial worksheet with a sticky section navigator, collapsible answer key and three-level homework. Also known as cohesion, reference and substitution practice for IELTS writing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Unified lesson system: navy ink + per-topic accent (teal for this lesson), Fraunces headings, Inter body, JetBrains Mono labels */
+:root{--ink:#1A2744;--accent:#2F6F6A;--accent-soft:#E3EFED;--paper:#FAF8F3;--card:#FFFFFF;--line:#E4E0D6;--muted:#6B6F7B;--ok:#2E7D4F;--ok-bg:#E5F3EA;--bad:#B5263C;--bad-bg:#F8E6E9;--hl:#FBE7A1}
+@media (prefers-color-scheme:dark){:root{--ink:#E8EBF3;--accent:#6FB8B0;--accent-soft:#1E3533;--paper:#12151C;--card:#1A1E27;--line:#2C313D;--muted:#9AA0AE;--ok:#6CC28F;--ok-bg:#1B3226;--bad:#E57A8C;--bad-bg:#3A1D24;--hl:#5A4A12}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .5em}h2{font-size:1.9rem}h3{font-size:1.2rem;margin-top:1.4em}
+.mono,.label{font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}section{padding:56px 0 24px;border-bottom:1px solid var(--line)}
+.btn{font:600 .85rem Inter,sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer}.btn:hover{background:var(--ink);color:var(--paper)}.btn.acc{border-color:var(--accent);color:var(--accent)}.btn.acc:hover{background:var(--accent);color:var(--paper)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;gap:4px;overflow-x:auto;padding:10px 20px;max-width:1100px;margin:0 auto;scrollbar-width:none}
+nav.top a{font-family:"JetBrains Mono",monospace;font-size:.72rem;white-space:nowrap;text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:20px}
+nav.top a.on{background:var(--ink);color:var(--paper)}
+.bar{height:3px;background:var(--accent);width:0}
+header.hero{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.stamp{display:inline-block;border:2px solid var(--accent);color:var(--accent);font-family:"JetBrains Mono",monospace;font-size:.75rem;padding:4px 10px;border-radius:4px;transform:rotate(-2deg);margin-bottom:18px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.4rem)}.hero p.lead{font-size:1.15rem;max-width:640px;color:var(--muted)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:28px}
+.meta div{border-top:2px solid var(--ink);padding-top:8px}.meta b{display:block;font-family:Fraunces,serif;font-size:1.1rem}
+.plan{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.plan a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+.plan a span{display:block;font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--accent)}
+</style>
+<nav class="top"><div class="in" id="navin">
+<a href="#warmup">01 Warm-up</a><a href="#tools">02 Tools</a><a href="#taskA">03 Task A</a><a href="#taskB">04 Task B</a><a href="#repair">05 Repair</a><a href="#free">06 Free</a><a href="#boss">07 Final Boss</a><a href="#exit">08 Exit</a><a href="#homework">Homework</a><a href="#key">Key</a>
+</div><div class="bar" id="bar"></div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="stamp">C1 · COHESION · IELTS WRITING</div>
+<h1>Say it once. Then refer to it.</h1>
+<p class="lead">Avoiding repetition in a text with <em>it, this, that, those who, that of, such, do so</em> and synonyms — the quiet tools behind a higher Coherence &amp; Cohesion score.</p>
+<div class="meta">
+<div><span class="label">Level</span><b>C1</b></div>
+<div><span class="label">Duration</span><b>45 minutes</b></div>
+<div><span class="label">Focus</span><b>Writing + speaking</b></div>
+<div><span class="label">Source</span><b><a href="https://learnenglish.britishcouncil.org/free-resources/grammar/c1/avoiding-repetition-text" style="color:inherit">British Council C1</a></b></div>
+</div>
+<div class="plan">
+<a href="#warmup"><span>5 min</span>Warm-up</a><a href="#tools"><span>8 min</span>Tools</a><a href="#taskA"><span>5 min</span>Task A</a><a href="#taskB"><span>5 min</span>Task B</a><a href="#repair"><span>7 min</span>Repair</a><a href="#free"><span>8 min</span>Free</a><a href="#boss"><span>5 min</span>Final Boss</a><a href="#exit"><span>2 min</span>Exit</a>
+</div>
+</div></header>
+
+<style>
+.monster{font-family:Fraunces,serif;font-size:1.15rem;line-height:1.75}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
+.count{font-family:Fraunces,serif;font-size:2rem;color:var(--bad)}
+.qs{margin:16px 0 0;padding-left:20px}.qs li{margin:6px 0}
+.reveal{display:none;margin-top:16px;border-left:3px solid var(--accent);padding:4px 0 4px 16px}.reveal.show{display:block}
+</style>
+<section id="warmup"><div class="wrap">
+<span class="label">01 · Warm-up · 5 min · speaking</span>
+<h2>IELTS Speaking Part 1 — quick fire</h2>
+<p>Answer like in the real exam: <b>answer + reason + example</b>, 20–30 seconds each. Teacher quietly writes down every word you repeat. We'll need that list in two minutes.</p>
+<div class="card" style="border-left:4px solid var(--accent)">
+<div class="row" style="justify-content:space-between"><span class="label">Topic · Writing &amp; technology</span><span class="label" id="p1n">Question 1 / 8</span></div>
+<div class="qcard" id="p1q" style="margin:10px 0">Do you work or are you a student?</div>
+<div class="row"><button class="btn" id="p1prev">← Previous</button><button class="btn acc" id="p1next">Next question →</button></div>
+<div class="timer" data-sec="30" style="margin-top:12px"><span class="t">0:30</span><button data-act="go">Start</button><button data-act="reset">Reset</button></div>
+<p class="label" style="margin:16px 0 6px">Teacher's notes · words the student repeated</p>
+<input id="p1notes" placeholder="e.g. really ×4, thing ×3, very important ×2…" style="width:100%;font:1rem Inter,sans-serif;padding:9px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)">
+</div>
+<p style="margin-top:14px"><b>Bridge:</b> look at the list. Repetition in speaking is normal. In writing, the examiner notices it. Now let's see it at its worst.</p>
+<h3>The Repetition Monster</h3>
+<p>Read this paragraph aloud. How does it sound? Fix it orally, any way you can.</p>
+<div class="card"><p class="monster" id="monster">Remote work has become increasingly popular in recent years. Remote work allows employees to save time on commuting. However, remote work can also make employees feel isolated, because employees who do remote work rarely see their colleagues. Many companies believe that remote work increases productivity. Nevertheless, remote work makes communication between employees more difficult. In my opinion, remote work has more advantages than disadvantages, and companies should offer remote work to employees who want remote work.</p>
+<div class="row"><button class="btn" id="huntBtn">Highlight the monster</button><span class="count" id="huntCount"></span><button class="btn acc" data-reveal="monsterFix">Show a fixed version</button></div>
+<div class="reveal" id="monsterFix"><p class="monster">Remote work has become increasingly popular in recent years. <b>It</b> allows employees to save time on commuting. However, <b>working from home</b> can also make <b>staff</b> feel isolated, because <b>those who</b> work remotely rarely see their colleagues. Many companies believe that <b>this arrangement</b> increases productivity. Nevertheless, <b>it</b> makes communication within teams more difficult. In my opinion, <b>such flexibility</b> has more advantages than disadvantages, and companies should offer <b>it</b> to anyone who wishes <b>to do so</b>.</p></div>
+</div>
+<ul class="qs"><li>Which words would an IELTS examiner circle?</li><li>What did you replace "remote work" with — and why that word?</li><li>Do you do this in your own essays? Be honest.</li></ul>
+</div></section>
+
+<style>
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.flip{perspective:1200px;min-height:260px;cursor:pointer}
+.flip .inner{position:relative;width:100%;height:100%;min-height:260px;transition:transform .55s;transform-style:preserve-3d}
+.flip.flipped .inner{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--card);overflow:auto}
+.flip .back{transform:rotateY(180deg);background:var(--accent-soft);border-color:var(--accent)}
+.flip h4{font-family:Fraunces,serif;font-size:1.25rem;margin:4px 0 10px}
+.flip .ex{font-family:Fraunces,serif;font-style:italic;margin:6px 0}
+.flip .q{margin-top:10px;font-size:.9rem;color:var(--accent);font-weight:600}
+.flip ul{padding-left:18px;margin:6px 0;font-size:.92rem}
+.tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.65rem;border:1px solid currentColor;border-radius:3px;padding:1px 5px;color:var(--bad)}
+.small-flips .flip,.small-flips .flip .inner{min-height:130px}
+</style>
+<section id="tools"><div class="wrap">
+<span class="label">02 · Presentation · 8 min · guided discovery</span>
+<h2>Five tools (and a sixth one you already know)</h2>
+<p>Read the front. Guess the rule. Then flip.</p>
+<div class="row"><button class="btn" data-reset="#toolFlips">Reset cards</button></div>
+<div class="flips" id="toolFlips">
+<div class="flip"><div class="inner"><div class="face"><span class="label">Tool 1</span><h4>it vs this / these</h4><p class="ex">The government introduced a sugar tax. <b>It</b> came into force in 2018.</p><p class="ex">The government introduced a sugar tax. <b>This</b> led to a sharp fall in soft-drink sales.</p><p class="q">Which one simply refers back? Which one puts the idea in the spotlight?</p></div>
+<div class="face back"><span class="label">Rule</span><h4>it = neutral · this = spotlight</h4><ul><li><b>it</b> refers back to the thing itself, neutrally.</li><li><b>this / these</b> are more emphatic: they focus attention, often on a <em>whole idea</em>, and signal that more is coming.</li><li>Upgrade: <b>this + general noun</b> — <em>this policy, this trend, these measures</em>.</li></ul></div></div></div>
+
+<div class="flip"><div class="inner"><div class="face"><span class="label">Tool 2</span><h4>that / those</h4><p class="ex">Some people say homework should be banned. I can't agree with <b>that</b>.</p><p class="ex">Remember the 2008 crisis? <b>Those</b> were difficult years.</p><p class="q">What does "that" add compared with "it"?</p></div>
+<div class="face back"><span class="label">Rule</span><h4>that = emphatic + distance</h4><ul><li><b>that / those</b> are emphatic and suggest distance — in time, space or attitude.</li><li>Typical use: referring back to an idea mentioned earlier, often one you <em>disagree</em> with.</li></ul></div></div></div>
+
+<div class="flip"><div class="inner"><div class="face"><span class="label">Tool 3</span><h4>that of / those of / those who</h4><p class="ex">The population of Tokyo is larger than <b>that of</b> London.</p><p class="ex">The prices in cities are higher than <b>those in</b> villages.</p><p class="ex"><b>Those who</b> exercise regularly live longer.</p><p class="q">What exactly do "that" and "those" replace here?</p></div>
+<div class="face back"><span class="label">Rule · formal</span><h4>= the one(s)</h4><ul><li><b>that of</b> replaces a singular / uncountable noun.</li><li><b>those of / in</b> replaces a plural noun.</li><li><b>those who</b> = the people who.</li><li><span class="tag">ERROR</span> <em>than <s>the one of</s> London</em>, <em>than <s>Londons</s></em></li></ul></div></div></div>
+
+<div class="flip"><div class="inner"><div class="face"><span class="label">Tool 4</span><h4>such</h4><p class="ex">There is no <b>such</b> thing as a free lunch.</p><p class="ex">Smartphones, tablets and other <b>such</b> devices…</p><p class="ex">Few countries had made <b>such a</b> decision before.</p><p class="q">"This" points to one thing. What does "such" point to?</p></div>
+<div class="face back"><span class="label">Rule · formal</span><h4>such = this type of</h4><ul><li><b>such a/an</b> + singular noun</li><li><b>such</b> + plural / uncountable noun</li><li>Common after: <em>no, any, other, the only, the first</em></li><li><span class="tag">ERROR</span> <em>no <s>such a</s> thing</em></li></ul></div></div></div>
+
+<div class="flip"><div class="inner"><div class="face"><span class="label">Tool 5</span><h4>do so</h4><p class="ex">Students were advised to revise daily, but few <b>did so</b>.</p><p class="ex">Anyone wishing to apply should <b>do so</b> by Friday.</p><p class="ex"><b>Doing so</b> would reduce traffic.</p><p class="q">What does "do so" stand in for?</p></div>
+<div class="face back"><span class="label">Rule · formal</span><h4>do so = the verb phrase again</h4><ul><li>Replaces an action verb + everything after it.</li><li>Forms: <em>do so, did so, to do so, doing so</em>.</li><li>Use with actions, not states: <span class="tag">ERROR</span> <em>I believe it and she <s>does so</s></em>.</li></ul></div></div></div>
+
+<div class="flip"><div class="inner"><div class="face"><span class="label">Tool 6</span><h4>synonyms &amp; general nouns</h4><p class="ex">children → young people → the younger generation</p><p class="ex">problem → issue → this challenge</p><p class="q">Why combine a synonym with this / such?</p></div>
+<div class="face back"><span class="label">Rule</span><h4>vary, then refer</h4><ul><li>Rotate exact synonyms to avoid echoing the same noun.</li><li><b>General nouns</b> (issue, trend, measure, approach, policy) + <b>this / such</b> = cohesion and Lexical Resource in one move.</li><li>Careful: a "synonym" must keep the meaning. <em>Kids</em> is not formal enough for IELTS.</li></ul></div></div></div>
+</div>
+</div></section>
+
+<style>
+.task{counter-reset:q;margin-top:16px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.mc p{margin:0 0 10px;font-family:Fraunces,serif;font-size:1.05rem}
+.mc p::before{counter-increment:q;content:counter(q) ". ";font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--accent)}
+.opt{font:500 .9rem Inter,sans-serif;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer;margin:3px}
+.opt:hover:not(:disabled){border-color:var(--ink)}.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.score{font-family:"JetBrains Mono",monospace;font-size:.85rem;background:var(--ink);color:var(--paper);padding:6px 12px;border-radius:20px}
+.why{display:none;font-size:.88rem;color:var(--muted);margin-top:6px}.answered .why{display:block}
+</style>
+<section id="taskA"><div class="wrap">
+<span class="label">03 · Controlled practice · 5 min</span>
+<h2>Task A — Pick the tool</h2>
+<div class="row"><p style="margin:0">Choose the best option. One click — no second chances.</p><span class="score" data-score="A">0 / 10</span><button class="btn" data-resetmc="#mcA">Reset</button></div>
+<div class="task" id="mcA" data-group="A">
+<div class="mc" data-a="those"><p>The salaries of nurses are much lower than ___ of doctors.</p><button class="opt">it</button><button class="opt">those</button><button class="opt">that</button><button class="opt">such</button><div class="why">Plural noun (salaries) → <b>those of</b>.</div></div>
+<div class="mc" data-a="Those"><p>___ who work night shifts face a higher risk of heart disease.</p><button class="opt">They</button><button class="opt">These</button><button class="opt">Those</button><button class="opt">Such</button><div class="why"><b>Those who</b> = the people who.</div></div>
+<div class="mc" data-a="did so"><p>Students were advised to limit their screen time, but very few ___.</p><button class="opt">did it so</button><button class="opt">did so</button><button class="opt">so did</button><button class="opt">did such</button><div class="why"><b>did so</b> = limited their screen time.</div></div>
+<div class="mc" data-a="such"><p>There is no ___ thing as a completely safe investment.</p><button class="opt">such</button><button class="opt">such a</button><button class="opt">so</button><button class="opt">this</button><div class="why">After <em>no</em>: <b>no such</b> + noun, never "no such a".</div></div>
+<div class="mc" data-a="This"><p>Many cities have banned cars from their centres. ___ has dramatically improved air quality.</p><button class="opt">It</button><button class="opt">This</button><button class="opt">Such</button><button class="opt">Those</button><div class="why"><b>This</b> refers to the whole idea (banning cars) and spotlights it.</div></div>
+<div class="mc" data-a="that"><p>The climate of Spain is warmer than ___ of Poland.</p><button class="opt">this</button><button class="opt">that</button><button class="opt">those</button><button class="opt">it</button><div class="why">Singular / uncountable noun (climate) → <b>that of</b>.</div></div>
+<div class="mc" data-a="It"><p>I bought a new laptop last week. ___ is much faster than my old one.</p><button class="opt">It</button><button class="opt">Such</button><button class="opt">That</button><button class="opt">Those</button><div class="why">Neutral reference to the same thing → <b>It</b>.</div></div>
+<div class="mc" data-a="do so"><p>Applicants who wish to withdraw should ___ in writing.</p><button class="opt">do it so</button><button class="opt">do so</button><button class="opt">so do</button><button class="opt">make so</button><div class="why"><b>do so</b> = withdraw.</div></div>
+<div class="mc" data-a="that"><p>Some people claim that climate change is a myth. I strongly disagree with ___.</p><button class="opt">such</button><button class="opt">that</button><button class="opt">those</button><button class="opt">so</button><div class="why"><b>that</b> = an idea you distance yourself from.</div></div>
+<div class="mc" data-a="such"><p>Smartphones, tablets and other ___ devices are now common in classrooms.</p><button class="opt">such</button><button class="opt">so</button><button class="opt">these</button><button class="opt">those</button><div class="why"><b>other such</b> + plural = other devices of this type.</div></div>
+</div>
+</div></section>
+
+<style>
+.tr{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.tr .src{font-family:Fraunces,serif;font-size:1.05rem;margin:0 0 8px}
+.tr .src b{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--accent);margin-left:6px}
+.tr input{width:100%;font:1rem Inter,sans-serif;padding:9px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.tr input.right{border-color:var(--ok);background:var(--ok-bg)}.tr input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.note{font-size:.88rem;background:var(--accent-soft);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0}
+</style>
+<section id="taskB"><div class="wrap">
+<span class="label">04 · Controlled practice · 5 min</span>
+<h2>Task B — Rewrite without the echo</h2>
+<p>Rewrite the sentence(s) using the word in brackets. Keep the meaning.</p>
+<div class="note">Teacher note: the checker looks for the key structure only, so a valid alternative may be marked red. Always confirm by eye.</div>
+<div class="row"><button class="btn" id="checkB">Check all</button><span class="score" data-score="B">– / 10</span><button class="btn" id="clearB">Clear</button></div>
+<div id="trB">
+<div class="tr" data-k="than that (of|in) poland"><p class="src">The climate in Spain is warmer than the climate in Poland. <b>THAT</b></p><input placeholder="The climate in Spain…"></div>
+<div class="tr" data-k="^those who smoke"><p class="src">People who smoke are more likely to develop lung disease. <b>THOSE</b></p><input></div>
+<div class="tr" data-k="did so"><p class="src">The government promised to cut taxes, and it cut taxes within a year. <b>SO</b></p><input></div>
+<div class="tr" data-k="no such thing as a free lunch"><p class="src">A free lunch does not exist. <b>SUCH</b></p><input placeholder="There is…"></div>
+<div class="tr" data-k="than those (in|of) small towns"><p class="src">Prices in big cities are higher than the prices in small towns. <b>THOSE</b></p><input></div>
+<div class="tr" data-k="(allow|let) them (to )?do so"><p class="src">Many employees want to work from home, but their managers do not allow them to work from home. <b>DO</b></p><input></div>
+<div class="tr" data-k="\bit also reduces stress"><p class="src">Online shopping saves time. Online shopping also reduces stress. <b>IT</b></p><input></div>
+<div class="tr" data-k="such a decision"><p class="src">Banning plastic bags was a brave decision. Few countries had made a decision like that before. <b>SUCH</b></p><input></div>
+<div class="tr" data-k="those who had not paid"><p class="src">Only students who had paid were allowed in. Students who had not paid were sent home. <b>THOSE</b></p><input></div>
+<div class="tr" data-k="\bthis( \w+)? (has )?reduced traffic"><p class="src">The city introduced free public transport. The introduction of free public transport reduced traffic by 20%. <b>THIS</b></p><input></div>
+</div>
+</div></section>
+
+<style>
+.para{width:100%;min-height:220px;font:1.05rem/1.7 Fraunces,Georgia,serif;padding:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical}
+.report{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-family:"JetBrains Mono",monospace;font-size:.75rem;padding:4px 9px;border-radius:20px;border:1px solid var(--line)}
+.chip.rep{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}.chip.tool{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;margin:12px 0}
+.checklist label{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:.9rem;cursor:pointer}
+</style>
+<section id="repair"><div class="wrap">
+<span class="label">05 · Semi-controlled practice · 7 min</span>
+<h2>Paragraph Repair</h2>
+<p><b>Task 2 prompt:</b> <em>Some people believe university education should be free for everyone. To what extent do you agree?</em></p>
+<p>This body paragraph says the right things in the most tiring way possible. Edit it directly in the box. Use every tool on the checklist at least once.</p>
+<div class="checklist">
+<label><input type="checkbox"> it</label><label><input type="checkbox"> this + noun</label><label><input type="checkbox"> those who / such</label><label><input type="checkbox"> do so</label><label><input type="checkbox"> 2+ synonyms</label>
+</div>
+<textarea class="para" id="repairText" data-analyze="repairReport">Free university education would benefit society as a whole. If university education were free, students from poor families could go to university. At the moment, many students from poor families do not go to university because university is too expensive. Moreover, free university education would help the economy, because graduates earn more money and graduates pay more taxes. Some people argue that free university education is too expensive for the government. However, I believe that free university education is an investment, and governments that invest in free university education will benefit in the long term.</textarea>
+<div class="report" id="repairReport"></div>
+<div class="row" style="margin-top:12px"><button class="btn" data-restore="repairText">Restore original</button><button class="btn acc" data-reveal="repairModel">Show model version</button></div>
+<div class="reveal" id="repairModel"><p class="monster" style="font-size:1.05rem">Free university education would benefit society as a whole. If <b>it</b> were introduced, students from <b>low-income</b> families could enter <b>higher education</b>. At present, many <b>such students</b> do not <b>do so</b> because tuition fees are simply too high. Moreover, <b>this policy</b> would help the economy, because graduates earn more and therefore pay more taxes. Some people argue that <b>the scheme</b> would place too heavy a burden on <b>public finances</b>. However, I believe that <b>such spending</b> is an investment, and governments that commit to <b>it</b> will benefit in the long term.</p></div>
+
+<h3>Synonym bank — flip for alternatives</h3>
+<div class="row"><button class="btn" data-reset="#synFlips">Reset cards</button></div>
+<div class="flips small-flips" id="synFlips">
+<div class="flip"><div class="inner"><div class="face"><h4>education</h4><span class="label">tap</span></div><div class="face back">schooling · higher education · academic study<br><em>→ this system</em></div></div></div>
+<div class="flip"><div class="inner"><div class="face"><h4>government</h4><span class="label">tap</span></div><div class="face back">the authorities · the state · policymakers<br><em>→ such bodies</em></div></div></div>
+<div class="flip"><div class="inner"><div class="face"><h4>children</h4><span class="label">tap</span></div><div class="face back">young people · the younger generation · minors<br><em>→ those under 18</em></div></div></div>
+<div class="flip"><div class="inner"><div class="face"><h4>problem</h4><span class="label">tap</span></div><div class="face back">issue · challenge · concern<br><em>→ this issue</em></div></div></div>
+<div class="flip"><div class="inner"><div class="face"><h4>technology</h4><span class="label">tap</span></div><div class="face back">digital tools · devices · innovation<br><em>→ such advances</em></div></div></div>
+<div class="flip"><div class="inner"><div class="face"><h4>environment</h4><span class="label">tap</span></div><div class="face back">the natural world · ecosystems · the planet<br><em>→ this resource</em></div></div></div>
+<div class="flip"><div class="inner"><div class="face"><h4>increase</h4><span class="label">tap</span></div><div class="face back">rise · growth · surge<br><em>→ this trend</em></div></div></div>
+<div class="flip"><div class="inner"><div class="face"><h4>important</h4><span class="label">tap</span></div><div class="face back">crucial · essential · vital<br><em>(don't use all three in one paragraph)</em></div></div></div>
+</div>
+</div></section>
+
+<style>
+.timer{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border-radius:10px;padding:12px 16px;width:fit-content;flex-wrap:wrap}
+.timer .t{font-family:"JetBrains Mono",monospace;font-size:1.8rem;min-width:90px}
+.timer button{background:transparent;border:1px solid var(--paper);color:var(--paper);border-radius:6px;padding:6px 10px;cursor:pointer;font:600 .8rem Inter,sans-serif}
+.timer.done{background:var(--bad)}
+.qcard{font-family:Fraunces,serif;font-size:1.35rem;padding:22px;border:2px dashed var(--accent);border-radius:10px;margin:12px 0;background:var(--card)}
+.tally{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.tally div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.tally b{font-family:Fraunces,serif;font-size:1.5rem;min-width:24px;text-align:center}
+.mission{border:2px solid var(--ink);border-radius:10px;padding:14px 16px;margin:12px 0}
+</style>
+<section id="free"><div class="wrap">
+<span class="label">06 · Free production · 8 min · speaking → writing</span>
+<h2>Speak it, then write it</h2>
+<h3>Part A — 90 seconds, Part 3 style (3 min)</h3>
+<p>Answer the question for 90 seconds. Teacher keeps the tally: every lazy repetition costs a point, every tool earns one.</p>
+<div class="qcard" id="qcard">Should working from home become the norm?</div>
+<div class="row"><button class="btn acc" id="nextQ">Next question</button></div>
+<div style="margin-top:12px" class="timer" data-sec="90"><span class="t">1:30</span><button data-act="go">Start</button><button data-act="reset">Reset</button></div>
+<div class="tally">
+<div><span class="label">Repetitions</span><button class="btn" data-tally="rep" data-d="-1">−</button><b id="tally-rep">0</b><button class="btn" data-tally="rep" data-d="1">+</button></div>
+<div><span class="label">Tools used</span><button class="btn" data-tally="tool" data-d="-1">−</button><b id="tally-tool">0</b><button class="btn" data-tally="tool" data-d="1">+</button></div>
+</div>
+
+<h3>Part B — One body paragraph in 5 minutes</h3>
+<p><b>Prompt:</b> <em>Some people believe governments should spend money on public transport rather than on building new roads. To what extent do you agree?</em></p>
+<div class="mission"><span class="label">Mission</span><br>5–6 sentences · at least <b>3 different tools</b> · no key noun more than <b>twice</b>. The detector below is watching.</div>
+<div class="timer" data-sec="300"><span class="t">5:00</span><button data-act="go">Start</button><button data-act="reset">Reset</button></div>
+<textarea class="para" id="writeText" data-analyze="writeReport" placeholder="Start writing here…" style="margin-top:12px"></textarea>
+<div class="report" id="writeReport"></div>
+</div></section>
+
+<style>
+.boss{border:2px solid var(--ink);border-radius:12px;padding:20px;background:linear-gradient(135deg,var(--card),var(--accent-soft))}
+.sample{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.68rem;background:var(--hl);color:var(--ink);padding:2px 8px;border-radius:3px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.vs div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+.vs b{font-family:Fraunces,serif;font-size:1.6rem;display:block}
+</style>
+<section id="boss"><div class="wrap">
+<span class="label">07 · Final Boss · 5 min</span>
+<h2>Your own paragraph</h2>
+<div class="boss">
+<span class="sample">SAMPLE — paste the student's own essay paragraph over this text</span>
+<p style="margin:10px 0">Same rules as in the essay sessions: rewrite only what repeats, don't change the meaning. Beat your "before" score.</p>
+<textarea class="para" id="bossText" data-analyze="bossReport">Nowadays, social media plays a big role in people's lives. Social media helps people to stay in touch with friends. However, social media can also be harmful for young people, because young people spend too much time on social media. Young people who spend a lot of time on social media often feel anxious. Parents should control how much time young people spend on social media, and parents should talk with young people about the dangers of social media.</textarea>
+<div class="report" id="bossReport"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="lockBefore">Lock "before" score</button><button class="btn" data-restore="bossText">Restore sample</button></div>
+<div class="vs"><div><span class="label">Before · repeated hits</span><b id="beforeScore">–</b></div><div><span class="label">Now · repeated hits</span><b id="nowScore">–</b></div></div>
+</div>
+</div></section>
+
+<section id="exit"><div class="wrap">
+<span class="label">08 · Exit ticket · 2 min</span>
+<h2>Three quick ones</h2>
+<div class="row"><span class="score" data-score="E">0 / 3</span><button class="btn" data-resetmc="#mcE">Reset</button></div>
+<div class="task" id="mcE" data-group="E">
+<div class="mc" data-a="that"><p>Tokyo's population is bigger than ___ of Paris.</p><button class="opt">that</button><button class="opt">those</button><div class="why">population = singular → that of.</div></div>
+<div class="mc" data-a="do so"><p>Anyone who wants to join the course should ___ by Monday.</p><button class="opt">do it</button><button class="opt">do so</button><div class="why">Formal written English → do so.</div></div>
+<div class="mc" data-a="such"><p>There is no ___ thing as a perfect essay.</p><button class="opt">such</button><button class="opt">such a</button><div class="why">no such + noun.</div></div>
+</div>
+</div></section>
+
+<style>
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}
+.tier{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:18px}
+.tier h3{margin-top:0}.tier ol{padding-left:20px;font-size:.92rem}.tier li{margin:4px 0}
+</style>
+<section id="homework"><div class="wrap">
+<span class="label">Homework · pick one (or climb)</span>
+<h2>Three levels</h2>
+<div class="tiers">
+<div class="tier" style="--c:#2E7D4F"><span class="label">Level 1 · Core</span><h3>Check yourself</h3><p>Do both online tests on the British Council page (<em>Avoiding repetition in a text 1</em> and <em>2</em>), below the explanation.</p><p><a href="https://learnenglish.britishcouncil.org/free-resources/grammar/c1/avoiding-repetition-text" style="color:var(--accent)">Open the page →</a></p><p>Screenshot your scores.</p></div>
+<div class="tier" style="--c:#C98A1B"><span class="label">Level 2 · Stretch</span><h3>15 transformations</h3><p>Rewrite using the word in capitals.</p>
+<ol>
+<li>The weather in Italy is better than the weather in England. <b>THAT</b></li>
+<li>People who recycle regularly help to reduce landfill waste. <b>THOSE</b></li>
+<li>Students are encouraged to ask questions, but few students ask questions. <b>SO</b></li>
+<li>A perfect solution does not exist. <b>SUCH</b></li>
+<li>Houses in the suburbs are cheaper than houses in the centre. <b>THOSE</b></li>
+<li>The company planned to expand abroad and it expanded abroad in 2020. <b>SO</b></li>
+<li>I've never seen a storm like that. <b>SUCH</b></li>
+<li>Many teenagers want to buy a car, but few can afford to buy a car. <b>SO</b></li>
+<li>The new law was passed in May. The new law bans smoking in parks. <b>IT</b></li>
+<li>Prices rose by 30% in one year. The rise in prices shocked consumers. <b>THIS</b></li>
+<li>Employees who work overtime should be paid extra. <b>THOSE</b></li>
+<li>The role of teachers is more important than the role of parents. <b>THAT</b></li>
+<li>If you wish to cancel your booking, you must cancel it 24 hours in advance. <b>SO</b></li>
+<li>Cars, buses and vehicles of that kind produce emissions. <b>SUCH</b></li>
+<li>Some people say exams are useless. I completely disagree with this opinion. <b>THAT</b></li>
+</ol></div>
+<div class="tier" style="--c:#B5263C"><span class="label">Level 3 · Challenge</span><h3>Full essay + self-audit</h3><p>Write a full Task 2 essay (250+ words): <em>Some people believe governments should spend money on public transport rather than on building new roads. To what extent do you agree?</em></p><p>Then add a table: <b>repeated word → what you replaced it with → which tool</b>.</p><p>Target: 6+ tools, no key noun more than 3 times in the whole essay.</p></div>
+</div>
+</div></section>
+
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;padding:14px 0;font-family:Fraunces,serif;font-size:1.1rem;font-weight:600}
+details ol{padding-left:22px}details li{margin:5px 0}
+footer{padding:40px 0;color:var(--muted);font-size:.85rem}
+</style>
+<section id="key"><div class="wrap">
+<span class="label">Answer key · collapsible</span>
+<h2>Answer key</h2>
+<details><summary>Task A — Pick the tool</summary><ol><li>those</li><li>Those</li><li>did so</li><li>such</li><li>This</li><li>that</li><li>It</li><li>do so</li><li>that</li><li>such</li></ol></details>
+<details><summary>Task B — Rewrite without the echo</summary><ol>
+<li>The climate in Spain is warmer than that of / that in Poland.</li>
+<li>Those who smoke are more likely to develop lung disease.</li>
+<li>The government promised to cut taxes, and it did so within a year.</li>
+<li>There is no such thing as a free lunch.</li>
+<li>Prices in big cities are higher than those in small towns.</li>
+<li>…but their managers do not allow them to do so.</li>
+<li>Online shopping saves time. It also reduces stress.</li>
+<li>Few countries had made such a decision before.</li>
+<li>Those who had not paid were sent home.</li>
+<li>This (move / policy) reduced traffic by 20%.</li></ol></details>
+<details><summary>Paragraph Repair — model</summary><p>See "Show model version" in section 05. Accept any version that keeps the meaning and uses the five tools; synonyms like <em>disadvantaged / less well-off</em> for "poor" are fine.</p></details>
+<details><summary>Exit ticket</summary><ol><li>that</li><li>do so</li><li>such</li></ol></details>
+<details><summary>Homework Level 2 — 15 transformations</summary><ol>
+<li>The weather in Italy is better than that in / that of England.</li>
+<li>Those who recycle regularly help to reduce landfill waste.</li>
+<li>…but few (students) do so.</li>
+<li>There is no such thing as a perfect solution.</li>
+<li>Houses in the suburbs are cheaper than those in the centre.</li>
+<li>…and it did so in 2020.</li>
+<li>I've never seen such a storm.</li>
+<li>…but few can afford to do so.</li>
+<li>The new law was passed in May. It bans smoking in parks.</li>
+<li>Prices rose by 30% in one year. This (rise) shocked consumers.</li>
+<li>Those who work overtime should be paid extra.</li>
+<li>The role of teachers is more important than that of parents.</li>
+<li>…you must do so 24 hours in advance.</li>
+<li>Cars, buses and other such vehicles produce emissions.</li>
+<li>I completely disagree with that.</li></ol></details>
+</div></section>
+<footer><div class="wrap">Grammar points follow the British Council LearnEnglish C1 page "Avoiding repetition in a text". All exercises are original.</div></footer>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// nav progress + active section
+const links=$$('#navin a'),secs=links.map(a=>$(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur));}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+// reveals
+$$('[data-reveal]').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.reveal);el.classList.toggle('show');b.textContent=el.classList.contains('show')?'Hide':b.dataset.label||b.textContent;});
+$$('[data-reveal]').forEach(b=>b.dataset.label=b.textContent);
+// warm-up highlight
+const monster=$('#monster'),orig=monster.innerHTML;let lit=false;
+$('#huntBtn').onclick=()=>{lit=!lit;if(lit){let n=0;monster.innerHTML=orig.replace(/remote work/gi,m=>{n++;return '<mark>'+m+'</mark>'});$('#huntCount').textContent='×'+n;}else{monster.innerHTML=orig;$('#huntCount').textContent='';}};
+// flip cards
+$$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('flipped'));
+$$('[data-reset]').forEach(b=>b.onclick=()=>$$('.flip',$(b.dataset.reset)).forEach(f=>f.classList.remove('flipped')));
+// multiple choice
+function mcScore(g){const box=$('[data-group="'+g+'"]'),all=$$('.mc',box),ok=$$('.mc.ok',box).length;$('[data-score="'+g+'"]').textContent=ok+' / '+all.length;}
+$$('.mc').forEach(mc=>{$$('.opt',mc).forEach(o=>o.onclick=()=>{if(mc.classList.contains('answered'))return;mc.classList.add('answered');const a=mc.dataset.a;
+$$('.opt',mc).forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add('right')});if(o.textContent!==a)o.classList.add('wrong');else mc.classList.add('ok');mcScore(mc.closest('[data-group]').dataset.group);});});
+$$('[data-resetmc]').forEach(b=>b.onclick=()=>{const box=$(b.dataset.resetmc);$$('.mc',box).forEach(mc=>{mc.classList.remove('answered','ok');$$('.opt',mc).forEach(x=>{x.disabled=false;x.classList.remove('right','wrong')})});mcScore(box.dataset.group);});
+// transformations
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();
+$('#checkB').onclick=()=>{let ok=0;$$('#trB .tr').forEach(t=>{const i=$('input',t),v=norm(i.value);i.classList.remove('right','wrong');if(!v)return;const good=new RegExp(t.dataset.k).test(v);i.classList.add(good?'right':'wrong');if(good)ok++;});$('[data-score="B"]').textContent=ok+' / 10';};
+$('#clearB').onclick=()=>{$$('#trB input').forEach(i=>{i.value='';i.classList.remove('right','wrong')});$('[data-score="B"]').textContent='– / 10';};
+// repetition analyzer
+const STOP=new Set('the a an and or but of to in on at for with by from as is are was were be been being it its this that these those such so do does did doing done have has had not no can could would should will may might must than then there their they them people who which what when where why how also more most very much many some any all each other into about over because however moreover nevertheless if while our your his her she he we you i my me us one well too only own same just even still'.split(' '));
+const TOOLS=[['it',/\bit\b/g],['this / these',/\b(this|these)\b/g],['that of / those of / in',/\b(that|those) (of|in)\b/g],['those who',/\bthose who\b/g],['such',/\bsuch\b/g],['do so',/\b(do|does|did|doing|done) so\b/g]];
+function analyze(text){const t=text.toLowerCase().replace(/[’']/g,"'"),words=(t.match(/[a-z']+/g)||[]);const wc={},bc={};
+words.forEach((w,i)=>{if(!STOP.has(w)&&w.length>3)wc[w]=(wc[w]||0)+1;const n=words[i+1];if(n&&!STOP.has(w)&&!STOP.has(n)){const b=w+' '+n;bc[b]=(bc[b]||0)+1;}});
+const reps=[];Object.entries(bc).forEach(([b,c])=>{if(c>=2)reps.push([b,c])});
+Object.entries(wc).forEach(([w,c])=>{if(c>=3&&!reps.some(([b])=>b.split(' ').includes(w)))reps.push([w,c])});
+reps.sort((a,b)=>b[1]-a[1]);const tools=TOOLS.map(([n,r])=>[n,(t.match(r)||[]).length]).filter(x=>x[1]>0);
+return {reps,tools,hits:reps.reduce((s,r)=>s+r[1],0)};}
+function render(ta){const out=document.getElementById(ta.dataset.analyze),r=analyze(ta.value);
+out.innerHTML='<span class="label">Repeated</span>'+(r.reps.length?r.reps.map(([w,c])=>'<span class="chip rep">'+w+' ×'+c+'</span>').join(''):'<span class="chip">none — nice</span>')+
+'<span class="label" style="margin-left:10px">Tools</span>'+(r.tools.length?r.tools.map(([n,c])=>'<span class="chip tool">'+n+' ×'+c+'</span>').join(''):'<span class="chip">none yet</span>');
+if(ta.id==='bossText')$('#nowScore').textContent=r.hits;}
+const originals={};$$('[data-analyze]').forEach(ta=>{originals[ta.id]=ta.value;ta.addEventListener('input',()=>render(ta));render(ta);});
+$$('[data-restore]').forEach(b=>b.onclick=()=>{const ta=document.getElementById(b.dataset.restore);ta.value=originals[ta.id];render(ta);});
+$('#lockBefore').onclick=()=>{$('#beforeScore').textContent=analyze($('#bossText').value).hits;};
+$('#beforeScore').textContent=analyze($('#bossText').value).hits;
+// timers
+$$('.timer').forEach(tm=>{const total=+tm.dataset.sec,disp=$('.t',tm),go=$('[data-act="go"]',tm);let left=total,id=null;
+const show=()=>disp.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+go.onclick=()=>{if(id){clearInterval(id);id=null;go.textContent='Start';return;}go.textContent='Pause';id=setInterval(()=>{left--;show();if(left<=0){clearInterval(id);id=null;tm.classList.add('done');go.textContent='Start';left=0;}},1000);};
+$('[data-act="reset"]',tm).onclick=()=>{clearInterval(id);id=null;left=total;tm.classList.remove('done');go.textContent='Start';show();};});
+// speaking questions
+const QS=['Should working from home become the norm?','Should governments pay for university education?','Do people rely too much on technology nowadays?','Who is more responsible for protecting the environment: individuals or governments?','Should children be allowed to use smartphones at school?','Is it better to live in a big city or a small town?'];let qi=0;
+$('#nextQ').onclick=()=>{qi=(qi+1)%QS.length;$('#qcard').textContent=QS[qi];};
+// IELTS Part 1 warm-up
+const P1=['Do you work or are you a student?','What do you enjoy most about your studies or your job?','Do you prefer working from home or in an office? Why?','How often do you use your phone during the day?','Has technology changed the way you study?','Do you prefer writing by hand or typing? Why?','Did you write a lot when you were at school?','What kind of things do you write nowadays — emails, messages, essays?'];let pi=0;
+const p1show=()=>{$('#p1q').textContent=P1[pi];$('#p1n').textContent='Question '+(pi+1)+' / '+P1.length;};
+$('#p1next').onclick=()=>{pi=(pi+1)%P1.length;p1show();};$('#p1prev').onclick=()=>{pi=(pi-1+P1.length)%P1.length;p1show();};
+// tally
+$$('[data-tally]').forEach(b=>b.onclick=()=>{const el=document.getElementById('tally-'+b.dataset.tally);el.textContent=Math.max(0,+el.textContent+ +b.dataset.d);});
+})();
+</script>
+</body>
+</html>

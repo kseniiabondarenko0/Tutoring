@@ -1,0 +1,16 @@
+{
+  "title": "Dopełniacz po polsku",
+  "description": "Третий урок цикла падежей: Dopełniacz после отрицания, числительных и предлогов bez/dla/do/od/z/u; окончания ед. и мн. числа, ловушки для RU/UA.",
+  "type": "lesson",
+  "level": "A2",
+  "lang": "pl",
+  "exercises": true,
+  "added": "2026-09-12",
+  "tags": [
+    "dopełniacz",
+    "przypadki"
+  ],
+  "series": "Cykl przypadków",
+  "order": 20,
+  "entry": "index.html"
+}

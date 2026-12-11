@@ -1,0 +1,16 @@
+{
+  "title": "Wortschatz Einheit 11",
+  "description": "Тренажёр лексики курса DaF A2: блоки 11A, 11B, 11C, Perfekt и Präteritum. Прогресс хранится в браузере, есть сброс.",
+  "type": "lesson",
+  "level": "A2",
+  "lang": "de",
+  "exercises": true,
+  "added": "2026-11-12",
+  "tags": [
+    "Wortschatz",
+    "Perfekt",
+    "Präteritum"
+  ],
+  "order": 10,
+  "entry": "index.html"
+}

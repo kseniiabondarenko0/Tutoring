@@ -1,0 +1,16 @@
+{
+  "title": "Артикли и somebody/nobody: конспект и ДЗ (по-русски)",
+  "description": "Русскоязычная версия конспекта: философия «без сорока правил», таблицы, две золотые истории, мини-словарь и ДЗ на трёх уровнях с ключом.",
+  "type": "notes",
+  "level": "B1",
+  "lang": "ru",
+  "exercises": true,
+  "added": "2026-11-11",
+  "tags": [
+    "articles",
+    "some/any/no/every"
+  ],
+  "series": "Articles & somebody/nobody",
+  "order": 32,
+  "entry": "content.md"
+}

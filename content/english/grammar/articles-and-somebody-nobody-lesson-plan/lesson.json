@@ -1,0 +1,18 @@
+{
+  "title": "Артикли + somebody/nobody: план занятия и шпаргалка",
+  "description": "Подробный план 60-минутного занятия и шпаргалка по артиклям и some/any/no/every; материал и для преподавателя, и для урока.",
+  "type": "notes",
+  "level": "B1",
+  "lang": "ru",
+  "exercises": true,
+  "audience": "teacher",
+  "added": "2026-11-10",
+  "tags": [
+    "articles",
+    "some/any/no/every",
+    "lesson plan"
+  ],
+  "series": "Articles & somebody/nobody",
+  "order": 31,
+  "entry": "content.md"
+}

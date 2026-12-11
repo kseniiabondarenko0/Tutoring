@@ -1,0 +1,850 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Canterville Hall Case File</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout concept: a forensic case file on screen. Sticky section tabs, timestamped log lines, evidence cards, teacher-only layer behind one switch. */
+:root{
+  --bg:#0d1220; --surface:#141b2d; --surface-2:#1b2439; --line:#2b3753;
+  --fg:#e7ecf6; --muted:#97a3bd;
+  --accent:#f0b34a; --on-accent:#1a1300;
+  --alert:#f06a6a; --ok:#52c98e; --info:#6aaeff;
+  --alert-bg:rgba(240,106,106,.12); --ok-bg:rgba(82,201,142,.12); --warn-bg:rgba(240,179,74,.13);
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#edf0f6; --surface:#ffffff; --surface-2:#e4e9f2; --line:#c6cfe0;
+    --fg:#121828; --muted:#505c76;
+    --accent:#975800; --on-accent:#ffffff;
+    --alert:#c22d2d; --ok:#17794d; --info:#1b5bbd;
+    --alert-bg:rgba(194,45,45,.09); --ok-bg:rgba(23,121,77,.10); --warn-bg:rgba(151,88,0,.10);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#edf0f6; --surface:#ffffff; --surface-2:#e4e9f2; --line:#c6cfe0;
+  --fg:#121828; --muted:#505c76;
+  --accent:#975800; --on-accent:#ffffff;
+  --alert:#c22d2d; --ok:#17794d; --info:#1b5bbd;
+  --alert-bg:rgba(194,45,45,.09); --ok-bg:rgba(23,121,77,.10); --warn-bg:rgba(151,88,0,.10);
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:16px/1.55 var(--font-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 56px;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+.wrap{max-width:1020px;margin:0 auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.55rem,3.2vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 .8em;max-width:68ch}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:6px 0;scrollbar-width:thin}
+.nav a{flex:0 0 auto;text-decoration:none;font:500 12px/1 var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:9px 11px;border-radius:4px;white-space:nowrap}
+.nav a b{color:var(--accent);font-weight:700;margin-right:6px}
+.nav a:hover{background:var(--surface)}
+.nav a.on{background:var(--surface-2);color:var(--fg)}
+
+/* header */
+.top{padding:34px 0 22px;display:grid;gap:18px}
+.eyebrow{font:500 12px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(2.3rem,7vw,4.2rem);letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:60ch;margin:0}
+.toprow{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.agenda a,.agenda div{background:var(--surface);padding:10px 12px;text-decoration:none;display:grid;gap:2px;min-width:0}
+.agenda .t{font:500 11px/1.2 var(--font-mono);color:var(--accent);letter-spacing:.04em}
+.agenda .n{font-size:14px;font-weight:600}
+.agenda div{opacity:.6}
+.agenda a:hover{background:var(--surface-2)}
+
+/* sections */
+section{padding:46px 0 10px;scroll-margin-top:60px}
+.sec-h{display:grid;gap:8px;margin-bottom:16px}
+.tag{font:700 12px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 22px}
+.meta div{background:var(--surface);padding:10px 14px;min-width:0}
+.meta dt{font:500 11px/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.meta dd{margin:0;font-size:14.5px}
+.task{margin:30px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.task>h3{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
+.task>h3 small{font:500 12px var(--font-mono);color:var(--muted);letter-spacing:.04em}
+.instr{color:var(--muted);margin-bottom:14px}
+
+/* teacher layer */
+.t-only{display:none}
+body.teacher .t-only{display:block}
+body.teacher span.t-only,body.teacher button.t-only{display:inline-block}
+.tnote{border:1px dashed var(--accent);background:var(--warn-bg);border-radius:6px;padding:10px 14px;font-size:14px;margin:12px 0}
+.tnote b{font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:3px}
+
+/* buttons */
+.btn{font:600 14px/1 var(--font-body);background:var(--surface-2);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:10px 14px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.score{font:500 13px var(--font-mono);color:var(--muted)}
+
+/* log */
+.log{background:var(--surface);border:1px solid var(--line);border-radius:6px;font:400 14px/1.5 var(--font-mono);overflow:hidden}
+.log .bar{padding:8px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.log .row{display:grid;grid-template-columns:62px 62px 1fr;gap:10px;padding:7px 14px;border-bottom:1px solid var(--line);min-width:0}
+.log .row:last-child{border-bottom:0}
+.log .lv{font-weight:700;letter-spacing:.04em}
+.lv.alert{color:var(--alert)} .lv.note{color:var(--info)} .lv.ok{color:var(--ok)}
+.log .tm{color:var(--muted)}
+.log .tx{min-width:0;overflow-wrap:anywhere}
+.big-q{font:700 clamp(1.3rem,3.4vw,1.9rem)/1.2 var(--font-display);margin:22px 0 10px;max-width:30ch}
+.prompts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0}
+.prompt{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:15px}
+.prompt span{display:block;font:500 11px var(--font-mono);color:var(--accent);letter-spacing:.08em;margin-bottom:4px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px 6px 14px}
+.timer .time{font:700 22px var(--font-mono);font-variant-numeric:tabular-nums;min-width:4.2ch}
+.timer.low .time{color:var(--alert)}
+.timer.done{border-color:var(--alert);background:var(--alert-bg)}
+.timer .btn{min-height:34px;padding:8px 12px}
+
+/* textarea & inputs */
+textarea,input[type=text]{font:400 15px/1.5 var(--font-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 11px;width:100%}
+textarea{resize:vertical;min-height:84px}
+textarea:focus,input[type=text]:focus{border-color:var(--accent);outline:none}
+
+/* passage */
+.passage{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px clamp(16px,3vw,30px);font:400 17px/1.8 var(--font-display);max-width:76ch}
+.passage p{max-width:none;margin:0 0 1em}
+.passage p:last-of-type{margin-bottom:.4em}
+.v{cursor:pointer;border-bottom:1px dotted var(--muted);border-radius:2px;padding:0 1px}
+.v:hover{background:var(--surface-2)}
+.v.picked{background:var(--warn-bg);border-bottom:2px solid var(--accent)}
+.v.ok{background:var(--ok-bg);border-bottom:2px solid var(--ok)}
+.v.bad{background:var(--alert-bg);border-bottom:2px solid var(--alert)}
+.v.miss{background:var(--warn-bg);border:1px dashed var(--accent)}
+.src{font:400 12px var(--font-mono);color:var(--muted);margin-top:12px}
+.note-box{border-left:3px solid var(--info);background:var(--surface);padding:10px 14px;border-radius:0 6px 6px 0;margin-top:12px;font-size:15px}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:640px){.tl{grid-template-columns:1fr}}
+.tl h4,.col-h{font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.pool{display:grid;gap:6px}
+.pool .btn{text-align:left;font-weight:500}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+.slots li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;min-height:42px;border:1px dashed var(--line);border-radius:4px;padding:6px 10px;font-size:15px}
+.slots li::before{content:counter(s);font:700 13px var(--font-mono);color:var(--muted)}
+.slots li.filled{border-style:solid;background:var(--surface);cursor:pointer}
+.slots li.ok{border-color:var(--ok);background:var(--ok-bg)}
+.slots li.bad{border-color:var(--alert);background:var(--alert-bg)}
+
+/* choice */
+.ch{padding:14px 0;border-bottom:1px solid var(--line)}
+.ch .q{margin:0 0 8px;font-weight:500}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok)}
+.opt.bad{background:var(--alert-bg);border-color:var(--alert)}
+.why{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+
+/* reveal cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.rc{background:var(--surface);border:1px solid var(--line);border-radius:6px;text-align:left;padding:14px;font:inherit;color:var(--fg);cursor:pointer;min-height:140px;display:block;width:100%}
+.rc:hover{border-color:var(--muted)}
+.rc .k{font:700 12px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.rc .front{font:700 1.15rem/1.25 var(--font-display)}
+.rc .back{display:none;font-size:14.5px}
+.rc.open .front{display:none}
+.rc.open .back{display:block}
+.rc .back em{color:var(--accent);font-style:normal}
+.rc .back small{display:block;color:var(--muted);margin-top:8px}
+.starters{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:500 13px var(--font-mono);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 10px;color:var(--muted)}
+.chip.used{background:var(--ok-bg);border-color:var(--ok);color:var(--fg)}
+.chip.frame{color:var(--fg)}
+
+/* gap fill */
+.gap{margin:0;padding:0;list-style:none;counter-reset:g}
+.gap li{counter-increment:g;display:grid;grid-template-columns:28px 1fr;gap:6px 8px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.gap li::before{content:counter(g);font:700 13px var(--font-mono);color:var(--muted)}
+.gap .s{line-height:2.1}
+.gap input[type=text]{display:inline-block;width:17ch;padding:4px 8px;margin:0 4px;border-radius:3px;font-family:var(--font-mono);font-size:14px}
+.gap.wide input[type=text]{display:block;width:100%;margin:6px 0 0;font-family:var(--font-body);font-size:15px}
+.gap .fb{grid-column:2;font:500 13px var(--font-mono)}
+.gap li.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.gap li.bad input{border-color:var(--alert);background:var(--alert-bg)}
+.fb .g{color:var(--ok)} .fb .r{color:var(--alert)} .fb .a{color:var(--accent)}
+
+/* evidence */
+.clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.clue{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:8px;align-content:start;min-width:0}
+.clue .hd{display:flex;justify-content:space-between;gap:10px;font:500 12px var(--font-mono);color:var(--muted);flex-wrap:wrap}
+.clue .hd b{color:var(--accent)}
+.clue .ev{font-weight:500;margin:0}
+.clue .fb{font:500 12.5px var(--font-mono);min-height:1.4em}
+.clue .model{font-size:14px;color:var(--muted);margin:0}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.sum{font:500 13px var(--font-mono);color:var(--muted);margin-top:14px}
+.sum b{color:var(--fg)}
+
+/* suspects */
+.suspects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sus{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:8px;align-content:start}
+.sus .nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sus .nm span{font:500 11px var(--font-mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.sus blockquote{margin:0;padding:0 0 0 12px;border-left:2px solid var(--accent);font:italic 400 15.5px/1.5 var(--font-display)}
+.sus .slip{font-size:14px;margin:0}
+.qb{columns:2 280px;column-gap:24px;padding-left:1.1em;margin:0}
+.qb li{margin-bottom:6px;break-inside:avoid}
+
+/* key + hw */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start}
+.tier .lv{font:700 12px var(--font-mono);letter-spacing:.1em;color:var(--accent)}
+.checklist{margin:0;padding-left:1.1em;font-size:15px}
+details.key{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:0}
+details.key>summary{cursor:pointer;padding:14px 16px;font:700 14px var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+details.key .kb{padding:4px 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+details.key h4{font:700 12px var(--font-mono);letter-spacing:.08em;color:var(--accent);margin:0 0 6px;text-transform:uppercase}
+details.key ol,details.key ul{margin:0;padding-left:1.2em;font-size:14.5px}
+.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font:400 12px var(--font-mono);color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+table.ex{border-collapse:collapse;width:100%;font-size:14.5px}
+table.ex td,table.ex th{border:1px solid var(--line);padding:6px;vertical-align:top}
+table.ex th{font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left}
+</style>
+
+<div class="wrap">
+<nav class="nav" aria-label="Lesson sections">
+  <a href="#top"><b>00</b>Case</a>
+  <a href="#hook"><b>10</b>Hook</a>
+  <a href="#reading"><b>13</b>Reading</a>
+  <a href="#focus"><b>23</b>Crack the code</a>
+  <a href="#crime"><b>28</b>Crime scene</a>
+  <a href="#interrogation"><b>40</b>Interrogation</a>
+  <a href="#closed"><b>52</b>Case closed</a>
+  <a href="#exit"><b>58</b>Exit</a>
+  <a href="#homework"><b>HW</b>Homework</a>
+  <a href="#key"><b>KEY</b>Answers</a>
+</nav>
+
+<header class="top" id="top">
+  <div class="toprow">
+    <div class="eyebrow">Case #0612 &middot; Canterville Hall &middot; Status: open</div>
+    <button class="btn" id="teacherBtn" aria-pressed="false">Teacher view: off</button>
+  </div>
+  <h1>The Green Stain</h1>
+  <p class="sub">Past Perfect vs Past Simple, solved as a detective case. Level B1+/B2, 60-minute lesson. The vocabulary test (minutes 0&ndash;10) runs in Quizlet; this page covers minutes 10&ndash;60.</p>
+  <div class="agenda" aria-label="Lesson agenda">
+    <div><span class="t">0&ndash;10</span><span class="n">Vocab test (Quizlet)</span></div>
+    <a href="#hook"><span class="t">10&ndash;13</span><span class="n">Incident report</span></a>
+    <a href="#reading"><span class="t">13&ndash;23</span><span class="n">Reading</span></a>
+    <a href="#focus"><span class="t">23&ndash;28</span><span class="n">Crack the code</span></a>
+    <a href="#crime"><span class="t">28&ndash;40</span><span class="n">Crime scene</span></a>
+    <a href="#interrogation"><span class="t">40&ndash;52</span><span class="n">Interrogation</span></a>
+    <a href="#closed"><span class="t">52&ndash;58</span><span class="n">Case closed</span></a>
+    <a href="#exit"><span class="t">58&ndash;60</span><span class="n">Exit ticket</span></a>
+  </div>
+  <div class="tnote t-only"><b>Для преподавателя</b>Допущения: B1+/B2, 22 года, цель &mdash; грамматика, словарь из его Quizlet (27 коллокаций). Режим «Teacher view» открывает слипы подозреваемых, модельные ответы и решение дела. Перед screen share держи его выключенным. Автопроверка в заданиях сравнивает строки, поэтому верный, но нестандартный ответ может засчитаться как ошибка: смотри «Show answers» и решай сама.</div>
+</header>
+
+<!-- 10-13 HOOK -->
+<section id="hook">
+  <header class="sec-h"><span class="tag">10&ndash;13 min &middot; Warm-up</span><h2>Incident report</h2></header>
+  <dl class="meta">
+    <div><dt>Objective</dt><dd>Activate past-tense thinking and get the student speculating about what happened earlier.</dd></div>
+    <div><dt>Instructions</dt><dd>Read the log. Give your theory in 3 minutes. Say who, what and why.</dd></div>
+    <div><dt>Materials</dt><dd>This page, timer</dd></div>
+    <div><dt>Time</dt><dd>3 minutes</dd></div>
+  </dl>
+  <div class="log" role="table" aria-label="Incident log">
+    <div class="bar"><span>Canterville Hall &middot; Incident log</span><span>Case #0612 &middot; Detective: you</span></div>
+    <div class="row"><span class="tm">06:45</span><span class="lv alert">ALERT</span><span class="tx">Library floor: the blood-stain is GREEN again.</span></div>
+    <div class="row"><span class="tm">06:46</span><span class="lv note">NOTE</span><span class="tx">The surface is still wet.</span></div>
+    <div class="row"><span class="tm">06:50</span><span class="lv note">NOTE</span><span class="tx">Corridor camera: nobody entered or left the library.</span></div>
+    <div class="row"><span class="tm">07:02</span><span class="lv note">NOTE</span><span class="tx">The whole family is asleep. The ghost is &ldquo;unavailable for comment&rdquo;.</span></div>
+  </div>
+  <p class="big-q">What had happened before 06:45?</p>
+  <div class="prompts">
+    <div class="prompt"><span>THEORY</span>Who do you suspect, and why?</div>
+    <div class="prompt"><span>TIMELINE</span>What do you think that person had done before 06:45?</div>
+    <div class="prompt"><span>FIRST MOVE</span>Which clue would you check first?</div>
+  </div>
+  <div class="timer" data-sec="180"><span class="time">03:00</span><button class="btn primary" data-act="go">Start</button><button class="btn" data-act="reset">Reset</button></div>
+  <div class="tnote t-only"><b>Для преподавателя</b>Запиши его фразы по ходу (особенно всё, что в прошедшем). Вернёмся к ним в «Crack the code»: те, где он интуитивно использовал had + V3, покажешь как «у тебя уже получалось».</div>
+</section>
+
+<!-- 13-23 READING -->
+<section id="reading">
+  <header class="sec-h"><span class="tag">13&ndash;23 min &middot; Presentation</span><h2>Reading: the ghost&rsquo;s bad week</h2></header>
+  <dl class="meta">
+    <div><dt>Objective</dt><dd>See Past Perfect in a real text and understand why it is used.</dd></div>
+    <div><dt>Instructions</dt><dd>Read once. Then do the three tasks below.</dd></div>
+    <div><dt>Materials</dt><dd>The passage on this page</dd></div>
+    <div><dt>Time</dt><dd>10 minutes: read 3, find 2, order 3, true/false 2</dd></div>
+  </dl>
+  <div class="passage" id="passage">
+    <p>The ghost <span class="v" data-pp="0">did not appear</span> for the rest of the week. The only strange thing that happened was the blood-stain, which they <span class="v" data-pp="0">found</span> on the library-floor every morning. It was also quite strange that the color of the stain <span class="v" data-pp="0">changed</span> from time to time. Some mornings it was red, then brown or purple, or even green. These changes <span class="v" data-pp="0">amused</span> the family very much, and bets on the colour were made every evening. The only person who did not enter into the joke was Virginia. For some unexplained reason, she was rather annoyed at the sight of the blood-stain, and nearly <span class="v" data-pp="0">cried</span> the morning it was green.</p>
+    <p>The second appearance of the ghost was on Sunday night. Shortly after the family <span class="v" data-pp="1">had gone</span> to bed they <span class="v" data-pp="0">heard</span> a fearful crash in the hall. A suit of armour <span class="v" data-pp="1">had fallen</span> on the floor and in a chair sat the Canterville ghost and rubbed his knees, which seemed to hurt. When the twins <span class="v" data-pp="0">started</span> shooting peas at him with their pea-shooters, the ghost <span class="v" data-pp="0">stood up</span> with an angry growl and passed through them like a mist. He also <span class="v" data-pp="0">blew out</span> the candle, leaving them all in total darkness. On top of the stairs the ghost turned around and, in order to frighten the Otis boys, <span class="v" data-pp="0">laughed</span> his most horrible laugh. Just then, a door <span class="v" data-pp="0">opened</span> and Mrs Otis came out of her bedroom. &ldquo;I am afraid you are not well,&rdquo; she <span class="v" data-pp="0">said</span>, &ldquo;I <span class="v" data-pp="0" data-trap="1">have brought</span> you this bottle of medicine.&rdquo; The ghost <span class="v" data-pp="0">looked</span> at her furiously, and then he <span class="v" data-pp="0">disappeared</span>.</p>
+    <p>When he <span class="v" data-pp="0">reached</span> his room, he was completely exhausted. This American family was extremely annoying. But what annoyed him most was that he had &hellip;</p>
+  </div>
+  <p class="src">Adapted from O. Wilde, The Canterville Ghost, Chapter III. The text stops here.</p>
+  <div class="tnote t-only"><b>Для преподавателя</b>Текст на скрине обрывается на «he had». Если вставишь продолжение, добавлю в файл ещё глаголы. Задание 1 (Britain) из твоего листа сюда не включено: у wear / watch / have допустимы оба времени, проверяй такие ответы вручную.</div>
+
+  <div class="task">
+    <h3>Task 1 <small>FIND THE PAST PERFECT &middot; 2 min</small></h3>
+    <p class="instr">Click the verbs you think are Past Perfect. Then press Check.</p>
+    <div class="actions"><button class="btn primary" id="readCheck">Check</button><button class="btn" id="readReset">Reset</button><span class="score" id="readSum" aria-live="polite"></span></div>
+    <div class="note-box" id="readNote" hidden><b>Watch out:</b> <em>have brought</em> is Present Perfect (<em>have</em> + V3), not Past Perfect. Past Perfect uses <em>had</em>. Two real Past Perfect verbs are in the text: <em>had gone</em> and <em>had fallen</em>.</div>
+  </div>
+
+  <div class="task">
+    <h3>Task 2 <small>REAL ORDER &middot; 3 min</small></h3>
+    <p class="instr">Put the events in the order they really happened, not the order they appear in the text. Tap an event to place it. Tap a placed event to remove it.</p>
+    <div class="tl">
+      <div><h4>Events</h4><div class="pool" id="tlPool"></div></div>
+      <div><h4>Your order</h4><ol class="slots" id="tlSlots"></ol></div>
+    </div>
+    <div class="actions"><button class="btn primary" id="tlCheck">Check</button><button class="btn" id="tlReset">Reset</button><span class="score" id="tlSum" aria-live="polite"></span></div>
+    <div class="note-box" id="tlNote" hidden>In the text, the crash is mentioned before the fall. Which verb forms show that the family went to bed first and the armour fell before they heard the crash? <b>Answer:</b> <em>had gone</em> and <em>had fallen</em>.</div>
+  </div>
+
+  <div class="task">
+    <h3>Task 3 <small>TRUE OR FALSE &middot; 2 min</small></h3>
+    <p class="instr">Choose True or False. Use the passage.</p>
+    <div id="tf"></div>
+  </div>
+</section>
+
+<!-- 23-28 FOCUS -->
+<section id="focus">
+  <header class="sec-h"><span class="tag">23&ndash;28 min &middot; Presentation</span><h2>Crack the code</h2></header>
+  <dl class="meta">
+    <div><dt>Objective</dt><dd>Work out when to use Past Perfect and when Past Simple is enough.</dd></div>
+    <div><dt>Instructions</dt><dd>Decide which event came first. Then open the four rule cards and say the rule in your own words.</dd></div>
+    <div><dt>Materials</dt><dd>This page</dd></div>
+    <div><dt>Time</dt><dd>5 minutes: 2 + 2 + 1</dd></div>
+  </dl>
+  <div class="task" style="margin-top:0;border-top:0;padding-top:0">
+    <h3>Which happened first? <small>6 ITEMS</small></h3>
+    <div id="first"></div>
+  </div>
+  <div class="task">
+    <h3>Rule cards <small>TAP TO OPEN</small></h3>
+    <div class="cards">
+      <button class="rc" type="button"><span class="k">1 &middot; Form</span><span class="front">How do we build it?</span><span class="back"><em>had</em> + past participle (V3)<br>+ The ghost <em>had gone</em>.<br>&minus; He <em>hadn&rsquo;t seen</em> her.<br>? <em>Had</em> you <em>met</em> him before?<small>RU: had + третья форма глагола, одинаково для всех лиц.</small></span></button>
+      <button class="rc" type="button"><span class="k">2 &middot; Use</span><span class="front">When do we use it?</span><span class="back">For an action that happened <em>before</em> another past action or a past moment.<br><em>By 06:45, someone had changed the stain.</em><small>RU: действие, которое произошло раньше другого момента в прошлом.</small></span></button>
+      <button class="rc" type="button"><span class="k">3 &middot; Signals</span><span class="front">Which words help?</span><span class="back"><em>already &middot; just &middot; never &hellip; before &middot; by the time &middot; before &middot; after &middot; until &middot; when &middot; by 06:45</em></span></button>
+      <button class="rc" type="button"><span class="k">4 &middot; Trap</span><span class="front">When do we NOT use it?</span><span class="back">When the events follow the order of the sentence, Past Simple is enough: <em>The ghost stood up and left.</em> Also, <em>I have brought</em> (Present Perfect) is not <em>I had brought</em>.<small>RU: не нужен, если порядок событий и так понятен.</small></span></button>
+    </div>
+  </div>
+  <div class="task">
+    <h3>Your turn <small>SPEAKING &middot; 1 min</small></h3>
+    <p class="instr">Finish one of these about yourself. Say it out loud.</p>
+    <div class="starters">
+      <span class="chip frame">Before this lesson started, I had already &hellip;</span>
+      <span class="chip frame">I had never &hellip; before I started learning English.</span>
+      <span class="chip frame">By the time I turned 18, I had &hellip;</span>
+    </div>
+  </div>
+</section>
+
+<!-- 28-40 CRIME SCENE -->
+<section id="crime">
+  <header class="sec-h"><span class="tag">28&ndash;40 min &middot; Controlled + semi-controlled practice</span><h2>Crime scene</h2></header>
+  <dl class="meta">
+    <div><dt>Objective</dt><dd>Choose Past Perfect or Past Simple in context, then write your own deductions.</dd></div>
+    <div><dt>Instructions</dt><dd>Part A: complete the witness statements. Part B: read each clue and write what had happened before it.</dd></div>
+    <div><dt>Materials</dt><dd>This page, phrase bank</dd></div>
+    <div><dt>Time</dt><dd>Part A 5 minutes, Part B 7 minutes</dd></div>
+  </dl>
+
+  <div class="task" style="margin-top:0;border-top:0;padding-top:0">
+    <h3>Part A &middot; Witness statements <small>10 ITEMS &middot; 5 MIN</small></h3>
+    <p class="instr">Write the verb in brackets in the Past Simple or the Past Perfect. Not every gap needs Past Perfect.</p>
+    <div id="wit"></div>
+    <div class="tnote t-only"><b>Для преподавателя</b>В списке 7 Past Perfect и 3 Past Simple (пункты 2, 4, 8). Если он ставит had везде, спроси, какое событие произошло раньше.</div>
+  </div>
+
+  <div class="task" data-scope="board">
+    <h3>Part B &middot; Evidence board <small>8 CLUES &middot; 7 MIN</small></h3>
+    <p class="instr">For each clue, write one sentence about what had happened before. Start with <em>Someone had &hellip;</em> or use the name of a suspect. Bonus points for phrases from your vocabulary list.</p>
+    <div class="bank" aria-label="Phrase bank"></div>
+    <div class="clues" id="clues"></div>
+    <div class="sum" data-sum="board" aria-live="polite"></div>
+    <div class="tnote t-only"><b>Для преподавателя</b>Автоподсчёт грубый (ищет «had + слово»). Ошибки форм (had went) он не поймает, это твоя работа. Модельный ответ открывается под каждой уликой в Teacher view.</div>
+  </div>
+</section>
+
+<!-- 40-52 INTERROGATION -->
+<section id="interrogation">
+  <header class="sec-h"><span class="tag">40&ndash;52 min &middot; Semi-controlled practice</span><h2>Interrogation</h2></header>
+  <dl class="meta">
+    <div><dt>Objective</dt><dd>Ask and answer questions with Past Perfect in real time, and spot a contradiction.</dd></div>
+    <div><dt>Instructions</dt><dd>Round 1: you interrogate. Round 2: you are the suspect. Listen for a statement that does not match the evidence.</dd></div>
+    <div><dt>Materials</dt><dd>Suspect cards, question bank, timers</dd></div>
+    <div><dt>Time</dt><dd>2 &times; 5 minutes, plus 2 minutes to compare notes</dd></div>
+  </dl>
+
+  <div class="suspects">
+    <article class="sus"><div class="nm"><h3>The Twins</h3><span>Suspect 1</span></div>
+      <blockquote>We had gone to bed at ten and we hadn&rsquo;t left our room all night. We had slept until the alarm clock rang at seven.</blockquote>
+      <p class="slip t-only"><b>Slip:</b> their chat at 23:05 says &ldquo;I&rsquo;d only gone to get snacks&rdquo;, so one twin had left the room.</p></article>
+    <article class="sus"><div class="nm"><h3>Virginia</h3><span>Suspect 2</span></div>
+      <blockquote>I had finished my painting at nine and I had put my paint box in the cupboard. I hadn&rsquo;t touched it again.</blockquote>
+      <p class="slip t-only"><b>Slip:</b> the paint box is open and the red and green tubes are empty. She had lent them to someone and had promised to keep a secret.</p></article>
+    <article class="sus"><div class="nm"><h3>Mr Otis</h3><span>Suspect 3</span></div>
+      <blockquote>I had taken a photo of the stain at 05:58, and then I had gone back to bed. I hadn&rsquo;t seen anybody.</blockquote>
+      <p class="slip t-only"><b>Slip:</b> the library door log shows that someone opened the door again at 06:30, so he had not stayed in bed.</p></article>
+    <article class="sus"><div class="nm"><h3>The Ghost</h3><span>Suspect 4</span></div>
+      <blockquote>I had been in my room since midnight. I hadn&rsquo;t touched anything. I was too tired. Your family had been so rude to me!</blockquote>
+      <p class="slip t-only"><b>Slip:</b> there is green paint on his sleeve. Reveal it only when the student asks, &ldquo;Had you touched anything this morning?&rdquo;</p></article>
+  </div>
+
+  <div class="task">
+    <h3>Question bank <small>ROUND 1</small></h3>
+    <ul class="qb">
+      <li>What had you done before you went to bed?</li>
+      <li>Had you seen anyone in the corridor?</li>
+      <li>Where had you put your things?</li>
+      <li>How long had you been awake when you heard the news?</li>
+      <li>Who had you spoken to before 06:45?</li>
+      <li>Why hadn&rsquo;t you told anybody earlier?</li>
+      <li>Had you ever seen the stain before today?</li>
+      <li>What had you already done by the time the family woke up?</li>
+    </ul>
+    <div class="actions"><span class="chip">Round 1 &middot; you ask</span><div class="timer" data-sec="300"><span class="time">05:00</span><button class="btn primary" data-act="go">Start</button><button class="btn" data-act="reset">Reset</button></div></div>
+  </div>
+
+  <div class="task">
+    <h3>Role swap <small>ROUND 2</small></h3>
+    <p class="instr">You are now a suspect. Invent an alibi for the time between 05:00 and 06:45. Your teacher will look for a contradiction.</p>
+    <ul class="checklist">
+      <li>Use at least 4 Past Perfect sentences.</li>
+      <li>Use one negative form with <em>hadn&rsquo;t</em>.</li>
+      <li>Use 2 phrases from the phrase bank.</li>
+    </ul>
+    <div class="actions"><span class="chip">Round 2 &middot; you answer</span><div class="timer" data-sec="300"><span class="time">05:00</span><button class="btn primary" data-act="go">Start</button><button class="btn" data-act="reset">Reset</button></div></div>
+    <p class="instr" style="margin-top:14px">Contradiction notes: what did the suspect say, and what does the evidence show?</p>
+    <textarea id="contra" rows="3" placeholder="Statement: &hellip;   Evidence: &hellip;"></textarea>
+  </div>
+  <div class="tnote t-only"><b>Для преподавателя</b>В раунде 1 играешь подозреваемых по очереди (достаточно двух). Если он замолкает, подсказывай вопросы из банка. В раунде 2 намеренно вставь в его алиби вопрос «Had you…?», чтобы он ответил полным предложением.</div>
+</section>
+
+<!-- 52-58 CLOSED -->
+<section id="closed">
+  <header class="sec-h"><span class="tag">52&ndash;58 min &middot; Free production</span><h2>Case closed</h2></header>
+  <dl class="meta">
+    <div><dt>Objective</dt><dd>Tell the whole story in your own words with accurate Past Perfect.</dd></div>
+    <div><dt>Instructions</dt><dd>Write or say what really happened that morning. 5&ndash;6 sentences. Use at least 5 Past Perfect forms and 2 phrases from the bank.</dd></div>
+    <div><dt>Materials</dt><dd>Sentence frames, phrase bank, timer</dd></div>
+    <div><dt>Time</dt><dd>6 minutes</dd></div>
+  </dl>
+  <div data-scope="final">
+    <div class="starters">
+      <span class="chip frame">Before 05:58, &hellip;</span>
+      <span class="chip frame">By the time Mr Otis woke up, &hellip;</span>
+      <span class="chip frame">Nobody had realised that &hellip;</span>
+      <span class="chip frame">The real culprit had &hellip;</span>
+    </div>
+    <div class="bank" aria-label="Phrase bank"></div>
+    <div style="margin-top:10px"><textarea class="analyze" id="finalText" rows="8" placeholder="What really happened at Canterville Hall? Start with: Before 05:58, &hellip;"></textarea><div class="fb" style="font:500 12.5px var(--font-mono);margin-top:6px"></div></div>
+    <div class="sum" data-sum="final" aria-live="polite"></div>
+    <div class="actions"><div class="timer" data-sec="360"><span class="time">06:00</span><button class="btn primary" data-act="go">Start</button><button class="btn" data-act="reset">Reset</button></div></div>
+  </div>
+  <div class="tnote t-only"><b>Для преподавателя</b>Вариант без письма: он рассказывает версию вслух, а ты считаешь had + V3 на пальцах. Решение дела (одна из логичных версий): призрак использовал краски Вирджинии между 05:58 и 06:45, а близнецы со ставкой и следы в саду отвлекающие. Принимай любую версию, которая не противоречит уликам.</div>
+</section>
+
+<!-- 58-60 EXIT -->
+<section id="exit">
+  <header class="sec-h"><span class="tag">58&ndash;60 min &middot; Assessment</span><h2>Exit ticket</h2></header>
+  <dl class="meta">
+    <div><dt>Objective</dt><dd>Correct typical Past Perfect errors, including your own from today.</dd></div>
+    <div><dt>Instructions</dt><dd>Rewrite each sentence correctly. Then fix the three mistakes your teacher noted.</dd></div>
+    <div><dt>Materials</dt><dd>This page</dd></div>
+    <div><dt>Time</dt><dd>2 minutes</dd></div>
+  </dl>
+  <div id="exitGap"></div>
+  <div class="task">
+    <h3>Your three mistakes <small>TEACHER FILLS IN</small></h3>
+    <table class="ex"><thead><tr><th>My sentence</th><th>Correction</th></tr></thead><tbody>
+      <tr><td><textarea rows="2" aria-label="Mistake 1" id="m1"></textarea></td><td><textarea rows="2" aria-label="Correction 1" id="c1"></textarea></td></tr>
+      <tr><td><textarea rows="2" aria-label="Mistake 2" id="m2"></textarea></td><td><textarea rows="2" aria-label="Correction 2" id="c2"></textarea></td></tr>
+      <tr><td><textarea rows="2" aria-label="Mistake 3" id="m3"></textarea></td><td><textarea rows="2" aria-label="Correction 3" id="c3"></textarea></td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<!-- HOMEWORK -->
+<section id="homework">
+  <header class="sec-h"><span class="tag">Homework &middot; three levels</span><h2>Pick your level</h2></header>
+  <div class="tiers">
+    <div class="tier"><span class="lv">LEVEL A</span><h3>Check your grammar</h3><p>Complete 10 sentences with Past Simple or Past Perfect. Self-check below.</p></div>
+    <div class="tier"><span class="lv">LEVEL B</span><h3>Police report</h3><p>Write a report of 80&ndash;100 words about the case.</p>
+      <ul class="checklist"><li>At least 5 Past Perfect forms</li><li>One <em>hadn&rsquo;t</em></li><li>3 phrases from the vocabulary list</li><li>Times: <em>by 06:45</em>, <em>before 05:58</em></li></ul></div>
+    <div class="tier"><span class="lv">LEVEL C</span><h3>Design your own case</h3><p>Invent a new mystery for next lesson.</p>
+      <ul class="checklist"><li>3 clues with times</li><li>2 suspects with alibis</li><li>1 slip in one alibi</li><li>Use Past Perfect in every alibi</li></ul></div>
+  </div>
+  <div class="task">
+    <h3>Level A &middot; Self-check <small>10 ITEMS</small></h3>
+    <div id="hwA"></div>
+    <div class="tnote t-only"><b>Для преподавателя</b>В пунктах 6 и 9 нужен Past Simple. В пункте 8 принимай только had made: цель урока именно в этом.</div>
+  </div>
+</section>
+
+<!-- KEY -->
+<section id="key">
+  <header class="sec-h"><span class="tag">Answer key</span><h2>Answers</h2></header>
+  <details class="key"><summary>Open the answer key</summary><div class="kb" id="keyBody"></div></details>
+</section>
+
+<div class="foot">Canterville Hall case file &middot; Past Perfect lesson build</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function norm(s){return String(s).toLowerCase().replace(/[’`]/g,"'").replace(/\bhad not\b/g,"hadn't").replace(/[.,!?;:]+$/,'').replace(/\s+/g,' ').trim()}
+
+/* ---------- teacher toggle ---------- */
+var tb=$('#teacherBtn');
+tb.addEventListener('click',function(){
+  var on=document.body.classList.toggle('teacher');
+  tb.setAttribute('aria-pressed',String(on));
+  tb.textContent=on?'Teacher view: on':'Teacher view: off';
+});
+
+/* ---------- nav tracking ---------- */
+(function(){
+  var links=$$('.nav a');
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}
+    });
+  },{rootMargin:'-20% 0px -70% 0px'});
+  links.forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s)io.observe(s)});
+})();
+
+/* ---------- timers ---------- */
+function beep(){
+  try{
+    var C=window.AudioContext||window.webkitAudioContext; if(!C)return;
+    var c=new C(),o=c.createOscillator(),g=c.createGain();
+    o.frequency.value=660;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();
+    setTimeout(function(){o.stop();c.close()},350);
+  }catch(e){}
+}
+$$('.timer').forEach(function(t){
+  var total=+t.dataset.sec,left=total,id=null;
+  var out=$('.time',t),go=$('[data-act=go]',t),rs=$('[data-act=reset]',t);
+  function draw(){
+    out.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+    t.classList.toggle('low',left<=30&&left>0);
+    t.classList.toggle('done',left===0);
+  }
+  function stop(){clearInterval(id);id=null;go.textContent='Start'}
+  go.addEventListener('click',function(){
+    if(id){stop();return}
+    if(left===0)left=total;
+    go.textContent='Pause';
+    id=setInterval(function(){left--;draw();if(left<=0){stop();beep()}},1000);
+    draw();
+  });
+  rs.addEventListener('click',function(){stop();left=total;draw()});
+  draw();
+});
+
+/* ---------- reading: find PP ---------- */
+(function(){
+  var verbs=$$('#passage .v');
+  verbs.forEach(function(v){
+    v.setAttribute('role','button');v.tabIndex=0;
+    function tog(){v.classList.toggle('picked')}
+    v.addEventListener('click',tog);
+    v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
+  });
+  $('#readCheck').addEventListener('click',function(){
+    var found=0,wrong=0,miss=0,total=0;
+    verbs.forEach(function(v){
+      v.classList.remove('ok','bad','miss');
+      var pp=v.dataset.pp==='1',pk=v.classList.contains('picked');
+      if(pp)total++;
+      if(pp&&pk){v.classList.add('ok');found++}
+      else if(pp&&!pk){v.classList.add('miss');miss++}
+      else if(!pp&&pk){v.classList.add('bad');wrong++}
+    });
+    $('#readSum').textContent='Found '+found+' of '+total+' · wrong picks: '+wrong+(miss?' · missed: '+miss:'');
+    $('#readNote').hidden=false;
+  });
+  $('#readReset').addEventListener('click',function(){
+    verbs.forEach(function(v){v.classList.remove('picked','ok','bad','miss')});
+    $('#readSum').textContent='';$('#readNote').hidden=true;
+  });
+})();
+
+/* ---------- timeline ---------- */
+var TL={1:'The family went to bed.',2:'A suit of armour fell on the floor.',3:'The family heard a crash in the hall.',4:'The twins started shooting peas at the ghost.',5:'The ghost blew out the candle.',6:'The ghost laughed from the top of the stairs.',7:'Mrs Otis offered the ghost some medicine.'};
+(function(){
+  var order=[4,1,6,3,7,2,5],chosen=[];
+  var pool=$('#tlPool'),slots=$('#tlSlots'),sum=$('#tlSum');
+  function draw(){
+    pool.innerHTML='';
+    order.forEach(function(id){
+      var b=document.createElement('button');b.className='btn';b.type='button';b.textContent=TL[id];
+      b.disabled=chosen.indexOf(id)>-1;
+      b.addEventListener('click',function(){chosen.push(id);sum.textContent='';draw()});
+      pool.appendChild(b);
+    });
+    slots.innerHTML='';
+    for(var i=0;i<7;i++){
+      var li=document.createElement('li');
+      if(chosen[i]){
+        li.className='filled';li.textContent=TL[chosen[i]];li.title='Tap to remove';
+        (function(idx){li.addEventListener('click',function(){chosen.splice(idx,1);sum.textContent='';draw()})})(i);
+      }
+      slots.appendChild(li);
+    }
+  }
+  $('#tlCheck').addEventListener('click',function(){
+    if(chosen.length<7){sum.textContent='Place all 7 events first.';return}
+    var good=0;
+    $$('li',slots).forEach(function(li,i){li.classList.remove('ok','bad');if(chosen[i]===i+1){li.classList.add('ok');good++}else li.classList.add('bad')});
+    sum.textContent=good+' / 7 in the right place';
+    $('#tlNote').hidden=false;
+  });
+  $('#tlReset').addEventListener('click',function(){chosen=[];sum.textContent='';$('#tlNote').hidden=true;draw()});
+  draw();
+})();
+
+/* ---------- choice engine ---------- */
+function choice(rootId,items){
+  var root=document.getElementById(rootId);
+  root.innerHTML=items.map(function(it,i){
+    return '<div class="ch" data-i="'+i+'"><p class="q">'+(i+1)+'. '+it.q+'</p><div class="opts">'+
+      it.o.map(function(o,j){return '<button class="btn opt" type="button" data-j="'+j+'">'+o+'</button>'}).join('')+
+      '</div><p class="why" hidden>'+it.w+'</p></div>';
+  }).join('')+'<div class="actions"><span class="score" aria-live="polite"></span><button class="btn" type="button" data-a="reset">Reset</button></div>';
+  var score=$('.score',root),right=0,done=0;
+  function upd(){score.textContent=done?('Score: '+right+' / '+items.length):''}
+  root.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.a==='reset'){
+      $$('.ch',root).forEach(function(c){c.dataset.done='';$$('.opt',c).forEach(function(o){o.classList.remove('ok','bad')});$('.why',c).hidden=true});
+      right=0;done=0;upd();return;
+    }
+    if(!b.classList.contains('opt'))return;
+    var c=b.closest('.ch');if(c.dataset.done)return;
+    c.dataset.done='1';done++;
+    var it=items[+c.dataset.i],j=+b.dataset.j;
+    if(j===it.a){b.classList.add('ok');right++}
+    else{b.classList.add('bad');$$('.opt',c)[it.a].classList.add('ok')}
+    $('.why',c).hidden=false;upd();
+  });
+}
+var TF=[
+ {q:'The ghost appeared every day last week.',o:['True','False'],a:1,w:'False. The ghost did not appear for the rest of the week.'},
+ {q:'The blood-stain was always the same colour.',o:['True','False'],a:1,w:'False. It was red, brown, purple or green.'},
+ {q:'Virginia thought the bets on the colour were funny.',o:['True','False'],a:1,w:'False. She was the only person who did not enter into the joke.'},
+ {q:'The family had gone to bed before they heard the crash.',o:['True','False'],a:0,w:'True. Past Perfect (had gone) shows that going to bed came first.'},
+ {q:'Mrs Otis brought the ghost a bottle of medicine.',o:['True','False'],a:0,w:'True. She said she had brought him a bottle of medicine.'},
+ {q:'The ghost was completely exhausted when he reached his room.',o:['True','False'],a:0,w:'True. The family was extremely annoying for him.'}
+];
+var FIRST=[
+ {q:'When the police arrived, the thief <b>had escaped</b>.',o:['The police arrived','The thief escaped'],a:1,w:'Past Perfect shows the earlier action: the thief was already gone.'},
+ {q:'When the police arrived, the thief <b>escaped</b>.',o:['The police arrived','The thief escaped'],a:0,w:'Two Past Simple verbs follow the order of the sentence. The police came, then the thief ran.'},
+ {q:'She cried after she <b>had seen</b> the green stain.',o:['She cried','She saw the stain'],a:1,w:'Seeing the stain came first. Crying came after.'},
+ {q:'Before the family went to bed, they <b>had locked</b> the doors.',o:['The family went to bed','They locked the doors'],a:1,w:'Locking the doors is the earlier action, so it takes Past Perfect.'},
+ {q:'The ghost left as soon as Mrs Otis <b>opened</b> the door.',o:['The ghost left','Mrs Otis opened the door'],a:1,w:'As soon as already shows the order, so Past Simple is enough.'},
+ {q:'By the time we got there, the twins <b>had left</b>.',o:['We got there','The twins left'],a:1,w:'By the time + Past Perfect: the twins left before we arrived.'}
+];
+choice('tf',TF);
+choice('first',FIRST);
+
+/* ---------- reveal cards ---------- */
+$$('.rc').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('open')})});
+
+/* ---------- gap engine ---------- */
+function gap(rootId,items,wide){
+  var root=document.getElementById(rootId);
+  root.innerHTML='<ol class="gap'+(wide?' wide':'')+'">'+items.map(function(it,i){
+    var p=it.s.split('___');
+    return '<li data-i="'+i+'"><span class="s">'+p[0]+'<input type="text" id="'+rootId+'-'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+(i+1)+'">'+p[1]+'</span><span class="fb"></span></li>';
+  }).join('')+'</ol><div class="actions"><button class="btn primary" type="button" data-a="check">Check</button><button class="btn" type="button" data-a="show">Show answers</button><button class="btn" type="button" data-a="reset">Reset</button><span class="score" aria-live="polite"></span></div>';
+  var score=$('.score',root);
+  root.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-a]');if(!b)return;
+    var a=b.dataset.a,lis=$$('li',root),good=0;
+    if(a==='check'){
+      lis.forEach(function(li,i){
+        var v=norm($('input',li).value),ok=items[i].a.map(norm).indexOf(v)>-1,fb=$('.fb',li);
+        li.classList.remove('ok','bad');
+        if(!v){fb.innerHTML='';return}
+        if(ok){li.classList.add('ok');good++;fb.innerHTML='<span class="g">correct</span>'}
+        else{li.classList.add('bad');fb.innerHTML='<span class="r">not quite</span>'}
+      });
+      score.textContent='Score: '+good+' / '+items.length;
+    }else if(a==='show'){
+      lis.forEach(function(li,i){$('.fb',li).innerHTML='<span class="a">'+items[i].a[0]+'</span>'});
+    }else{
+      lis.forEach(function(li){li.classList.remove('ok','bad');$('input',li).value='';$('.fb',li).innerHTML=''});
+      score.textContent='';
+    }
+  });
+}
+var WIT=[
+ {s:'The detective arrived at 7:00, but the stain ___ (already / change) colour.',a:['had already changed','had changed already']},
+ {s:'Virginia ___ (cry) when she saw the green stain this morning.',a:['cried']},
+ {s:'The twins ___ (never / see) a ghost before that night.',a:['had never seen']},
+ {s:'When Mr Otis ___ (come) into the library, the stain was green.',a:['came']},
+ {s:'The ghost was furious because the family ___ (laugh) at his best trick.',a:['had laughed']},
+ {s:'The hall was dark because the ghost ___ (already / blow out) the candle.',a:['had already blown out','had blown out already']},
+ {s:'He was shocked. He ___ (not / meet) such rude children before.',a:["hadn't met"]},
+ {s:'Mrs Otis ___ (open) her door, and the ghost looked at her furiously.',a:['opened']},
+ {s:'Nobody ___ (see) the ghost for a week before he appeared again on Sunday.',a:['had seen']},
+ {s:'When the stain turned green, the family ___ (already / make) their bets.',a:['had already made','had made already']}
+];
+var HWA=[
+ {s:'By the time the police arrived, the thief ___ (escape).',a:['had escaped']},
+ {s:'I ___ (never / hear) that story before yesterday.',a:['had never heard']},
+ {s:'She was late because she ___ (miss) the bus.',a:['had missed']},
+ {s:'When I got to the cinema, the film ___ (already / start).',a:['had already started','had started already']},
+ {s:'He ___ (take) a photo of the footprint before it started to rain.',a:['had taken']},
+ {s:'We ___ (arrive) at the hotel at nine o’clock.',a:['arrived']},
+ {s:'By the time she called her lawyer, she ___ (already / make) her decision.',a:['had already made','had made already']},
+ {s:'The detective realised that he ___ (make) a mistake at the beginning of the case.',a:['had made']},
+ {s:'I ___ (look) at the map, and then we left.',a:['looked']},
+ {s:'The students ___ (run out of) time by the time they noticed the problem.',a:['had run out of']}
+];
+var EXIT=[
+ {s:'<b>He had went to bed before the crash.</b><br>Correct: ___',a:['He had gone to bed before the crash','He had gone to bed before the crash.']},
+ {s:'<b>When we arrived, the ghost already left.</b><br>Correct: ___',a:['When we arrived, the ghost had already left','When we arrived the ghost had already left']},
+ {s:'<b>She hadn’t saw the stain before.</b><br>Correct: ___',a:["She hadn't seen the stain before"]},
+ {s:'<b>Did you had seen the ghost before?</b><br>Correct: ___',a:['Had you seen the ghost before','Had you seen the ghost before?']},
+ {s:'<b>By seven o’clock, someone has changed the stain.</b><br>Correct: ___',a:['By seven o\'clock, someone had changed the stain','By seven oclock someone had changed the stain','By 7 o\'clock, someone had changed the stain']}
+];
+gap('wit',WIT,false);
+gap('hwA',HWA,false);
+gap('exitGap',EXIT,true);
+
+/* ---------- phrase bank + analysis ---------- */
+var PH=[
+ ['save time',/\bsav(?:e|es|ed|ing) (?:\w+ )?time\b/i],
+ ['look forward to',/\blook(?:s|ed|ing)? forward to\b/i],
+ ['make a mistake',/\bm(?:ake|akes|aking|ade) (?:\w+ ){0,2}mistakes?\b/i],
+ ['tell the truth',/\b(?:tell|tells|telling|told) (?:\w+ )?the truth\b/i],
+ ['have fun',/\b(?:have|has|had|having) fun\b/i],
+ ['take a break',/\bt(?:ake|akes|ook|aking) (?:\w+ ){0,2}breaks?\b/i],
+ ['miss the bus',/\bm(?:iss|isses|issed|issing) the (?:\w+ )?bus\b/i],
+ ['play a role',/\bpl(?:ay|ays|ayed|aying) (?:\w+ ){0,2}role\b/i],
+ ['keep in touch',/\bk(?:eep|eeps|ept|eeping) in touch\b/i],
+ ['run out of',/\br(?:un|uns|an|unning) out of\b/i],
+ ['get a job',/\bg(?:et|ets|ot|etting) (?:a |the |his |her )?(?:new )?job\b/i],
+ ['take a photo',/\bt(?:ake|akes|ook|aking|aken) (?:\w+ ){0,2}(?:photos?|pictures?)\b/i],
+ ['have a look',/\b(?:have|has|had|having) (?:\w+ ){0,2}look\b/i],
+ ['make a decision',/\bm(?:ake|akes|aking|ade) (?:\w+ ){0,2}decisions?\b/i],
+ ['come to a conclusion',/\bc(?:ome|omes|ame|oming) to (?:\w+ ){0,2}conclusions?\b/i],
+ ['have a good time',/\b(?:have|has|had|having) (?:a |an )?(?:really |very )?(?:good|great|nice|wonderful) time\b/i],
+ ['keep a secret',/\bk(?:eep|eeps|ept|eeping) (?:\w+ ){0,2}secrets?\b/i],
+ ['make sense',/\bm(?:ake|akes|ade|aking) (?:no |any )?sense\b/i],
+ ['get used to',/\bg(?:et|ets|ot|etting) used to\b/i],
+ ['take part in',/\bt(?:ake|akes|ook|aking|aken) part in\b/i],
+ ['set an alarm',/\bs(?:et|ets|etting) (?:\w+ )?alarm/i],
+ ['pay attention',/\bp(?:ay|ays|aid|aying) (?:\w+ )?attention\b/i],
+ ['do your best',/\b(?:do|does|did|doing) (?:my|your|his|her|their|our) best\b/i],
+ ['waste time',/\bwast(?:e|es|ed|ing) (?:\w+ )?time\b/i],
+ ['get ready',/\bg(?:et|ets|ot|etting) ready\b/i],
+ ['take care of',/\bt(?:ake|akes|ook|aking|aken) care of\b/i],
+ ['do a favour',/\b(?:do|does|did|doing|done) (?:\w+ )?(?:a )?favou?r\b/i]
+];
+var PP_RE=/\b(?:had|hadn['’]t)\s+(?:(?:not|never|already|just|ever|only|also|still|even|clearly|probably|secretly|quietly|carefully|really)\s+)*(?!(?:a|an|the|to|fun|some|no|any|enough|his|her|their|my|your|our|many|much|this|that|these|those)\b)[a-z]+/gi;
+function analyze(text){
+  var pp=(text.match(PP_RE)||[]).length;
+  var ph=PH.filter(function(p){return p[1].test(text)}).map(function(p){return p[0]});
+  var words=(text.trim().match(/\S+/g)||[]).length;
+  return {pp:pp,ph:ph,words:words};
+}
+$$('.bank').forEach(function(b){
+  b.innerHTML=PH.map(function(p){return '<span class="chip" data-p="'+p[0]+'">'+p[0]+'</span>'}).join('');
+});
+
+/* ---------- evidence board ---------- */
+var CLUES=[
+ {t:'06:45',src:'Library floor',ev:'The stain is green. It is still wet.',m:'Someone had changed the colour before 06:45.'},
+ {t:'05:12–06:40',src:'Corridor camera',ev:'The camera is offline. There is no recording for this period.',m:'Someone had switched off the camera.'},
+ {t:'06:20',src:'Virginia’s room',ev:'The paint box is open. The red and green tubes are empty.',m:'Someone had run out of red and green paint.'},
+ {t:'Sun 23:05',src:'Chat: the twins',ev:'“bet on green??” / “ok, but keep it a secret!”',m:'The twins had made a bet, and they had kept it a secret.'},
+ {t:'05:58',src:'Mr Otis’s phone',ev:'A photo of the stain. It is still red.',m:'Mr Otis had taken a photo at 05:58, and the stain had still been red.'},
+ {t:'Sun 22:40',src:'The hall',ev:'A suit of armour is lying on the floor. The helmet is dented.',m:'The suit of armour had fallen before the family heard the crash.'},
+ {t:'06:30',src:'Garden path',ev:'Small muddy footprints (size 38) lead to the library window.',m:'Someone had walked through the garden before they reached the window.'},
+ {t:'Sun 23:00',src:'Top of the stairs',ev:'A bottle of medicine is standing on the top step. The cork is open.',m:'Mrs Otis had brought some medicine for the ghost.'}
+];
+(function(){
+  var box=$('#clues');
+  box.innerHTML=CLUES.map(function(c,i){
+    return '<article class="clue"><div class="hd"><b>CLUE '+(i+1)+'</b><span>'+c.t+' &middot; '+c.src+'</span></div>'+
+      '<p class="ev">'+c.ev+'</p>'+
+      '<textarea class="analyze" rows="2" id="clue-'+i+'" aria-label="Deduction for clue '+(i+1)+'" placeholder="Someone had &hellip;"></textarea>'+
+      '<div class="fb"></div>'+
+      '<p class="model t-only"><b>Model:</b> '+c.m+'</p></article>';
+  }).join('');
+})();
+
+$$('[data-scope]').forEach(function(sc){
+  var areas=$$('textarea.analyze',sc),chips=$$('.chip[data-p]',sc),sum=$('.sum',sc);
+  function upd(){
+    var used={},ppAreas=0,ppTotal=0,words=0,n=0;
+    areas.forEach(function(a){
+      var r=analyze(a.value);
+      r.ph.forEach(function(p){used[p]=1});
+      ppTotal+=r.pp;if(r.pp>0)ppAreas++;words+=r.words;
+      var fb=a.parentElement.querySelector('.fb');
+      if(fb){
+        if(!a.value.trim())fb.innerHTML='';
+        else fb.innerHTML=(r.pp>0?'<span class="g">had + V3 found</span>':'<span class="a">no Past Perfect yet</span>')+(r.ph.length?' &middot; <span class="g">bonus: '+r.ph.join(', ')+'</span>':'');
+      }
+    });
+    chips.forEach(function(c){c.classList.toggle('used',!!used[c.dataset.p])});
+    for(var k in used)n++;
+    if(sum){
+      if(sum.dataset.sum==='board')sum.innerHTML='Clues with a Past Perfect sentence: <b>'+ppAreas+' / '+areas.length+'</b> &middot; Bonus phrases used: <b>'+n+'</b>';
+      else sum.innerHTML='Words: <b>'+words+'</b> &middot; Past Perfect forms: <b>'+ppTotal+'</b> (target 5+) &middot; Bonus phrases: <b>'+n+'</b> (target 2+) &middot; <i>automatic count, approximate</i>';
+    }
+  }
+  areas.forEach(function(a){a.addEventListener('input',upd)});
+  upd();
+});
+
+/* ---------- answer key ---------- */
+(function(){
+  function ol(arr){return '<ol>'+arr.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'}
+  var h='';
+  h+='<div><h4>Task 2 &middot; Real order</h4>'+ol([1,2,3,4,5,6,7].map(function(i){return TL[i]}))+'</div>';
+  h+='<div><h4>Task 3 &middot; True / False</h4>'+ol(TF.map(function(x){return x.o[x.a]}))+'</div>';
+  h+='<div><h4>Which happened first?</h4>'+ol(FIRST.map(function(x){return x.o[x.a]}))+'</div>';
+  h+='<div><h4>Part A &middot; Witness statements</h4>'+ol(WIT.map(function(x){return x.a.join(' / ')}))+'</div>';
+  h+='<div><h4>Part B &middot; Model deductions</h4>'+ol(CLUES.map(function(c){return c.m}))+'</div>';
+  h+='<div><h4>Exit ticket</h4>'+ol(EXIT.map(function(x){return x.a[0]}))+'</div>';
+  h+='<div><h4>Level A</h4>'+ol(HWA.map(function(x){return x.a.join(' / ')}))+'</div>';
+  $('#keyBody').innerHTML=h;
+})();
+})();
+</script>
+
+</body></html>

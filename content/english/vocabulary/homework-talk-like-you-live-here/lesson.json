@@ -1,0 +1,16 @@
+{
+  "title": "Homework: Talk Like You Live Here",
+  "description": "Банк из 12 разговорных фраз и семь упражнений: артикли, исчисляемые и неисчисляемые существительные, пропуски, переписывание, письменное или голосовое сообщение. Ключ в конце.",
+  "type": "homework",
+  "level": "",
+  "lang": "en",
+  "exercises": true,
+  "added": "2026-11-14",
+  "tags": [
+    "phrases",
+    "articles",
+    "speaking"
+  ],
+  "order": 20,
+  "entry": "content.md"
+}

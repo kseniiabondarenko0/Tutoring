@@ -1,0 +1,17 @@
+{
+  "title": "Physiology from Zero",
+  "description": "Physiology с нуля: гомеостаз, нервная система, нейроны и мышцы. Шесть блоков с объяснениями, схемами, тренажёрами и мини-тестами плюс mock test из 15 вопросов.",
+  "type": "lesson",
+  "level": "",
+  "lang": "ru",
+  "exercises": true,
+  "added": "2026-11-29",
+  "tags": [
+    "homeostasis",
+    "nervous system",
+    "muscles",
+    "test"
+  ],
+  "order": 10,
+  "entry": "index.html"
+}
