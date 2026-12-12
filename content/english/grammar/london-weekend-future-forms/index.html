@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>London Weekend — will, going to, Present Continuous</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{--paper:#F2F0EC;--card:#FCFBF9;--ink:#2E2621;--soft:#6B5A4C;--sepia:#1A2744;--lake:#2F5C8F;--rose:#B5263C;--line:#D6D3CC;--ok:#4F7A4A;--okbg:#E4EEDC;--bad:#A9473C;--badbg:#F6DFD9}
+@media (prefers-color-scheme:dark){:root{--paper:#1E1A17;--card:#28221E;--ink:#F0E6D6;--soft:#B9A893;--sepia:#A9B8E0;--lake:#7FB0BE;--rose:#E08A7C;--line:#43392F;--ok:#9BCB8F;--okbg:#2B3A27;--bad:#E08A7C;--badbg:#45282299}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .4em}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sepia)}
+.hand{font-family:Caveat,cursive;font-size:1.35rem;color:var(--lake)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;color:var(--soft);font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:6px 10px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+nav.top a.on{color:var(--card);background:var(--sepia)}
+.bar{height:3px;background:var(--lake);width:0;transition:width .2s}
+
+
+.hero{padding:56px 0 40px;position:relative}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-style:italic;font-weight:400}
+.hero h1 b{font-style:normal;font-weight:600;color:var(--rose)}
+.hero p.lead{max-width:560px;color:var(--soft);font-size:1.05rem}
+.stamp{position:absolute;right:20px;top:46px;width:120px;height:120px;border:2px dashed var(--rose);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);color:var(--rose);font-family:"JetBrains Mono",monospace;font-size:.7rem;line-height:1.3;opacity:.85}
+.stamp b{display:block;font-family:Fraunces,serif;font-size:1.4rem;font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:.85rem}
+@media (max-width:640px){.stamp{position:static;transform:rotate(-6deg);margin-bottom:16px}}
+
+
+section.s{padding:40px 0;border-top:1px solid var(--line)}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:1.9rem}
+.shead .num{font-family:Fraunces,serif;font-style:italic;color:var(--rose);font-size:1.9rem}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 1px 0 var(--line)}
+.task h3{font-size:1.2rem}
+.instr{color:var(--soft);margin:0 0 14px}
+.pl{font-size:.85rem;color:var(--lake);border-left:3px solid var(--lake);padding:4px 10px;margin:10px 0;background:color-mix(in srgb,var(--lake) 8%,transparent);border-radius:0 6px 6px 0}
+.btn{border:1px solid var(--sepia);background:var(--sepia);color:var(--card);border-radius:8px;padding:8px 16px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--sepia)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--sepia)}
+.timer{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 14px;background:var(--paper)}
+.timer .t{font-family:"JetBrains Mono",monospace;font-weight:600;min-width:46px}
+.timer.done .t{color:var(--rose)}
+.timer button{border:none;background:var(--lake);color:#fff;border-radius:99px;padding:4px 12px;font-size:.8rem}
+.timer button.r{background:transparent;color:var(--soft)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.flip{perspective:900px;height:140px;border:none;background:none;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line)}
+.flip .f{background:var(--paper);color:var(--ink);font-family:Fraunces,serif;font-size:1.05rem}
+.flip .b{background:var(--lake);color:#fff;transform:rotateY(180deg);font-size:.9rem}
+.flip .f small{font-family:"JetBrains Mono",monospace;font-size:.65rem;color:var(--soft);margin-top:8px}
+
+
+  .scale{display:flex;gap:8px;flex-wrap:wrap}
+  .scale button{flex:1;min-width:110px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 6px;color:var(--ink)}
+  .scale button span{display:block;font-size:1.8rem}
+  .scale button.sel{background:var(--rose);color:#fff;border-color:var(--rose)}
+  
+
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.ticks button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 12px;text-align:left}
+.ticks button .e{font-size:1.4rem}
+.ticks button.sel{border-color:var(--lake);background:color-mix(in srgb,var(--lake) 15%,var(--paper))}
+.ticks button.ok{border-color:var(--ok);background:var(--okbg)}
+.ticks button.bad{border-color:var(--bad);background:var(--badbg)}
+.ticks button.miss{border-style:dashed;border-color:var(--ok)}
+
+
+.match{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.match button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:left;min-height:44px}
+.match button.sel{border-color:var(--lake);box-shadow:0 0 0 2px var(--lake)}
+.match button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink);opacity:.75}
+.match button.bad{background:var(--badbg);border-color:var(--bad)}
+.who{display:flex;flex-direction:column;gap:12px}
+.who .q{border-bottom:1px dashed var(--line);padding-bottom:10px}
+.who .q p{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 13px;font-size:.9rem}
+.opts button.sel{background:var(--lake);border-color:var(--lake);color:#fff}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+@media (max-width:600px){.match{grid-template-columns:1fr}}
+
+
+.order{display:flex;flex-direction:column;gap:8px}
+.order button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 14px}
+.order button .n{flex:none;width:28px;height:28px;border-radius:50%;border:1px dashed var(--sepia);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--sepia)}
+.order button.sel .n{background:var(--sepia);color:var(--card);border-style:solid}
+.order button.ok{border-color:var(--ok);background:var(--okbg)}
+.order button.bad{border-color:var(--bad);background:var(--badbg)}
+.tf{display:flex;flex-direction:column;gap:8px}
+.tf .q{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px dashed var(--line);padding:6px 0;flex-wrap:wrap}
+
+
+.rule{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mcard{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper);position:relative}
+.mcard h4{margin:0 0 4px;font-family:Fraunces,serif;font-size:1.25rem;color:var(--rose)}
+.mcard .use{font-family:"JetBrains Mono",monospace;font-size:.7rem;text-transform:uppercase;color:var(--sepia);letter-spacing:.06em}
+.mcard p{margin:8px 0 0;font-size:.93rem}
+.mcard .ex{font-family:Caveat,cursive;font-size:1.25rem;color:var(--lake);line-height:1.25}
+.mcard .plw{font-size:.8rem;color:var(--soft)}
+.formula{margin-top:16px;border:2px solid var(--rose);border-radius:12px;padding:14px 18px;background:var(--card)}
+.formula code{font-family:"JetBrains Mono",monospace;background:var(--paper);padding:2px 6px;border-radius:4px}
+.formula .x{color:var(--bad);text-decoration:line-through}
+
+
+.mc{display:flex;flex-direction:column;gap:12px}
+.mc .q{border-bottom:1px dashed var(--line);padding-bottom:10px}
+.mc .q p{margin:0 0 6px}
+.mc .q .n,.fix .n{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--sepia);margin-right:6px}
+.fix{display:flex;flex-direction:column;gap:10px}
+.fix .q{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center}
+.fix .wrong{text-decoration:line-through wavy var(--rose);text-decoration-thickness:1px}
+.fix input,textarea{width:100%;font:inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 10px}
+.fix input.ok{border-color:var(--ok);background:var(--okbg)}
+.fix input.bad{border-color:var(--bad);background:var(--badbg)}
+.write{display:grid;gap:8px}
+.write label{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center}
+.write label span{font-family:Caveat,cursive;font-size:1.3rem;color:var(--lake)}
+@media (max-width:600px){.fix .q,.write label{grid-template-columns:1fr}}
+
+
+.adv .flip{height:190px}
+.adv .flip .f{font-size:1rem;line-height:1.4}
+.opinion{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.opinion div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:8px;padding:12px 14px;font-family:Fraunces,serif}
+
+
+.boss{background:linear-gradient(135deg,var(--sepia),var(--rose));color:#fff;border-radius:16px;padding:26px}
+.boss h3{font-size:1.6rem}
+.boss textarea{min-height:160px;margin-top:10px;font-family:Caveat,cursive;font-size:1.4rem;line-height:1.35}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:14px}
+.checks div{background:rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;font-size:.9rem;transition:background .3s}
+.checks div.lit{background:#fff;color:var(--sepia);font-weight:600}
+.checks div::before{content:"○ "}.checks div.lit::before{content:"✓ "}
+
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:6px 16px}
+.tabs button.on{background:var(--ink);color:var(--paper)}
+.hw{display:none}.hw.on{display:block}
+.box{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.box span{border:1px dashed var(--sepia);border-radius:6px;padding:2px 10px;font-family:"JetBrains Mono",monospace;font-size:.8rem}
+.hw ol{padding-left:22px}.hw li{margin-bottom:6px}
+.letter{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:Caveat,cursive;font-size:1.35rem;line-height:1.5;color:var(--lake)}
+
+
+details.key{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:18px 0 60px}
+details.key summary{cursor:pointer;font-family:Fraunces,serif;font-size:1.3rem}
+details.key h4{font-family:"JetBrains Mono",monospace;font-size:.78rem;text-transform:uppercase;color:var(--sepia);margin:18px 0 6px;letter-spacing:.06em}
+details.key p{margin:0;font-size:.95rem}
+
+.chat{max-width:560px;display:flex;flex-direction:column;gap:8px}
+.chat .m{background:var(--paper);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:9px 14px;align-self:flex-start;max-width:92%}
+.chat .m.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.chat .m b{display:block;font-size:.75rem;color:var(--rose)}
+.chat .opts{margin-top:6px}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cal{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.cal h4{margin:0;padding:8px 12px;background:var(--sepia);color:var(--card);font-family:Fraunces,serif}
+.cal div,.cal button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:8px 12px;font-size:.9rem;min-height:40px}
+.cal button.hid{color:var(--soft)}
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:16px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tblwrap{overflow-x:auto}
+@media (max-width:600px){.cals{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Lesson sections">
+  <div class="wrap" id="navlinks">
+    <a href="#warmup">1 · Warm-up</a><a href="#detective">2 · Detective</a><a href="#rules">3 · Rules</a><a href="#say">4 · What do you say?</a><a href="#gaps">5 · Your turn</a><a href="#chat">6 · Group chat</a><a href="#calendar">7 · Calendar war</a><a href="#boss">8 · Final Boss</a><a href="#homework">9 · Homework</a><a href="#key">Key</a>
+  </div>
+  <div class="bar" id="bar"></div>
+</nav>
+
+<header class="hero wrap">
+  <div class="stamp"><div>LONDON<b>Weekend</b>12 · 12 ✈</div></div>
+  <div class="mono">English · B1 · Grammar for real life</div>
+  <h1>So, what are your <b>plans?</b></h1>
+  <p class="lead">Three ways to talk about the future: <strong>I'm meeting</strong>, <strong>I'm going to</strong> and <strong>I'll</strong>. Enough to arrange a whole London weekend.</p>
+  <p class="hand">“Sorry, I can't. I'm doing… something.”</p>
+  <div class="meta"><span>⏱ 60 min</span><span>📅 plans &amp; arrangements</span><span>🗣 speaking first</span></div>
+</header>
+
+<section class="s wrap" id="warmup">
+  <div class="shead"><span class="num">01</span><h2>Warm-up: Your real plans</h2></div>
+  <p class="instr">Open a card and answer. No rules yet. Just talk.</p>
+  <div class="task">
+    <div class="flips" id="warmFlips"></div>
+    <div class="row"><span class="timer" data-sec="180"></span><button class="btn ghost" data-reset="warmFlips">↺ Reset cards</button></div>
+  </div>
+  <div class="task">
+    <h3>📝 Teacher's notes</h3>
+    <p class="instr">Write 3–4 of the student's sentences here. Come back to them after section 3 and upgrade them together.</p>
+    <textarea rows="4" placeholder="“This weekend I will go to…”"></textarea>
+  </div>
+</section>
+
+<section class="s wrap" id="detective">
+  <div class="shead"><span class="num">02</span><h2>Detective: What's in this person's head?</h2></div>
+  <p class="instr">Read the message. Is it arranged, only an idea, or decided right now?</p>
+  <div class="task">
+    <div class="mc" id="det"></div>
+    <div class="row"><button class="btn" data-check="det">Check</button><button class="btn ghost" data-clear="det">↺ Reset</button><span class="score" id="detScore"></span></div>
+    <p class="hand">So… which form goes with which? You tell me.</p>
+  </div>
+</section>
+
+<section class="s wrap" id="rules">
+  <div class="shead"><span class="num">03</span><h2>Three rules. That's it.</h2></div>
+  <div class="rule">
+    <div class="mcard"><span class="use">📅 it's in my calendar</span><h4>I'm meeting</h4><p class="ex">I'm meeting Tom at 7.<br>We're flying on Friday.</p><p class="plw">am / is / are + verb-ing · уже договорились: есть время, человек или билет</p></div>
+    <div class="mcard"><span class="use">💭 it's in my head</span><h4>I'm going to</h4><p class="ex">I'm going to find a new flat.<br>She's going to learn to cook.</p><p class="plw">am / is / are going to + verb · решил, но ещё не организовал</p></div>
+    <div class="mcard"><span class="use">⚡ deciding right now</span><h4>I'll</h4><p class="ex">The doorbell! I'll get it.<br>I'll have the chicken, please.</p><p class="plw">will + verb · решил в эту секунду, предложил помощь, пообещал</p></div>
+  </div>
+  <div class="formula">
+    <strong>The 5-year-old version 🧸</strong><br>
+    📅 Another person knows → <code>I'm meeting</code><br>💭 Only my brain knows → <code>I'm going to</code><br>⚡ My brain learned this one second ago → <code>I'll</code>
+  </div>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th></th><th>I'm meeting</th><th>I'm going to</th><th>I'll</th></tr>
+    <tr><th>➖</th><td>I'm not working on Sunday.</td><td>I'm not going to cook.</td><td>I won't tell anyone.</td></tr>
+    <tr><th>❓</th><td>What are you doing tonight?</td><td>Are you going to apply?</td><td>Will you help me?</td></tr>
+  </table></div>
+  <div class="pl">🇬🇧 In London you will often hear <b>“Are you doing anything on Saturday?”</b> — это не допрос, а обычно начало приглашения.</div>
+</section>
+
+<section class="s wrap" id="say">
+  <div class="shead"><span class="num">04</span><h2>What do you say?</h2></div>
+  <p class="instr">Choose the best sentence for the situation. Then say why: 📅, 💭 or ⚡?</p>
+  <div class="task">
+    <div class="mc" id="mc"></div>
+    <div class="row"><button class="btn" data-check="mc">Check</button><button class="btn ghost" data-clear="mc">↺ Reset</button><span class="score" id="mcScore"></span></div>
+  </div>
+</section>
+
+<section class="s wrap" id="gaps">
+  <div class="shead"><span class="num">05</span><h2>Your turn to write</h2></div>
+  <div class="task">
+    <h3>A · Open the brackets</h3>
+    <p class="instr">Look at the emoji, then write the verb in the right form.</p>
+    <div class="fix" id="gap"></div>
+    <div class="row"><button class="btn" data-type="gap">Check</button><button class="btn ghost" data-wipe="gap">↺ Reset</button><span class="score" id="gapScore"></span></div>
+  </div>
+  <div class="task">
+    <h3>B · Find the mistake</h3>
+    <p class="instr">One mistake in every sentence. Some are old friends (hello, articles 👋).</p>
+    <div class="fix" id="fix"></div>
+    <div class="row"><button class="btn" data-type="fix">Check</button><button class="btn ghost" data-wipe="fix">↺ Reset</button><span class="score" id="fixScore"></span></div>
+  </div>
+</section>
+
+<section class="s wrap" id="chat">
+  <div class="shead"><span class="num">06</span><h2>The group chat 💬</h2></div>
+  <p class="instr">Your friend Mia wants to organise Saturday. Complete your messages.</p>
+  <div class="task">
+    <div class="chat" id="chatBox"></div>
+    <div class="row"><button class="btn" data-check="chatBox">Check</button><button class="btn ghost" data-clear="chatBox">↺ Reset</button><span class="score" id="chatBoxScore"></span></div>
+    <div class="row"><span class="hand">Now read the chat aloud together.</span></div>
+  </div>
+</section>
+
+<section class="s wrap" id="calendar">
+  <div class="shead"><span class="num">07</span><h2>Calendar war 📅</h2></div>
+  <p class="instr">Find <strong>one time</strong> to meet your friend this weekend. Ask before you see the friend's plans.</p>
+  <div class="task">
+    <p class="hand">Are you doing anything on…? · What are you doing on…? · Sorry, I can't. I'm …ing. · How about…? · OK, I'll…</p>
+    <div class="cals">
+      <div class="cal"><h4>You</h4><div><b>Fri eve:</b> working late</div><div><b>Sat morning:</b> gym with Alex</div><div><b>Sat afternoon:</b> free</div><div><b>Sat eve:</b> cinema, two tickets</div><div><b>Sun morning:</b> sleep 😴</div><div><b>Sun afternoon:</b> free</div></div>
+      <div class="cal" id="friend"><h4>Your friend (tap after asking)</h4></div>
+    </div>
+    <div class="row"><span class="timer" data-sec="420"></span></div>
+  </div>
+  <div class="task">
+    <h3>Plot twists 🌧️</h3>
+    <p class="instr">You have a plan? Great. Now open a card and save it. React with <strong>I'll…</strong></p>
+    <div class="flips" id="twist"></div>
+    <div class="row"><button class="btn ghost" data-reset="twist">↺ Reset cards</button></div>
+  </div>
+</section>
+
+<section class="s wrap" id="boss">
+  <div class="shead"><span class="num">08</span><h2>🏆 Final Boss: The voice message</h2></div>
+  <div class="boss">
+    <h3>Your friend is visiting London next weekend</h3>
+    <p>Record (or say) a one-minute message. Include <strong>one arrangement</strong>, <strong>one intention</strong>, <strong>one offer or promise</strong> and <strong>one question</strong>. Write notes below if you want: the list lights up.</p>
+    <textarea id="bossText" placeholder="Hey! So, next weekend…"></textarea>
+    <div class="checks"><div data-c="pc">I'm / we're …ing</div><div data-c="gt">going to</div><div data-c="will">I'll / will / won't</div><div data-c="q">a question?</div></div>
+    <div class="row"><span class="timer" data-sec="60"></span><span id="bossWin" style="font-family:Fraunces,serif;font-style:italic"></span></div>
+  </div>
+  <div class="task">
+    <h3>🚪 Exit ticket</h3>
+    <p class="instr">Three true sentences about you: 📅 one arrangement · 💭 one intention · ⚡ one decision you are making right now.</p>
+  </div>
+</section>
+
+<section class="s wrap" id="homework">
+  <div class="shead"><span class="num">09</span><h2>Homework</h2></div>
+  <p class="instr">Choose one.</p>
+  <div class="task">
+    <div class="tabs" id="hwTabs"><button class="on" data-hw="0">🟢 Easy</button><button data-hw="1">🟡 Medium</button><button data-hw="2">🔴 Challenge</button></div>
+    <div class="hw on">
+      <h3>Finish the sentences (make them true)</h3>
+      <ol><li>Tonight I'm …ing</li><li>This week I'm meeting …</li><li>On Saturday I'm not …ing</li><li>Next year I'm going to …</li><li>This month I'm going to …</li><li>I'm not going to …</li><li>I promise I'll …</li><li>I won't …</li></ol>
+    </div>
+    <div class="hw">
+      <h3>Your calendar</h3>
+      <p class="instr">Look at your real calendar. Write 8 sentences: 3 arrangements, 3 intentions, 2 questions for your teacher about their plans.</p>
+    </div>
+    <div class="hw">
+      <h3>Cancel politely</h3>
+      <p class="instr">You can't go to your friend's birthday. Write a message (60–80 words): say sorry, explain your arrangement, offer another plan, promise something. Use all three forms.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="key">
+  <details class="key"><summary>🔑 Answer key (for the teacher)</summary><div id="keyBody"></div></details>
+</section>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,]/g,"").replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"cannot").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'s\b/g," is").replace(/'ll\b/g," will").replace(/\s+/g," ").trim();
+
+const warm=[["What are you doing tonight?","Tonight I'm …"],["Any plans for the weekend?","On Saturday I…"],["What are you doing for Christmas?","For Christmas I…"],["One thing you want to change in 2027?","In 2027 I…"]];
+const det=[["“I'm seeing the dentist on Monday at 9.”","📅 arranged"],["“I'm going to learn to cook. Seriously this time.”","💭 only an idea"],["“Oh, we have no milk? I'll buy some.”","⚡ decided now"],["“We're having dinner with Sam on Friday. He booked a table.”","📅 arranged"],["“I'm going to ask for more money. One day.”","💭 only an idea"],["“That bag looks heavy. I'll carry it.”","⚡ decided now"]];
+const mc=[["The doorbell rings. You say:",["I'll get it.","I'm getting it at 7.","I'm going to get it next week."],"I'll get it."],["You have a haircut booked for Tuesday at 5.",["I'll have a haircut on Tuesday.","I'm having a haircut on Tuesday.","I have haircut Tuesday."],"I'm having a haircut on Tuesday."],["At a café. The waiter is waiting.",["I'm having a flat white, yesterday I decided.","I'll have a flat white, please.","I have a flat white."],"I'll have a flat white, please."],["You want to find a new job next year. No interviews yet.",["I'll find a new job, just this second.","I'm going to look for a new job.","I look for a new job next year."],"I'm going to look for a new job."],["Your friend says: “I can't open this jar.”",["I help you.","I'll help you.","I'm helping you on Friday."],"I'll help you."],["You and Ben agreed: football, Sunday, 11:00.",["I'm playing football with Ben on Sunday.","I'll play football with Ben, maybe.","I play football with Ben this Sunday maybe."],"I'm playing football with Ben on Sunday."],["You see the price of the Tube. New life plan:",["I'm going to buy a bike.","I buy a bike.","I'll to buy a bike."],"I'm going to buy a bike."],["Your friend tells you a secret.",["I don't tell anyone.","I won't tell anyone.","I'm not telling anyone at 6 pm."],"I won't tell anyone."],["You have two tickets for a gig tonight.",["We're going to a gig tonight.","We'll go to a gig tonight, I think.","We go to a gig tonight maybe."],"We're going to a gig tonight."],["Your phone: 3% battery. Your friend is worried.",["I'll call you later, I promise.","I call you later, I promise.","I'm call you later."],"I'll call you later, I promise."]];
+const gap=[["📅 I ___ (see) the doctor on Monday at 10.",["am seeing","am going to see"]],["⚡ “It's cold in here.” — “I ___ (close) the window.”",["will close"]],["💭 I ___ (join) a gym in January.",["am going to join"]],["📅 We ___ (fly) to Rome on Friday. Tickets: done.",["are flying","are going to fly"]],["⚡ I promise I ___ (not / be) late.",["will not be"]],["💭 She ___ (learn) Spanish one day.",["is going to learn"]],["📅 What ___ tonight? (you / do)",["are you doing","are you going to do"]],["⚡ “I have no cash.” — “Don't worry, I ___ (pay).”",["will pay"]],["💭 He ___ (not / eat) takeaways this month. That's the plan.",["is not going to eat"]],["📅 My flatmate ___ (move) out on Saturday. The van is booked.",["is moving","is going to move"]]];
+const fix=[["I'm meet Kate at six.",["i am meeting kate at six","i am meeting kate at 6"]],["I will to call you.",["i will call you"]],["She going to move to Leeds.",["she is going to move to leeds"]],["What you are doing tonight?",["what are you doing tonight"]],["I'm going visit my family.",["i am going to visit my family"]],["He will helps us.",["he will help us"]],["Are you go to apply?",["are you going to apply"]],["We're having a dinner with some friend.",["we are having dinner with some friends","we are having dinner with a friend"]],["I'll buy a apples.",["i will buy apples","i will buy some apples","i will buy an apple"]],["I don't will be there.",["i will not be there"]]];
+const chat=[["Mia","Hey! Are you doing anything on Saturday?"],["You","In the morning, yes. ___ my cousin at the station at 10.",["I'm meeting","I'll meet","I meet"],"I'm meeting"],["Mia","And the afternoon?"],["You","Free! Actually, ___ clean my room…",["I'm going to","I'll","I'm"],"I'm going to"],["Mia","Boring. Camden Market?"],["You","OK, you win. ___ come.",["I'll","I'm","I'm going"],"I'll"],["Mia","Great. But I have no idea how to get there 😅"],["You","___ send you the route.",["I'll","I send","I'm sending at 3"],"I'll"],["Mia","Thanks! And in the evening?"],["You","Sorry, can't. ___ dinner with my flatmates. We booked a table.",["We're having","We'll have","We have maybe"],"We're having"],["Mia","No problem. Sunday?"],["You","Sunday is for my new life. ___ start running.",["I'm going to","I'm","I'll to"],"I'm going to"],["Mia","Sure you are 😂"]];
+const friend=[["Fri eve","seeing a film"],["Sat morning","free"],["Sat afternoon","visiting grandma"],["Sat eve","free"],["Sun morning","running (allegedly)"],["Sun afternoon","free"]];
+const twist=[["🌧️ It's raining all day.","We'll go to a museum / I'll bring an umbrella."],["🚇 Your Tube line is closed.","I'll take the bus / I'll be a bit late."],["💸 Your friend has no money until Monday.","I'll pay / We'll find something free."],["🤒 Your friend feels ill.","I'll bring you soup / We'll meet next week."]];
+const hw=[];
+
+function flips(id,data,front,back){$("#"+id).innerHTML=data.map(d=>`<button class="flip"><div class="in"><div class="f">${front(d)}</div><div class="b">${back(d)}</div></div></button>`).join("");}
+flips("warmFlips",warm,d=>`${d[0]}<small>click for help</small>`,d=>`<em>${d[1]}</em>`);
+flips("twist",twist,d=>`${d[0]}<small>click for help</small>`,d=>`<em>${d[1]}</em>`);
+document.addEventListener("click",e=>{const f=e.target.closest(".flip");if(f)f.classList.toggle("on");const r=e.target.closest("[data-reset]");if(r)$$(".flip",$("#"+r.dataset.reset)).forEach(x=>x.classList.remove("on"));});
+
+$$(".timer").forEach(t=>{let sec=+t.dataset.sec,left=sec,iv=null;const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+ t.innerHTML=`⏱ <span class="t">${fmt(sec)}</span><button>Start</button><button class="r">↺</button>`;const [go,rs]=$$("button",t),out=$(".t",t);
+ go.onclick=()=>{if(iv){clearInterval(iv);iv=null;go.textContent="Start";return}if(left<=0)left=sec;t.classList.remove("done");go.textContent="Pause";iv=setInterval(()=>{left--;out.textContent=fmt(left);if(left<=0){clearInterval(iv);iv=null;go.textContent="Start";t.classList.add("done");out.textContent="Time!"}},1000)};
+ rs.onclick=()=>{clearInterval(iv);iv=null;left=sec;out.textContent=fmt(sec);go.textContent="Start";t.classList.remove("done")};});
+
+const optHtml=o=>`<div class="opts">${shuffle(o).map(x=>`<button>${x}</button>`).join("")}</div>`;
+function wire(id){$$("#"+id+" .opts button").forEach(b=>b.onclick=()=>{$$("button",b.parentNode).forEach(x=>x.classList.remove("sel","ok","bad"));b.classList.add("sel")});}
+const q=(i,text,opts,a)=>`<div class="q" data-a="${a}"><p><span class="n">${i+1}.</span>${text}</p>${optHtml(opts)}</div>`;
+$("#det").innerHTML=det.map((d,i)=>q(i,d[0],["📅 arranged","💭 only an idea","⚡ decided now"],d[1])).join("");
+$("#mc").innerHTML=mc.map((d,i)=>q(i,d[0],d[1],d[2])).join("");
+$("#chatBox").innerHTML=chat.map(c=>c[2]?`<div class="m me q" data-a="${c[3]}"><b>${c[0]}</b>${c[1].replace("___","_____")}${optHtml(c[2])}</div>`:`<div class="m${c[0]==="You"?" me":""}"><b>${c[0]}</b>${c[1]}</div>`).join("");
+["det","mc","chatBox"].forEach(wire);
+$$("[data-check]").forEach(b=>b.onclick=()=>{const id=b.dataset.check;let ok=0,qs=$$("#"+id+" .q");qs.forEach(x=>{const s=$(".sel,.ok,.bad",x);$$("button",x).forEach(y=>y.classList.remove("ok","bad"));if(!s)return;if(s.textContent===x.dataset.a){s.classList.add("ok");ok++}else s.classList.add("bad")});$("#"+id+"Score").textContent=`${ok} / ${qs.length}`+(ok===qs.length?" — sorted! 🎉":"");});
+$$("[data-clear]").forEach(b=>b.onclick=()=>{const id=b.dataset.clear;$$("#"+id+" .opts button").forEach(x=>x.classList.remove("sel","ok","bad"));$("#"+id+"Score").textContent=""});
+
+const sets={gap,fix};
+$("#gap").innerHTML=gap.map((g,i)=>`<div class="q"><div><span class="n">${i+1}.</span>${g[0]}</div><input data-i="${i}" placeholder="Write the gap"></div>`).join("");
+$("#fix").innerHTML=fix.map((f,i)=>`<div class="q"><div><span class="n">${i+1}.</span><span class="wrong">${f[0]}</span></div><input data-i="${i}" placeholder="Write the correct sentence"></div>`).join("");
+$$("[data-type]").forEach(b=>b.onclick=()=>{const id=b.dataset.type;let ok=0;$$("#"+id+" input").forEach(inp=>{inp.classList.remove("ok","bad");if(!inp.value.trim())return;const good=sets[id][inp.dataset.i][1].map(norm).includes(norm(inp.value));inp.classList.add(good?"ok":"bad");if(good)ok++});$("#"+id+"Score").textContent=`${ok} / ${sets[id].length}`;});
+$$("[data-wipe]").forEach(b=>b.onclick=()=>{const id=b.dataset.wipe;$$("#"+id+" input").forEach(i=>{i.value="";i.classList.remove("ok","bad")});$("#"+id+"Score").textContent=""});
+
+friend.forEach(f=>{const b=document.createElement("button");b.className="hid";const shut=`<b>${f[0]}:</b> ???`;b.innerHTML=shut;b.onclick=()=>{const hid=b.classList.toggle("hid");b.innerHTML=hid?shut:`<b>${f[0]}:</b> ${f[1]}`};$("#friend").appendChild(b)});
+
+const tests={pc:/(\b(i'm|we're|i am|we are)\s+(not\s+)?(?!going to\b)\w+ing\b)/i,gt:/\bgoing to\b/i,will:/(\b(will|won't)\b|'ll\b)/i,q:/\?/};
+$("#bossText").addEventListener("input",e=>{const v=e.target.value.replace(/[’]/g,"'");let all=true;for(const k in tests){const on=tests[k].test(v);$(`[data-c="${k}"]`).classList.toggle("lit",on);all=all&&on}$("#bossWin").textContent=all?"🎉 Boss defeated. Your calendar is terrified.":""});
+
+$$("#hwTabs button").forEach(b=>b.onclick=()=>{$$("#hwTabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".hw").forEach((h,i)=>h.classList.toggle("on",i==b.dataset.hw))});
+
+$("#keyBody").innerHTML=`
+<h4>2 · Detective</h4><p>${det.map((d,i)=>`${i+1} ${d[1]}`).join(" · ")}</p>
+<h4>4 · What do you say?</h4><p>${mc.map((m,i)=>`${i+1}. ${m[2]}`).join("<br>")}</p>
+<h4>5A · Brackets</h4><p>${gap.map((g,i)=>`${i+1}. ${g[1].join(" / ")}`).join("<br>")}</p>
+<h4>5B · Mistakes</h4><p>${fix.map((f,i)=>`${i+1}. ${f[1].join(" / ").replace(/^./,c=>c.toUpperCase())}`).join("<br>")}</p>
+<h4>6 · Group chat</h4><p>${chat.filter(c=>c[2]).map((c,i)=>`${i+1} ${c[3]}`).join(" · ")}</p>
+<h4>7 · Calendar war</h4><p>Only common free slot: Sunday afternoon.</p>
+<h4>Teacher's note</h4><p>In real speech <em>going to</em> and Present Continuous often both work for plans. Accept both if the student can explain the meaning. Typed answers are checked letter by letter, so review any red ones yourself. Homework answers are open.</p>`;
+
+const secs=$$("#navlinks a").map(a=>$(a.getAttribute("href")));
+addEventListener("scroll",()=>{const y=scrollY+120;let cur=0;secs.forEach((s,i)=>{if(s&&s.offsetTop<=y)cur=i});$$("#navlinks a").forEach((a,i)=>a.classList.toggle("on",i===cur));$("#bar").style.width=Math.min(100,scrollY/(document.body.scrollHeight-innerHeight)*100)+"%";},{passive:true});
+</script>
+</body>
+</html>
