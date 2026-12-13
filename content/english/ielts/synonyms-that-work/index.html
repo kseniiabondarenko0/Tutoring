@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Synonyms That Work</title>
+<meta name="claude:search" content="An interactive C1 English lesson on choosing accurate synonyms for IELTS writing, with a short video, flip cards, self-checking exercises, timers, a writing task and homework. Editorial paper style with a teal accent.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf7f1;--card:#fff;--ink:#1d2433;--mute:#667;--accent:#0f6b6b;--line:#e4ddcf;--ok:#1d7a46;--no:#b5263c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+nav{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px 14px;z-index:5}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mute);font:13px 'JetBrains Mono',monospace;padding:4px 10px;border-radius:20px}nav a.on{background:var(--accent);color:#fff}
+main{max-width:840px;margin:auto;padding:0 18px 80px}h1,h2{font-family:Fraunces,serif;line-height:1.2}h1{font-size:40px;margin:36px 0 6px}h2{margin:52px 0 8px;scroll-margin-top:60px}
+.stamp{display:inline-block;border:2px solid var(--accent);color:var(--accent);font:13px 'JetBrains Mono',monospace;padding:3px 10px;transform:rotate(-2deg)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+button,.btn{font:600 15px Inter,sans-serif;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.sel{background:var(--accent);color:#fff}button.ok{background:var(--ok);border-color:var(--ok);color:#fff}button.no{background:var(--no);border-color:var(--no);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{min-height:150px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--ink);font-weight:400}
+.flip .b,.flip.f .a{display:none}.flip.f .b{display:block}.flip .a{font:700 24px Fraunces,serif}
+input.g{width:80px;font:inherit;border:0;border-bottom:2px solid var(--accent);background:transparent;text-align:center}
+input.g.ok{color:var(--ok);border-color:var(--ok)}input.g.no{color:var(--no);border-color:var(--no)}
+textarea{width:100%;min-height:200px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px}
+.timer{font:22px 'JetBrains Mono',monospace;margin-right:10px}.score{font-weight:600;margin-left:12px}li{margin:10px 0}summary{cursor:pointer;font-weight:600}
+</style></head><body>
+<nav><a href="#video">Video</a><a href="#words">Words</a><a href="#a">Choose</a><a href="#b">Prepositions</a><a href="#c">Paraphrase</a><a href="#speak">Speak</a><a href="#boss">Final Boss</a><a href="#hw">Homework</a><a href="#key">Key</a></nav>
+<main>
+<span class="stamp">IELTS WRITING · C1 · 60 MIN</span>
+<h1>Synonyms That Work</h1><p>A new word is only an upgrade if the meaning and the grammar survive.</p>
+
+<h2 id="video">1 · Watch: simple or fancy?</h2>
+<div class="box"><b>Before watching:</b> does a longer word make you sound smarter?<br><br>
+<a class="btn" href="https://ed.ted.com/lessons/the-power-of-simple-words" target="_blank" rel="noopener">▶ TED-Ed: The power of simple words (about 2 min)</a>
+<p><b>After watching:</b></p><ol><li>What is the speaker's main advice? Say it in one sentence.</li><li>Do you agree? Think of a time a "clever" word confused you.</li><li>IELTS rewards less common vocabulary. Does that contradict the video?</li><li>When is it better to repeat a word than to replace it?</li></ol></div>
+
+<h2 id="words">2 · Ten upgrades</h2><p>Guess two synonyms, then flip. What is the catch with each?</p><div class="grid" id="cards"></div>
+<p><button id="reset">Reset cards</button></p>
+
+<h2 id="a">3 · Choose the word</h2><ol id="listA"></ol><button id="chkA">Check</button><span class="score" id="scA"></span>
+<h2 id="b">4 · Add the preposition</h2><ol id="listB"></ol><button id="chkB">Check</button><span class="score" id="scB"></span>
+
+<h2 id="c">5 · Paraphrase it</h2><p>Say your version aloud first. Then open the model. Other correct versions are welcome.</p><div id="listC"></div>
+
+<h2 id="speak">6 · Banned word</h2><p>Speak for 45 seconds without using the banned word.</p><div class="box"><span class="timer" id="t1">0:45</span><button data-t="t1" data-s="45">Start timer</button></div><div class="grid" id="cardsS"></div>
+
+<h2 id="boss">7 · Final Boss</h2><div class="box"><b>Some people believe university education should be free. To what extent do you agree?</b><br>Write an introduction and one body paragraph. Use at least 5 upgrades and one of <i>this / such / that of</i>.</div>
+<p><span class="timer" id="t2">8:00</span><button data-t="t2" data-s="480">Start timer</button></p>
+<textarea id="essay" placeholder="Write here"></textarea><div class="box" id="stats">Words: 0</div>
+
+<h2 id="hw">8 · Homework: choose one</h2>
+<div class="box"><b>Easy (15 min).</b> Write 8 sentences, each with a different new word and its preposition if it has one.</div>
+<div class="box"><b>Medium (25 min).</b> Take your last essay. Find 6 repeated words. Replace only those where the meaning stays the same, and explain one word you decided to keep.</div>
+<div class="box"><b>Challenge (40 min).</b> Write the full essay from the Final Boss, at least 250 words, under exam time.</div>
+
+<h2 id="key">Answer key</h2><details class="box"><summary>Show answers</summary><div id="keyBody"></div></details>
+</main>
+<script>
+const W=[["important", "crucial, essential, significant", "Teachers play a crucial role.", "significant often means large or noticeable."], ["problem", "issue, challenge", "Traffic is a pressing issue.", "a drawback is a disadvantage of an idea, not any problem."], ["increase", "rise, grow, surge", "Prices rose by 5%.", "raise needs an object: raise prices."], ["decrease", "fall, decline, drop", "Sales declined slightly.", "plunge means a sudden, large fall."], ["show", "illustrate, compare, demonstrate", "The chart illustrates car use.", "for charts prefer illustrate or compare."], ["think", "believe, argue, claim", "Some argue that fees are unfair.", "claim suggests you may doubt it."], ["cause", "lead to, result in, contribute to", "Stress can lead to illness.", "contribute to = one cause among several."], ["solve", "tackle, address", "Governments must tackle pollution.", "tackle and address mean deal with, not fully solve."], ["advantage", "benefit, merit", "One merit of this plan is its cost.", "advantageous is the adjective; beneficial is more common."], ["people", "individuals, residents, citizens", "Local residents complained.", "residents live there; citizens belong to a country."]],A=[["The government decided to ___ taxes.", ["rise", "raise"], 1], ["The number of graduates ___ sharply.", ["rose", "raised"], 0], ["Unemployment is a serious ___ in many regions.", ["issue", "drawback"], 0], ["One ___ of this plan is its cost.", ["drawback", "trouble"], 0], ["Some people ___ that university should be free.", ["discuss", "argue"], 1], ["The chart ___ levels of education.", ["illustrates", "argues"], 0], ["Finding ___ is difficult for young people.", ["job", "work"], 1], ["Screen time can negatively ___ sleep.", ["effect", "affect"], 1], ["Governments should ___ this issue urgently.", ["tackle", "defeat"], 0], ["Parents play a ___ role in education.", ["urgent", "crucial"], 1]],B=[["Smoking can lead ___ heart disease.", "to"], ["A poor diet can result ___ obesity.", "in"], ["Higher fees had a negative effect ___ enrolment.", "on"], ["The main reason ___ this trend is cost.", "for"], ["There is a growing demand ___ online courses.", "for"], ["There was a sharp increase ___ the number of students.", "in"], ["Many graduates lack access ___ good jobs.", "to"], ["One solution ___ this problem is free tuition.", "to"], ["The data show a decline ___ car use.", "in"], ["Traffic contributes ___ air pollution.", "to"]],C=[["Many people think university is important.", "It is widely believed that higher education is crucial."], ["The number of students increased a lot.", "Student numbers surged."], ["This causes many problems for young people.", "This leads to a number of challenges for young adults."], ["The graph shows how people go to work.", "The graph illustrates how commuters travel."], ["Free education has some bad sides.", "Free tuition has several drawbacks."], ["The government must solve this problem.", "The authorities must tackle this issue."]],S=[["Describe a problem in your city.", "problem"], ["Why is sleep important?", "important"], ["How has phone use changed?", "increase"], ["What do you think about homework?", "think"], ["What causes traffic jams?", "cause"], ["Who benefits from free museums?", "people"]];
+const $=id=>document.getElementById(id),el=(t,h,c)=>{const e=document.createElement(t);if(h!==undefined)e.innerHTML=h;if(c)e.className=c;return e};
+W.forEach(w=>{const b=el('button',`<div class="a">${w[0]}</div><div class="b"><b>${w[1]}</b><br><i>${w[2]}</i><br><small>Catch: ${w[3]}</small></div>`,'flip');b.onclick=()=>b.classList.toggle('f');$('cards').append(b)});
+$('reset').onclick=()=>document.querySelectorAll('#cards .flip').forEach(e=>e.classList.remove('f'));
+A.forEach(q=>{const li=el('li',q[0]+'<br>');q[1].forEach(o=>{const b=el('button',o);b.type='button';b.onclick=()=>{li.querySelectorAll('button').forEach(x=>x.className='');b.className='sel'};li.append(b,' ')});$('listA').append(li)});
+$('chkA').onclick=()=>{let n=0;[...$('listA').children].forEach((li,i)=>li.querySelectorAll('button').forEach((b,j)=>{if(b.classList.contains('sel')||b.classList.contains('ok')||b.classList.contains('no')){const r=j===A[i][2];b.className=r?'ok':'no';if(r)n++}}));$('scA').textContent=n+' / '+A.length};
+B.forEach(q=>$('listB').append(el('li',q[0].replace('___','<input class="g" autocomplete="off" aria-label="preposition">'))));
+$('chkB').onclick=()=>{let n=0;document.querySelectorAll('#listB input').forEach((x,i)=>{const r=x.value.trim().toLowerCase()===B[i][1];x.className='g '+(r?'ok':'no');if(r)n++});$('scB').textContent=n+' / '+B.length};
+C.forEach((q,i)=>$('listC').append(el('div',`<b>${i+1}.</b> ${q[0]}<details><summary>Model</summary>${q[1]}</details>`,'box')));
+S.forEach(q=>$('cardsS').append(el('div',`${q[0]}<br><small>Banned: <b>${q[1]}</b></small>`,'box')));
+const running={};document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const id=b.dataset.t;clearInterval(running[id]);let s=+b.dataset.s;const show=()=>$(id).textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');show();running[id]=setInterval(()=>{s--;show();if(s<=0){clearInterval(running[id]);$(id).textContent="Time!"}},1000)});
+const basic=['important','problem','increase','decrease','show','think','cause','solve','advantage','people'];
+$('essay').oninput=e=>{const t=e.target.value.toLowerCase(),w=t.match(/[a-z']+/g)||[];const hit=basic.map(b=>[b,w.filter(x=>x===b||x===b+'s').length]).filter(x=>x[1]>1);$('stats').textContent='Words: '+w.length+(hit.length?' · Repeated: '+hit.map(x=>x[0]+' ×'+x[1]).join(', '):'')};
+$('keyBody').innerHTML='<p><b>Choose:</b> '+A.map((q,i)=>(i+1)+' '+q[1][q[2]]).join(' · ')+'</p><p><b>Prepositions:</b> '+B.map((q,i)=>(i+1)+' '+q[1]).join(' · ')+'</p>';
+const links=[...document.querySelectorAll('nav a')];addEventListener('scroll',()=>{let c;links.forEach(a=>{if($(a.hash.slice(1)).getBoundingClientRect().top<120)c=a});links.forEach(a=>a.classList.toggle('on',a===c))});
+</script></body></html>
