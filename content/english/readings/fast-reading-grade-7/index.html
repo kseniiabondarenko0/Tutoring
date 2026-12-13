@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAST ELA Reading — Grade 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{--paper:#F2F0EC;--card:#FCFBF9;--ink:#2E2621;--soft:#6B5A4C;--sepia:#1A2744;--lake:#2F5C8F;--rose:#B5263C;--line:#D6D3CC;--ok:#4F7A4A;--okbg:#E4EEDC;--bad:#A9473C;--badbg:#F6DFD9}
+@media (prefers-color-scheme:dark){:root{--paper:#1E1A17;--card:#28221E;--ink:#F0E6D6;--soft:#B9A893;--sepia:#A9B8E0;--lake:#7FB0BE;--rose:#E08A7C;--line:#43392F;--ok:#9BCB8F;--okbg:#2B3A27;--bad:#E08A7C;--badbg:#45282299}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .4em}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sepia)}
+.hand{font-family:Caveat,cursive;font-size:1.35rem;color:var(--lake)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;color:var(--soft);font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:6px 10px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+nav.top a.on{color:var(--card);background:var(--sepia)}
+.bar{height:3px;background:var(--lake);width:0;transition:width .2s}
+
+
+.hero{padding:56px 0 40px;position:relative}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-style:italic;font-weight:400}
+.hero h1 b{font-style:normal;font-weight:600;color:var(--rose)}
+.hero p.lead{max-width:560px;color:var(--soft);font-size:1.05rem}
+.stamp{position:absolute;right:20px;top:46px;width:120px;height:120px;border:2px dashed var(--rose);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);color:var(--rose);font-family:"JetBrains Mono",monospace;font-size:.7rem;line-height:1.3;opacity:.85}
+.stamp b{display:block;font-family:Fraunces,serif;font-size:1.4rem;font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:.85rem}
+@media (max-width:640px){.stamp{position:static;transform:rotate(-6deg);margin-bottom:16px}}
+
+
+section.s{padding:40px 0;border-top:1px solid var(--line)}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:1.9rem}
+.shead .num{font-family:Fraunces,serif;font-style:italic;color:var(--rose);font-size:1.9rem}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 1px 0 var(--line)}
+.task h3{font-size:1.2rem}
+.instr{color:var(--soft);margin:0 0 14px}
+.pl{font-size:.85rem;color:var(--lake);border-left:3px solid var(--lake);padding:4px 10px;margin:10px 0;background:color-mix(in srgb,var(--lake) 8%,transparent);border-radius:0 6px 6px 0}
+.btn{border:1px solid var(--sepia);background:var(--sepia);color:var(--card);border-radius:8px;padding:8px 16px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--sepia)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--sepia)}
+.timer{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 14px;background:var(--paper)}
+.timer .t{font-family:"JetBrains Mono",monospace;font-weight:600;min-width:46px}
+.timer.done .t{color:var(--rose)}
+.timer button{border:none;background:var(--lake);color:#fff;border-radius:99px;padding:4px 12px;font-size:.8rem}
+.timer button.r{background:transparent;color:var(--soft)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.flip{perspective:900px;height:140px;border:none;background:none;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line)}
+.flip .f{background:var(--paper);color:var(--ink);font-family:Fraunces,serif;font-size:1.05rem}
+.flip .b{background:var(--lake);color:#fff;transform:rotateY(180deg);font-size:.9rem}
+.flip .f small{font-family:"JetBrains Mono",monospace;font-size:.65rem;color:var(--soft);margin-top:8px}
+
+
+  .scale{display:flex;gap:8px;flex-wrap:wrap}
+  .scale button{flex:1;min-width:110px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 6px;color:var(--ink)}
+  .scale button span{display:block;font-size:1.8rem}
+  .scale button.sel{background:var(--rose);color:#fff;border-color:var(--rose)}
+  
+
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.ticks button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 12px;text-align:left}
+.ticks button .e{font-size:1.4rem}
+.ticks button.sel{border-color:var(--lake);background:color-mix(in srgb,var(--lake) 15%,var(--paper))}
+.ticks button.ok{border-color:var(--ok);background:var(--okbg)}
+.ticks button.bad{border-color:var(--bad);background:var(--badbg)}
+.ticks button.miss{border-style:dashed;border-color:var(--ok)}
+
+
+.match{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.match button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:left;min-height:44px}
+.match button.sel{border-color:var(--lake);box-shadow:0 0 0 2px var(--lake)}
+.match button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink);opacity:.75}
+.match button.bad{background:var(--badbg);border-color:var(--bad)}
+.who{display:flex;flex-direction:column;gap:12px}
+.who .q{border-bottom:1px dashed var(--line);padding-bottom:10px}
+.who .q p{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 13px;font-size:.9rem}
+.opts button.sel{background:var(--lake);border-color:var(--lake);color:#fff}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+@media (max-width:600px){.match{grid-template-columns:1fr}}
+
+
+.order{display:flex;flex-direction:column;gap:8px}
+.order button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 14px}
+.order button .n{flex:none;width:28px;height:28px;border-radius:50%;border:1px dashed var(--sepia);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--sepia)}
+.order button.sel .n{background:var(--sepia);color:var(--card);border-style:solid}
+.order button.ok{border-color:var(--ok);background:var(--okbg)}
+.order button.bad{border-color:var(--bad);background:var(--badbg)}
+.tf{display:flex;flex-direction:column;gap:8px}
+.tf .q{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px dashed var(--line);padding:6px 0;flex-wrap:wrap}
+
+
+.rule{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mcard{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper);position:relative}
+.mcard h4{margin:0 0 4px;font-family:Fraunces,serif;font-size:1.25rem;color:var(--rose)}
+.mcard .use{font-family:"JetBrains Mono",monospace;font-size:.7rem;text-transform:uppercase;color:var(--sepia);letter-spacing:.06em}
+.mcard p{margin:8px 0 0;font-size:.93rem}
+.mcard .ex{font-family:Caveat,cursive;font-size:1.25rem;color:var(--lake);line-height:1.25}
+.mcard .plw{font-size:.8rem;color:var(--soft)}
+.formula{margin-top:16px;border:2px solid var(--rose);border-radius:12px;padding:14px 18px;background:var(--card)}
+.formula code{font-family:"JetBrains Mono",monospace;background:var(--paper);padding:2px 6px;border-radius:4px}
+.formula .x{color:var(--bad);text-decoration:line-through}
+
+
+.mc{display:flex;flex-direction:column;gap:12px}
+.mc .q{border-bottom:1px dashed var(--line);padding-bottom:10px}
+.mc .q p{margin:0 0 6px}
+.mc .q .n,.fix .n{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--sepia);margin-right:6px}
+.fix{display:flex;flex-direction:column;gap:10px}
+.fix .q{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center}
+.fix .wrong{text-decoration:line-through wavy var(--rose);text-decoration-thickness:1px}
+.fix input,textarea{width:100%;font:inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 10px}
+.fix input.ok{border-color:var(--ok);background:var(--okbg)}
+.fix input.bad{border-color:var(--bad);background:var(--badbg)}
+.write{display:grid;gap:8px}
+.write label{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center}
+.write label span{font-family:Caveat,cursive;font-size:1.3rem;color:var(--lake)}
+@media (max-width:600px){.fix .q,.write label{grid-template-columns:1fr}}
+
+
+.adv .flip{height:190px}
+.adv .flip .f{font-size:1rem;line-height:1.4}
+.opinion{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.opinion div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:8px;padding:12px 14px;font-family:Fraunces,serif}
+
+
+.boss{background:linear-gradient(135deg,var(--sepia),var(--rose));color:#fff;border-radius:16px;padding:26px}
+.boss h3{font-size:1.6rem}
+.boss textarea{min-height:160px;margin-top:10px;font-family:Caveat,cursive;font-size:1.4rem;line-height:1.35}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:14px}
+.checks div{background:rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;font-size:.9rem;transition:background .3s}
+.checks div.lit{background:#fff;color:var(--sepia);font-weight:600}
+.checks div::before{content:"○ "}.checks div.lit::before{content:"✓ "}
+
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:6px 16px}
+.tabs button.on{background:var(--ink);color:var(--paper)}
+.hw{display:none}.hw.on{display:block}
+.box{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.box span{border:1px dashed var(--sepia);border-radius:6px;padding:2px 10px;font-family:"JetBrains Mono",monospace;font-size:.8rem}
+.hw ol{padding-left:22px}.hw li{margin-bottom:6px}
+.letter{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:Caveat,cursive;font-size:1.35rem;line-height:1.5;color:var(--lake)}
+
+
+details.key{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:18px 0 60px}
+details.key summary{cursor:pointer;font-family:Fraunces,serif;font-size:1.3rem}
+details.key h4{font-family:"JetBrains Mono",monospace;font-size:.78rem;text-transform:uppercase;color:var(--sepia);margin:18px 0 6px;letter-spacing:.06em}
+details.key p{margin:0;font-size:.95rem}
+
+.chat{max-width:560px;display:flex;flex-direction:column;gap:8px}
+.chat .m{background:var(--paper);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:9px 14px;align-self:flex-start;max-width:92%}
+.chat .m.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.chat .m b{display:block;font-size:.75rem;color:var(--rose)}
+.chat .opts{margin-top:6px}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cal{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.cal h4{margin:0;padding:8px 12px;background:var(--sepia);color:var(--card);font-family:Fraunces,serif}
+.cal div,.cal button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:8px 12px;font-size:.9rem;min-height:40px}
+.cal button.hid{color:var(--soft)}
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:16px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tblwrap{overflow-x:auto}
+@media (max-width:600px){.cals{grid-template-columns:1fr}}
+
+.passage{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px;font-family:Fraunces,Georgia,serif;font-size:1.05rem;line-height:1.7}
+.passage h4{margin:0 0 8px;font-size:1.2rem}.passage p{margin:0 0 10px}
+.poem button{display:block;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:1px 6px;border-radius:6px;width:100%}
+.poem button.sel{background:color-mix(in srgb,var(--lake) 22%,transparent)}
+.poem button.ok{background:var(--okbg)}.poem button.bad{background:var(--badbg)}
+.ans{display:flex;flex-direction:column;gap:6px}
+.ans button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 12px;text-align:left}
+.ans button.sel{border-color:var(--lake);box-shadow:0 0 0 2px var(--lake)}
+.ans button.ok{background:var(--okbg);border-color:var(--ok)}.ans button.bad{background:var(--badbg);border-color:var(--bad)}
+.why{display:none;font-size:.9rem;border-left:3px solid var(--rose);padding:4px 10px;margin-top:8px}.why.on{display:block}
+.ua{display:none;color:var(--lake);font-size:.85rem}body.showua .ua{display:inline}
+.q6 td{vertical-align:middle}.q6 .opts{flex-wrap:nowrap}
+.q6 tr.ok td:first-child{background:var(--okbg)}.q6 tr.bad td:first-child{background:var(--badbg)}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Lesson sections"><div class="wrap"><a href="#warmup">1 · Warm-up</a><a href="#test">2 · The test</a><a href="#strategies">3 · Strategies</a><a href="#examples">4 · Examples</a><a href="#minitest">5 · Mini-test</a><a href="#review">6 · Mistakes</a><a href="#exit">7 · Exit</a><a href="#homework">8 · Homework</a><a href="#key">Key</a></div><div class="bar" id="bar"></div></nav>
+<header class="hero wrap"><div class="stamp"><div>FLORIDA<b>FAST 7</b>reading</div></div><div class="mono">English · Grade 7 · Test prep</div><h1>Read it. Then <b>prove it.</b></h1><p class="lead">Strategies, timing and practice for the FAST ELA Reading test.</p><div class="meta"><span>⏱ 60 min</span><span>📖 reading</span><span>🎯 evidence first</span></div></header>
+<section class="s wrap" id="warmup"><div class="shead"><span class="num">01</span><h2>Warm-up: You and tests</h2></div><p class="instr">5 min. Open a card and talk.</p><div class="task"><div class="flips" id="warm"></div><div class="row"><span class="timer" data-sec="300"></span></div></div></section>
+<section class="s wrap" id="test"><div class="shead"><span class="num">02</span><h2>Know your test</h2></div><p class="instr">5 min. Florida FAST ELA Reading, Grade 7: 36–40 questions, up to 90 minutes in PM1 and PM2 (120 in PM3). Writing is a separate test.</p>
+<div class="row"><button class="btn ghost" id="uaBtn">🇺🇦 Show / hide Ukrainian</button></div><div class="task"><div class="rule"><div class="mcard"><span class="use">2 parts</span><h4>Two-part question (EBSR)</h4><p>Part A: your answer. Part B: the evidence for it.</p><p class="ua">двочастинне питання: відповідь і доказ</p></div><div class="mcard"><span class="use">more than one</span><h4>Multiselect</h4><p>“Select TWO.” Exactly two, not one, not three.</p><p class="ua">вибери рівно дві відповіді</p></div><div class="mcard"><span class="use">click the text</span><h4>Hot text</h4><p>Click the word, line or sentence in the passage.</p><p class="ua">клікни рядок у тексті</p></div><div class="mcard"><span class="use">grid</span><h4>Table match</h4><p>Put a tick in the right column for every row.</p><p class="ua">познач колонку в кожному рядку</p></div></div><div class="tblwrap"><table class="tbl"><tr><th>Part of the test</th><th>Weight</th><th>Words to know</th></tr>
+<tr><td>Reading Across Genres &amp; Vocabulary</td><td>35–50%</td><td>figurative language <span class="ua">(образна мова)</span>, rhetoric <span class="ua">(риторика)</span>, connotation <span class="ua">(відтінок значення)</span></td></tr>
+<tr><td>Prose and Poetry</td><td>25–35%</td><td>theme <span class="ua">(тема, ідея)</span>, point of view <span class="ua">(точка зору)</span></td></tr>
+<tr><td>Informational Text</td><td>25–35%</td><td>central idea <span class="ua">(головна думка)</span>, claim <span class="ua">(твердження)</span>, evidence <span class="ua">(доказ)</span></td></tr></table></div></div></section>
+<section class="s wrap" id="strategies"><div class="shead"><span class="num">03</span><h2>Strategies</h2></div><p class="instr">10 min. Read one, then say it back in your own words.</p><div class="task"><div class="rule"><div class="mcard"><span class="use">before reading</span><h4>Question first</h4><p>Read the question, then read the text with a mission.</p><p class="ua">спочатку питання</p></div><div class="mcard"><span class="use">after reading</span><h4>Point to the line</h4><p>No line in the text = not proven. “I just feel it” scores zero.</p><p class="ua">покажи рядок</p></div><div class="mcard"><span class="use">wrong answers</span><h4>Kill the traps</h4><p>True but off-topic · too strong (always, never) · not in the text · half right.</p><p class="ua">відсій пастки</p></div><div class="mcard"><span class="use">two parts</span><h4>B proves A</h4><p>If your evidence does not prove your answer, one of them is wrong.</p><p class="ua">B доводить A</p></div><div class="mcard"><span class="use">across texts</span><h4>Label each author</h4><p>One short note per text: what does this author want?</p><p class="ua">підпиши позицію автора</p></div><div class="mcard"><span class="use">vocabulary</span><h4>Swap the word</h4><p>Put your meaning into the sentence. Does it still work?</p><p class="ua">підстав своє значення</p></div></div></div><div class="task"><h3>⏱ Time management</h3><p class="instr">Aim for about 2 minutes per question, reading included. That leaves 10+ minutes to check.</p>
+<div class="tblwrap"><table class="tbl"><tr><th>Time used</th><th>You should be around</th></tr><tr><td>30 min</td><td>question 15</td></tr><tr><td>60 min</td><td>question 30</td></tr><tr><td>last 10 min</td><td>check flagged questions, leave nothing blank</td></tr></table></div>
+<p><b>Stuck for 3 minutes?</b> Choose your best answer, flag it, move on.</p></div></section>
+<section class="s wrap" id="examples"><div class="shead"><span class="num">04</span><h2>Two worked examples</h2></div><p class="instr">10 min. Think aloud: why is each wrong answer wrong?</p><div class="task"><div class="passage"><p>For years, the town library was the quietest building on Main Street. Then the librarians started lending more than books: sewing machines, telescopes, even fishing rods. Some residents grumbled that a library is not a hardware store. But visits have climbed, and many people who come for a drill leave with a novel under their arm.</p></div>
+<div id="exq" class="who"><div class="item" data-q="e1"><p><b>1 · Part A</b> What is the central idea?</p><div class="ans" data-right="1"><button data-v="0">A. Libraries should stop lending books.</button><button data-v="1">B. Lending objects brings people in and can still lead them to read.</button><button data-v="2">C. Most residents dislike the program.</button><button data-v="3">D. Librarians want to run a hardware store.</button></div><div class="why">The last sentence pulls both ideas together: tools bring people in, books go home too.</div></div><div class="item" data-q="e2"><p><b>1 · Part B</b> Which detail best supports Part A?</p><div class="ans" data-right="3"><button data-v="0">A. “the quietest building on Main Street”</button><button data-v="1">B. “Some residents grumbled”</button><button data-v="2">C. “a library is not a hardware store”</button><button data-v="3">D. “come for a drill leave with a novel”</button></div><div class="why">B and C are in the text, but they support the complaint, not the central idea.</div></div><div class="item" data-q="e3"><p><b>2 · Connotation</b> Why does the author write “grumbled” instead of “said”?</p><div class="ans" data-right="0"><button data-v="0">A. To show the residents were annoyed.</button><button data-v="1">B. To show they spoke loudly in public.</button><button data-v="2">C. To show they agreed with the librarians.</button><button data-v="3">D. To show they were confused.</button></div><div class="why">Swap in “said”. What disappears? The annoyed tone.</div></div></div><div class="row"><button class="btn" data-mark="exq">Check</button><button class="btn ghost" data-clear="exq">↺ Reset</button><span class="score"></span></div></div></section>
+<section class="s wrap" id="minitest"><div class="shead"><span class="num">05</span><h2>Mini-test against the clock</h2></div><p class="instr">15 min. 6 questions. Start the timer, work alone, check at the end.</p><div class="row"><span class="timer" data-sec="900"></span></div>
+<div class="task"><div class="passage"><h4>Passage A · Lights Out in Maple Harbor</h4>
+<p>Every spring and fall, millions of birds migrate at night. Many of them use the stars to find their way. Bright city windows can confuse them and pull them toward glass they cannot see.</p>
+<p>Last September, the town of Maple Harbor tried a simple experiment. From midnight until dawn, shops and offices switched off their signs and lowered their blinds. At first, some owners were skeptical. A dark window, they argued, does not sell anything.</p>
+<p>Then volunteers counted. During six weeks of the experiment, they found 14 injured birds downtown, compared with 52 in the same weeks a year earlier. The town also received a smaller electricity bill.</p>
+<p>The experiment did not solve every problem. Weather and the number of birds change from year to year, so one autumn cannot prove everything. Still, the council voted to try it again. “It costs us almost nothing,” one member said, “and the switch is right there.”</p></div></div>
+<div class="task"><div class="passage poem" data-right="5"><h4>Poem B · Window</h4><div id="poem"><button data-v="0">The city never shuts its eyes,</button><button data-v="1">it hums in yellow, white and blue;</button><button data-v="2">a thousand suns that never rise</button><button data-v="3">confuse the travelers passing through.</button><button data-v="4">A small gray thrush, with miles to go,</button><button data-v="5">forgets the map the stars had drawn;</button><button data-v="6">she circles in the neon glow</button><button data-v="7">and waits, bewildered, for the dawn.</button><button data-v="8">So close your blinds. Put out the light.</button><button data-v="9">The shop can wait, the sign can sleep.</button><button data-v="10">Give back the darkness to the night —</button><button data-v="11">it is a promise we can keep.</button></div></div><p class="instr">Both texts were written for this lesson; Maple Harbor is invented.</p></div>
+<div class="task who" id="mt"><div class="item" data-q="1a"><p><b>1 · Part A</b> What is the central idea of Passage A?</p><div class="ans" data-right="2"><button data-v="0">A. Shop signs are the only danger to birds.</button><button data-v="1">B. Birds need to learn to avoid city windows.</button><button data-v="2">C. Turning lights off at night may be a cheap way to protect birds, though more data would help.</button><button data-v="3">D. Business owners refused to join the experiment.</button></div></div><div class="item" data-q="1b"><p><b>1 · Part B</b> Which detail best supports Part A?</p><div class="ans" data-right="2"><button data-v="0">A. “millions of birds migrate at night”</button><button data-v="1">B. “some owners were skeptical”</button><button data-v="2">C. “14 injured birds downtown, compared with 52”</button><button data-v="3">D. “A dark window … does not sell anything”</button></div></div><div class="item" data-q="2"><p><b>2 · Select TWO.</b> Which sentences show that the author is careful not to overstate the results?</p><div class="ans multi" data-right="1,3"><button data-v="0">A. “Then volunteers counted.”</button><button data-v="1">B. “The experiment did not solve every problem.”</button><button data-v="2">C. “The council voted to try it again.”</button><button data-v="3">D. “One autumn cannot prove everything.”</button><button data-v="4">E. “The town also received a smaller electricity bill.”</button></div></div><div class="item" data-q="3"><p><b>3 ·</b> In paragraph 2, “skeptical” means</p><div class="ans" data-right="1"><button data-v="0">A. excited</button><button data-v="1">B. doubtful</button><button data-v="2">C. confused</button><button data-v="3">D. careless</button></div></div><div class="item" data-q="4"><p><b>4 ·</b> In the poem, “a thousand suns that never rise” are</p><div class="ans" data-right="3"><button data-v="0">A. stars in the sky</button><button data-v="1">B. birds flying at dawn</button><button data-v="2">C. mornings the thrush remembers</button><button data-v="3">D. the lights of the city</button></div></div><p><b>5 · Hot text.</b> Click the line in Poem B that shows the bird normally uses the sky to find her way.</p><p><b>6 · Table match.</b> Which text does each statement describe?</p><div class="tblwrap"><table class="tbl q6" id="q6"><tr data-right="0"><td>Gives numbers as evidence</td><td colspan="3"><div class="opts"><button data-v="0">Passage A</button><button data-v="1">Poem B</button><button data-v="2">Both</button></div></td></tr><tr data-right="1"><td>Gives the reader direct commands</td><td colspan="3"><div class="opts"><button data-v="0">Passage A</button><button data-v="1">Poem B</button><button data-v="2">Both</button></div></td></tr><tr data-right="2"><td>Says city light can confuse birds</td><td colspan="3"><div class="opts"><button data-v="0">Passage A</button><button data-v="1">Poem B</button><button data-v="2">Both</button></div></td></tr><tr data-right="0"><td>Admits the evidence has limits</td><td colspan="3"><div class="opts"><button data-v="0">Passage A</button><button data-v="1">Poem B</button><button data-v="2">Both</button></div></td></tr><tr data-right="1"><td>Describes the city as if it were alive</td><td colspan="3"><div class="opts"><button data-v="0">Passage A</button><button data-v="1">Poem B</button><button data-v="2">Both</button></div></td></tr></table></div><div class="row"><button class="btn" id="mtCheck">Check my test</button><button class="btn ghost" id="mtReset">↺ Reset</button><span class="score" id="mtScore"></span></div></div></section>
+<section class="s wrap" id="review"><div class="shead"><span class="num">06</span><h2>Error analysis</h2></div><p class="instr">10 min. For every mistake: which line proves the right answer, and which trap caught you?</p><div class="task"><div class="tblwrap"><table class="tbl"><tr><th>Trap</th><th>How it sounds</th></tr><tr><td>True but off-topic</td><td>“It is in the text!” Yes, but it answers another question.</td></tr><tr><td>Too strong</td><td>only, always, never, refused</td></tr><tr><td>Outside the text</td><td>“I know this about birds.” The test does not care.</td></tr><tr><td>Half right</td><td>The first half fits, the second does not.</td></tr></table></div><textarea rows="5" placeholder="Question … → the line that proves it: … → my trap: …"></textarea></div></section>
+<section class="s wrap" id="exit"><div class="shead"><span class="num">07</span><h2>Exit ticket</h2></div><div class="task"><p>1. One strategy I will use on test day.<br>2. One question type that is still tricky.<br>3. My checkpoint: at 30 minutes I should be at question …</p></div></section>
+<section class="s wrap" id="homework"><div class="shead"><span class="num">08</span><h2>Homework</h2></div><p class="instr">Choose one.</p><div class="task"><div class="tabs" id="tabs"><button class="on" data-h="0">🟢 Core</button><button data-h="1">🟡 Plus</button><button data-h="2">🔴 Challenge</button></div>
+<div class="hw on"><h3>Words and tone</h3><ol><li>What does <b>mis-</b> mean in <i>misjudge</i>?</li><li>What does <b>-less</b> mean in <i>sleepless</i>?</li><li>Break down <i>unpredictable</i>: prefix, root, suffix.</li><li>Which sounds kinder: <i>thrifty</i> or <i>stingy</i>?</li><li>Which sounds more negative: <i>curious</i> or <i>nosy</i>?</li><li>“The classroom was a beehive.” What does it mean?</li></ol></div>
+<div class="hw"><h3>Read and prove</h3><div class="passage"><p>Our school garden began as a patch of dust behind the gym. Nobody expected much. By May, students were arguing over whose tomatoes were bigger, and the cafeteria had served its first salad grown thirty steps from the table.</p></div><ol><li>Write the central idea in one sentence.</li><li>Copy the detail that best supports it.</li><li>What does “a patch of dust” suggest?</li><li>Why does the author mention “thirty steps”?</li></ol></div>
+<div class="hw"><h3>Compare the two texts</h3><p>Which is more persuasive, Passage A or Poem B? Write 8–10 sentences: <b>R</b>estate the question, <b>A</b>nswer it, <b>C</b>ite one detail from each text, <b>E</b>xplain.</p><textarea rows="8"></textarea></div></div></section>
+<section class="wrap" id="key"><details class="key"><summary>🔑 Answer key (teacher)</summary>
+<h4>Examples</h4><p>1A: B · 1B: D · 2: A</p>
+<h4>Mini-test</h4><p>1A: C · 1B: C · 2: B and D · 3: B · 4: D · 5: “forgets the map the stars had drawn” · 6: A, B, Both, A, B</p>
+<h4>Why</h4><p>1: the numbers carry the claim; “only” and “refused” are too strong. 2: both sentences limit the claim. 4: the lights shine like suns but never rise. 6: only A has numbers and admits limits; only B gives commands and says the city “never shuts its eyes”.</p>
+<h4>Homework · Core</h4><p>1 wrongly · 2 without · 3 un- (not) + predict + -able (can be) · 4 thrifty · 5 nosy · 6 busy, noisy, full of movement.</p>
+<h4>Homework · Plus (sample)</h4><p>1: A neglected space became a garden that students cared about and ate from. 2: the salad grown thirty steps away, or the tomato arguments. 3: empty, unpromising. 4: to show how close and real the result was.</p>
+<h4>Homework · Challenge</h4><p>Open answer. Check: a clear choice, one quote from each text, an explanation of how each quote persuades.</p></details></section>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const warm=[["What was the hardest part of your last reading test?","It was hard to …"],["Did you run out of time? Where?","I spent too long on …"],["Stories, poems or articles: which do you like least?","I don't like … because …"],["What do you do when you don't know an answer?","Usually I …"]];
+$("#warm").innerHTML=warm.map(d=>`<button class="flip"><div class="in"><div class="f">${d[0]}<small>click for help</small></div><div class="b"><em>${d[1]}</em></div></div></button>`).join("");
+$$(".timer").forEach(t=>{const sec=+t.dataset.sec;let left=sec,iv=null;const f=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+ t.innerHTML=`⏱ <span class="t">${f(sec)}</span><button>Start</button><button class="r">↺</button>`;const [go,rs]=$$("button",t),o=$(".t",t);
+ const stop=()=>{clearInterval(iv);iv=null;go.textContent="Start"};
+ go.onclick=()=>{if(iv)return stop();if(left<=0){left=sec;t.classList.remove("done")}const end=Date.now()+left*1000;go.textContent="Pause";iv=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));o.textContent=f(left);if(!left){t.classList.add("done");stop()}},250)};
+ rs.onclick=()=>{stop();left=sec;o.textContent=f(sec);t.classList.remove("done")};});
+const wipe=r=>{$$("button.sel,button.ok,button.bad,tr.ok,tr.bad",r).forEach(x=>x.classList.remove("sel","ok","bad"));$$(".why",r).forEach(x=>x.classList.remove("on"))};
+document.addEventListener("click",e=>{
+ const fl=e.target.closest(".flip");if(fl)fl.classList.toggle("on");
+ const b=e.target.closest(".ans button,.q6 .opts button,#poem button");
+ if(b){const box=b.parentElement,multi=box.classList.contains("multi");$$("button",box).forEach(x=>x.classList.remove("ok","bad"));if(box.closest("tr"))box.closest("tr").classList.remove("ok","bad");
+  if(multi)b.classList.toggle("sel");else{$$("button",box).forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}}});
+function mark(box){const right=box.dataset.right.split(",");const bs=$$("button",box),sel=bs.filter(b=>b.classList.contains("sel")).map(b=>b.dataset.v);
+ bs.forEach(b=>{b.classList.remove("ok","bad");if(b.classList.contains("sel"))b.classList.add(right.includes(b.dataset.v)?"ok":"bad")});
+ return sel.length===right.length&&sel.every(v=>right.includes(v));}
+$$("[data-mark]").forEach(btn=>btn.onclick=()=>{const r=$("#"+btn.dataset.mark),all=$$(".ans",r);const n=all.filter(mark).length;$$(".why",r).forEach(w=>w.classList.add("on"));btn.parentElement.querySelector(".score").textContent=`${n} / ${all.length}`});
+$$("[data-clear]").forEach(btn=>btn.onclick=()=>{wipe($("#"+btn.dataset.clear));btn.parentElement.querySelector(".score").textContent=""});
+$("#mtCheck").onclick=()=>{const q=n=>mark($(`#mt [data-q="${n}"] .ans`));const a=q("1a"),b=q("1b");const poem=$("#poem");poem.dataset.right="5";
+ const res=[a&&b,q("2"),q("3"),q("4"),mark(poem)];
+ const rows=$$("#q6 tr").map(tr=>{const box=$(".opts",tr);box.dataset.right=tr.dataset.right;const ok=mark(box);tr.classList.remove("ok","bad");tr.classList.add(ok?"ok":"bad");return ok});
+ res.push(rows.every(Boolean));$("#mtScore").textContent=`${res.filter(Boolean).length} / 6 questions`;};
+$("#mtReset").onclick=()=>{wipe($("#mt"));wipe($("#poem"));$("#mtScore").textContent=""};
+$("#uaBtn").onclick=()=>document.body.classList.toggle("showua");
+$$("#tabs button").forEach(b=>b.onclick=()=>{$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));$$(".hw").forEach((h,i)=>h.classList.toggle("on",i==b.dataset.h))});
+const links=$$("nav.top a");addEventListener("scroll",()=>{const h=document.documentElement;$("#bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";let cur=links[0];links.forEach(a=>{if($(a.hash).getBoundingClientRect().top<140)cur=a});links.forEach(a=>a.classList.toggle("on",a===cur))},{passive:true});
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "title": "FAST ELA Reading — Grade 7",
+  "description": "Подготовка к Florida FAST Reading: типы вопросов, стратегии и тайминг, разобранные примеры, мини-тест на время, ДЗ трёх уровней и ключ.",
+  "type": "lesson",
+  "level": "",
+  "levelLabel": "Grade 7",
+  "lang": "en",
+  "tags": [
+    "reading",
+    "FAST",
+    "ELA",
+    "test strategies",
+    "time management"
+  ],
+  "exercises": true,
+  "added": "2026-12-13",
+  "order": 1,
+  "entry": "index.html"
+}
