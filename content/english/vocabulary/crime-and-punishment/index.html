@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crime and Punishment — Vocabulary</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{--paper:#F2F0EC;--card:#FCFBF9;--ink:#2E2621;--soft:#6B5A4C;--sepia:#1A2744;--lake:#2F5C8F;--rose:#B5263C;--line:#D6D3CC;--ok:#4F7A4A;--okbg:#E4EEDC;--bad:#A9473C;--badbg:#F6DFD9}
+@media (prefers-color-scheme:dark){:root{--paper:#1E1A17;--card:#28221E;--ink:#F0E6D6;--soft:#B9A893;--sepia:#A9B8E0;--lake:#7FB0BE;--rose:#E08A7C;--line:#43392F;--ok:#9BCB8F;--okbg:#2B3A27;--bad:#E08A7C;--badbg:#45282299}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .4em}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sepia)}
+.hand{font-family:Caveat,cursive;font-size:1.35rem;color:var(--lake)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;color:var(--soft);font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:6px 10px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+nav.top a.on{color:var(--card);background:var(--sepia)}
+.bar{height:3px;background:var(--lake);width:0;transition:width .2s}
+
+
+.hero{padding:56px 0 40px;position:relative}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-style:italic;font-weight:400}
+.hero h1 b{font-style:normal;font-weight:600;color:var(--rose)}
+.hero p.lead{max-width:560px;color:var(--soft);font-size:1.05rem}
+.stamp{position:absolute;right:20px;top:46px;width:120px;height:120px;border:2px dashed var(--rose);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);color:var(--rose);font-family:"JetBrains Mono",monospace;font-size:.7rem;line-height:1.3;opacity:.85}
+.stamp b{display:block;font-family:Fraunces,serif;font-size:1.4rem;font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:.85rem}
+@media (max-width:640px){.stamp{position:static;transform:rotate(-6deg);margin-bottom:16px}}
+
+
+section.s{padding:40px 0;border-top:1px solid var(--line)}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:1.9rem}
+.shead .num{font-family:Fraunces,serif;font-style:italic;color:var(--rose);font-size:1.9rem}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 1px 0 var(--line)}
+.task h3{font-size:1.2rem}
+.instr{color:var(--soft);margin:0 0 14px}
+.pl{font-size:.85rem;color:var(--lake);border-left:3px solid var(--lake);padding:4px 10px;margin:10px 0;background:color-mix(in srgb,var(--lake) 8%,transparent);border-radius:0 6px 6px 0}
+.btn{border:1px solid var(--sepia);background:var(--sepia);color:var(--card);border-radius:8px;padding:8px 16px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--sepia)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--sepia)}
+.timer{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 14px;background:var(--paper)}
+.timer .t{font-family:"JetBrains Mono",monospace;font-weight:600;min-width:46px}
+.timer.done .t{color:var(--rose)}
+.timer button{border:none;background:var(--lake);color:#fff;border-radius:99px;padding:4px 12px;font-size:.8rem}
+.timer button.r{background:transparent;color:var(--soft)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.flip{perspective:900px;height:140px;border:none;background:none;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line)}
+.flip .f{background:var(--paper);color:var(--ink);font-family:Fraunces,serif;font-size:1.05rem}
+.flip .b{background:var(--lake);color:#fff;transform:rotateY(180deg);font-size:.9rem}
+.flip .f small{font-family:"JetBrains Mono",monospace;font-size:.65rem;color:var(--soft);margin-top:8px}
+
+
+  .scale{display:flex;gap:8px;flex-wrap:wrap}
+  .scale button{flex:1;min-width:110px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 6px;color:var(--ink)}
+  .scale button span{display:block;font-size:1.8rem}
+  .scale button.sel{background:var(--rose);color:#fff;border-color:var(--rose)}
+  
+
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.ticks button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 12px;text-align:left}
+.ticks button .e{font-size:1.4rem}
+.ticks button.sel{border-color:var(--lake);background:color-mix(in srgb,var(--lake) 15%,var(--paper))}
+.ticks button.ok{border-color:var(--ok);background:var(--okbg)}
+.ticks button.bad{border-color:var(--bad);background:var(--badbg)}
+.ticks button.miss{border-style:dashed;border-color:var(--ok)}
+
+
+.match{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.match button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:left;min-height:44px}
+.match button.sel{border-color:var(--lake);box-shadow:0 0 0 2px var(--lake)}
+.match button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink);opacity:.75}
+.match button.bad{background:var(--badbg);border-color:var(--bad)}
+.who{display:flex;flex-direction:column;gap:12px}
+.who .q{border-bottom:1px dashed var(--line);padding-bottom:10px}
+.who .q p{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 13px;font-size:.9rem}
+.opts button.sel{background:var(--lake);border-color:var(--lake);color:#fff}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+@media (max-width:600px){.match{grid-template-columns:1fr}}
+
+
+.order{display:flex;flex-direction:column;gap:8px}
+.order button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 14px}
+.order button .n{flex:none;width:28px;height:28px;border-radius:50%;border:1px dashed var(--sepia);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--sepia)}
+.order button.sel .n{background:var(--sepia);color:var(--card);border-style:solid}
+.order button.ok{border-color:var(--ok);background:var(--okbg)}
+.order button.bad{border-color:var(--bad);background:var(--badbg)}
+.tf{display:flex;flex-direction:column;gap:8px}
+.tf .q{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px dashed var(--line);padding:6px 0;flex-wrap:wrap}
+
+
+.rule{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mcard{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper);position:relative}
+.mcard h4{margin:0 0 4px;font-family:Fraunces,serif;font-size:1.25rem;color:var(--rose)}
+.mcard .use{font-family:"JetBrains Mono",monospace;font-size:.7rem;text-transform:uppercase;color:var(--sepia);letter-spacing:.06em}
+.mcard p{margin:8px 0 0;font-size:.93rem}
+.mcard .ex{font-family:Caveat,cursive;font-size:1.25rem;color:var(--lake);line-height:1.25}
+.mcard .plw{font-size:.8rem;color:var(--soft)}
+.formula{margin-top:16px;border:2px solid var(--rose);border-radius:12px;padding:14px 18px;background:var(--card)}
+.formula code{font-family:"JetBrains Mono",monospace;background:var(--paper);padding:2px 6px;border-radius:4px}
+.formula .x{color:var(--bad);text-decoration:line-through}
+
+
+.mc{display:flex;flex-direction:column;gap:12px}
+.mc .q{border-bottom:1px dashed var(--line);padding-bottom:10px}
+.mc .q p{margin:0 0 6px}
+.mc .q .n,.fix .n{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--sepia);margin-right:6px}
+.fix{display:flex;flex-direction:column;gap:10px}
+.fix .q{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center}
+.fix .wrong{text-decoration:line-through wavy var(--rose);text-decoration-thickness:1px}
+.fix input,textarea{width:100%;font:inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 10px}
+.fix input.ok{border-color:var(--ok);background:var(--okbg)}
+.fix input.bad{border-color:var(--bad);background:var(--badbg)}
+.write{display:grid;gap:8px}
+.write label{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center}
+.write label span{font-family:Caveat,cursive;font-size:1.3rem;color:var(--lake)}
+@media (max-width:600px){.fix .q,.write label{grid-template-columns:1fr}}
+
+
+.adv .flip{height:190px}
+.adv .flip .f{font-size:1rem;line-height:1.4}
+.opinion{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.opinion div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:8px;padding:12px 14px;font-family:Fraunces,serif}
+
+
+.boss{background:linear-gradient(135deg,var(--sepia),var(--rose));color:#fff;border-radius:16px;padding:26px}
+.boss h3{font-size:1.6rem}
+.boss textarea{min-height:160px;margin-top:10px;font-family:Caveat,cursive;font-size:1.4rem;line-height:1.35}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:14px}
+.checks div{background:rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;font-size:.9rem;transition:background .3s}
+.checks div.lit{background:#fff;color:var(--sepia);font-weight:600}
+.checks div::before{content:"○ "}.checks div.lit::before{content:"✓ "}
+
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:6px 16px}
+.tabs button.on{background:var(--ink);color:var(--paper)}
+.hw{display:none}.hw.on{display:block}
+.box{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.box span{border:1px dashed var(--sepia);border-radius:6px;padding:2px 10px;font-family:"JetBrains Mono",monospace;font-size:.8rem}
+.hw ol{padding-left:22px}.hw li{margin-bottom:6px}
+.letter{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:Caveat,cursive;font-size:1.35rem;line-height:1.5;color:var(--lake)}
+
+
+details.key{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:18px 0 60px}
+details.key summary{cursor:pointer;font-family:Fraunces,serif;font-size:1.3rem}
+details.key h4{font-family:"JetBrains Mono",monospace;font-size:.78rem;text-transform:uppercase;color:var(--sepia);margin:18px 0 6px;letter-spacing:.06em}
+details.key p{margin:0;font-size:.95rem}
+
+.chat{max-width:560px;display:flex;flex-direction:column;gap:8px}
+.chat .m{background:var(--paper);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:9px 14px;align-self:flex-start;max-width:92%}
+.chat .m.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.chat .m b{display:block;font-size:.75rem;color:var(--rose)}
+.chat .opts{margin-top:6px}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cal{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.cal h4{margin:0;padding:8px 12px;background:var(--sepia);color:var(--card);font-family:Fraunces,serif}
+.cal div,.cal button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:8px 12px;font-size:.9rem;min-height:40px}
+.cal button.hid{color:var(--soft)}
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:16px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tblwrap{overflow-x:auto}
+@media (max-width:600px){.cals{grid-template-columns:1fr}}
+
+.passage{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px;font-family:Fraunces,Georgia,serif;font-size:1.05rem;line-height:1.7}
+.passage h4{margin:0 0 8px;font-size:1.2rem}.passage p{margin:0 0 10px}
+.poem button{display:block;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:1px 6px;border-radius:6px;width:100%}
+.poem button.sel{background:color-mix(in srgb,var(--lake) 22%,transparent)}
+.poem button.ok{background:var(--okbg)}.poem button.bad{background:var(--badbg)}
+.ans{display:flex;flex-direction:column;gap:6px}
+.ans button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 12px;text-align:left}
+.ans button.sel{border-color:var(--lake);box-shadow:0 0 0 2px var(--lake)}
+.ans button.ok{background:var(--okbg);border-color:var(--ok)}.ans button.bad{background:var(--badbg);border-color:var(--bad)}
+.why{display:none;font-size:.9rem;border-left:3px solid var(--rose);padding:4px 10px;margin-top:8px}.why.on{display:block}
+.ua{display:none;color:var(--lake);font-size:.85rem}body.showua .ua{display:inline}
+.q6 td{vertical-align:middle}.q6 .opts{flex-wrap:nowrap}
+.q6 tr.ok td:first-child{background:var(--okbg)}.q6 tr.bad td:first-child{background:var(--badbg)}
+
+.flip .in{display:block}a{color:var(--lake)}li{margin:4px 0}
+.tr{display:none;font-size:.8rem;margin-top:6px;opacity:.9}body.tr-ru .tr.ru,body.tr-ua .tr.ua{display:block}
+.lang{display:flex;gap:6px;align-items:center;margin-top:14px}.lang button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:3px 12px}.lang button.sel{background:var(--sepia);color:var(--card)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px dashed var(--line);padding:7px 6px;text-align:left}
+td input{width:100%;min-width:80px;font:inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 8px}
+td input.ok{border-color:var(--ok);background:var(--okbg)}td input.bad{border-color:var(--bad);background:var(--badbg)}
+.case{border-left:4px solid var(--rose);padding:10px 14px;background:var(--paper);border-radius:8px;margin:10px 0}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.words span{border-radius:99px;padding:3px 11px;background:rgba(255,255,255,.15)}.words span.lit{background:#fff;color:#1A2744;font-weight:600}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.spk{border-left:3px solid var(--rose);padding:6px 12px;margin-top:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a href="#warm">Warm-up</a><a href="#words">Criminals</a><a href="#law">Court</a><a href="#prac">Practice</a><a href="#case">Detective</a><a href="#talk">Hot seat</a><a href="#boss">Trial</a><a href="#extra">Links</a><a href="#hw">Homework</a><a href="#key">Key</a></div><div class="bar"></div></nav>
+<header class="hero"><div class="wrap"><div class="stamp"><span><b>Case</b>closed?<br>60 min</span></div><h1>Crime <b>&amp;</b> Punishment</h1><p class="lead">Criminals, evidence, courtrooms. By the end you can report a crime, argue a case and give a verdict.</p><div class="lang"><span class="mono">Translation</span><button class="sel" data-l="">Off</button><button data-l="tr-ua">UA</button><button data-l="tr-ru">RU</button></div></div></header>
+<main><section class="s" id="warm"><div class="wrap"><div class="shead"><span class="num">1</span><h2>Warm-up</h2><span class="mono">7 min</span></div><div class="task"><h3>Gut reaction</h3><p class="instr">Answer quickly, then explain why. <span class="timer" data-s="180"><span class="t">3:00</span><button>Start</button><button class="r">Reset</button></span></p><div class="opinion"><div>What is the most common crime in your city?</div><div>Have you ever seen a crime, or something that looked like one?</div><div>Which is scarier: a burglar at home or a hacker in your bank account?</div><div>Invent the worst excuse a thief could give the police.</div></div></div></div></section><section class="s" id="words"><div class="wrap"><div class="shead"><span class="num">2</span><h2>Criminals</h2><span class="mono">8 min</span></div><div class="task"><h3>Who is who?</h3><p class="instr">Guess the meaning, then flip. Say the crime and the action too.</p><div class="flips"><button class="flip"><span class="in"><span class="f">arsonist<small>arson · set fire to</small></span><span class="b">a person who starts fires on purpose<span class="tr ru">поджигатель</span><span class="tr ua">палій</span></span></span></button><button class="flip"><span class="in"><span class="f">burglar<small>burglary · break into</small></span><span class="b">a person who gets into a house or office to steal<span class="tr ru">вор-домушник</span><span class="tr ua">квартирний злодій</span></span></span></button><button class="flip"><span class="in"><span class="f">pickpocket<small>pickpocketing · steal from pockets</small></span><span class="b">a person who steals from pockets or bags in crowds<span class="tr ru">карманник</span><span class="tr ua">кишеньковий злодій</span></span></span></button><button class="flip"><span class="in"><span class="f">shoplifter<small>shoplifting · steal from a shop</small></span><span class="b">a person who takes things from shops without paying<span class="tr ru">магазинный вор</span><span class="tr ua">крадій у магазинах</span></span></span></button><button class="flip"><span class="in"><span class="f">fraudster<small>fraud · cheat (out of money)</small></span><span class="b">a person who tricks people to get money<span class="tr ru">мошенник</span><span class="tr ua">шахрай</span></span></span></button><button class="flip"><span class="in"><span class="f">blackmailer<small>blackmail · threaten to reveal a secret</small></span><span class="b">a person who demands money to keep your secret<span class="tr ru">шантажист</span><span class="tr ua">шантажист</span></span></span></button><button class="flip"><span class="in"><span class="f">smuggler<small>smuggling · bring in illegally</small></span><span class="b">a person who secretly moves goods across a border<span class="tr ru">контрабандист</span><span class="tr ua">контрабандист</span></span></span></button><button class="flip"><span class="in"><span class="f">stalker<small>stalking · follow and watch</small></span><span class="b">a person who follows and watches someone obsessively<span class="tr ru">сталкер, преследователь</span><span class="tr ua">сталкер, переслідувач</span></span></span></button><button class="flip"><span class="in"><span class="f">kidnapper<small>kidnapping · take someone away by force</small></span><span class="b">a person who takes someone and often asks for ransom<span class="tr ru">похититель</span><span class="tr ua">викрадач людей</span></span></span></button><button class="flip"><span class="in"><span class="f">vandal<small>vandalism · damage property</small></span><span class="b">a person who damages public or private things on purpose<span class="tr ru">вандал</span><span class="tr ua">вандал</span></span></span></button><button class="flip"><span class="in"><span class="f">hacker<small>hacking · break into computers</small></span><span class="b">a person who gets into computer systems without permission<span class="tr ru">хакер</span><span class="tr ua">хакер</span></span></span></button><button class="flip"><span class="in"><span class="f">terrorist<small>terrorism · attack to create fear</small></span><span class="b">a person who uses violence to create fear for political aims<span class="tr ru">террорист</span><span class="tr ua">терорист</span></span></span></button></div><p class="spk">Speak: which three of these would you least like to meet? Why?</p><p>Online practice: <a href="https://test-english.com/vocabulary/b1-b2/types-of-crime-and-offenders-b1-english-vocabulary/4/" target="_blank" rel="noopener">Test English: match the offenders</a> · <a href="https://wordwall.net/el/resource/114036708/crimes" target="_blank" rel="noopener">Wordwall: crimes match</a></p></div></div></section><section class="s" id="law"><div class="wrap"><div class="shead"><span class="num">3</span><h2>Police & court</h2><span class="mono">7 min</span></div><div class="task"><h3>From arrest to sentence</h3><p class="instr">Flip and make one sentence with each word.</p><div class="flips"><button class="flip"><span class="in"><span class="f">suspect<small>justice</small></span><span class="b">a person the police think did it<span class="tr ru">подозреваемый</span><span class="tr ua">підозрюваний</span></span></span></button><button class="flip"><span class="in"><span class="f">witness<small>justice</small></span><span class="b">a person who saw what happened<span class="tr ru">свидетель</span><span class="tr ua">свідок</span></span></span></button><button class="flip"><span class="in"><span class="f">victim<small>justice</small></span><span class="b">a person harmed by a crime<span class="tr ru">жертва, пострадавший</span><span class="tr ua">жертва, потерпілий</span></span></span></button><button class="flip"><span class="in"><span class="f">evidence<small>justice</small></span><span class="b">facts or objects that prove something (uncountable)<span class="tr ru">улики, доказательства</span><span class="tr ua">докази</span></span></span></button><button class="flip"><span class="in"><span class="f">arrest<small>justice</small></span><span class="b">(of police) to take someone away for a crime<span class="tr ru">арестовать</span><span class="tr ua">заарештувати</span></span></span></button><button class="flip"><span class="in"><span class="f">charge (with)<small>justice</small></span><span class="b">to officially accuse someone<span class="tr ru">предъявить обвинение</span><span class="tr ua">висунути обвинувачення</span></span></span></button><button class="flip"><span class="in"><span class="f">guilty / innocent<small>justice</small></span><span class="b">did it / did not do it<span class="tr ru">виновен / невиновен</span><span class="tr ua">винен / невинний</span></span></span></button><button class="flip"><span class="in"><span class="f">jury<small>justice</small></span><span class="b">ordinary people who decide if someone is guilty<span class="tr ru">присяжные</span><span class="tr ua">присяжні</span></span></span></button><button class="flip"><span class="in"><span class="f">sentence<small>justice</small></span><span class="b">the punishment a judge gives; to give it<span class="tr ru">приговор; приговорить</span><span class="tr ua">вирок; засудити</span></span></span></button><button class="flip"><span class="in"><span class="f">fine<small>justice</small></span><span class="b">money you pay as a punishment<span class="tr ru">штраф</span><span class="tr ua">штраф</span></span></span></button><button class="flip"><span class="in"><span class="f">community service<small>justice</small></span><span class="b">unpaid work instead of prison<span class="tr ru">общественные работы</span><span class="tr ua">громадські роботи</span></span></span></button><button class="flip"><span class="in"><span class="f">parole<small>justice</small></span><span class="b">early release from prison with rules<span class="tr ru">условно-досрочное освобождение</span><span class="tr ua">умовно-дострокове звільнення</span></span></span></button></div><p class="spk">Speak: tell the story of a case in order: crime → arrest → charge → jury → sentence.</p><p>Online practice: <a href="https://test-english.com/vocabulary/b1-b2/crime-and-punishment-b1-b2-english-vocabulary/" target="_blank" rel="noopener">Test English: Crime and punishment B1+</a></p></div></div></section><section class="s" id="prac"><div class="wrap"><div class="shead"><span class="num">4</span><h2>Practice</h2><span class="mono">13 min</span></div><div class="task"><h3>A. Who did it?</h3><p class="instr">Choose the criminal for each situation.</p><div class="mc"><div class="q" data-a="0"><p><span class="n">1</span>Someone set an empty warehouse on fire at night.</p><div class="opts"><button>arsonist</button><button>shoplifter</button><button>stalker</button></div></div><div class="q" data-a="2"><p><span class="n">2</span>My wallet disappeared from my back pocket on a crowded tram.</p><div class="opts"><button>blackmailer</button><button>vandal</button><button>pickpocket</button></div></div><div class="q" data-a="1"><p><span class="n">3</span>A man sent her an email: &quot;Pay me, or everyone sees your photos.&quot;</p><div class="opts"><button>arsonist</button><button>blackmailer</button><button>kidnapper</button></div></div><div class="q" data-a="0"><p><span class="n">4</span>Customs officers found 300 watches hidden in a car seat.</p><div class="opts"><button>smuggler</button><button>vandal</button><button>burglar</button></div></div><div class="q" data-a="2"><p><span class="n">5</span>A teenager put a lipstick in her bag and left the shop.</p><div class="opts"><button>smuggler</button><button>hacker</button><button>shoplifter</button></div></div><div class="q" data-a="1"><p><span class="n">6</span>Someone broke a window and took a TV while the family was away.</p><div class="opts"><button>kidnapper</button><button>burglar</button><button>fraudster</button></div></div><div class="q" data-a="0"><p><span class="n">7</span>He &quot;sold&quot; the same flat to five different people.</p><div class="opts"><button>fraudster</button><button>stalker</button><button>terrorist</button></div></div><div class="q" data-a="2"><p><span class="n">8</span>For months the same stranger waited outside her office every evening.</p><div class="opts"><button>hacker</button><button>pickpocket</button><button>stalker</button></div></div><div class="q" data-a="1"><p><span class="n">9</span>They took a businessman&#x27;s son and demanded €1 million.</p><div class="opts"><button>shoplifter</button><button>kidnapper</button><button>terrorist</button></div></div><div class="q" data-a="0"><p><span class="n">10</span>All the new benches in the park were broken and sprayed with paint.</p><div class="opts"><button>vandal</button><button>arsonist</button><button>fraudster</button></div></div><div class="q" data-a="2"><p><span class="n">11</span>Somebody got into the hospital database and copied patient records.</p><div class="opts"><button>burglar</button><button>blackmailer</button><button>hacker</button></div></div><div class="q" data-a="1"><p><span class="n">12</span>The group planned a bomb attack to frighten the government.</p><div class="opts"><button>smuggler</button><button>terrorist</button><button>pickpocket</button></div></div></div><div class="row"><button class="btn check">Check</button><button class="btn ghost reset">Reset</button><span class="score"></span></div></div><div class="task"><h3>B. Crime → person</h3><p class="instr">Write the person. Three of these are new: guess!</p><table><tr><th>Crime</th><th>Person</th></tr><tr><td>1. arson</td><td><input data-a="arsonist" aria-label="person for arson"></td></tr><tr><td>2. burglary</td><td><input data-a="burglar" aria-label="person for burglary"></td></tr><tr><td>3. shoplifting</td><td><input data-a="shoplifter" aria-label="person for shoplifting"></td></tr><tr><td>4. fraud</td><td><input data-a="fraudster" aria-label="person for fraud"></td></tr><tr><td>5. blackmail</td><td><input data-a="blackmailer" aria-label="person for blackmail"></td></tr><tr><td>6. smuggling</td><td><input data-a="smuggler" aria-label="person for smuggling"></td></tr><tr><td>7. kidnapping</td><td><input data-a="kidnapper" aria-label="person for kidnapping"></td></tr><tr><td>8. vandalism</td><td><input data-a="vandal" aria-label="person for vandalism"></td></tr><tr><td>9. terrorism</td><td><input data-a="terrorist" aria-label="person for terrorism"></td></tr><tr><td>10. theft</td><td><input data-a="thief" aria-label="person for theft"></td></tr><tr><td>11. murder</td><td><input data-a="murderer" aria-label="person for murder"></td></tr><tr><td>12. robbery</td><td><input data-a="robber" aria-label="person for robbery"></td></tr></table><div class="row"><button class="btn check">Check</button><button class="btn ghost reset">Reset</button><span class="score"></span></div></div><div class="task"><h3>C. Collocations</h3><p class="instr">Choose the correct word.</p><div class="mc"><div class="q" data-a="0"><p><span class="n">1</span>The police ___ him an hour after the robbery.</p><div class="opts"><button>arrested</button><button>sentenced</button><button>charged</button></div></div><div class="q" data-a="1"><p><span class="n">2</span>She was ___ with fraud.</p><div class="opts"><button>accused</button><button>charged</button><button>blamed</button></div></div><div class="q" data-a="2"><p><span class="n">3</span>He ___ a serious crime.</p><div class="opts"><button>made</button><button>did</button><button>committed</button></div></div><div class="q" data-a="0"><p><span class="n">4</span>The jury found her ___.</p><div class="opts"><button>guilty</button><button>fault</button><button>blame</button></div></div><div class="q" data-a="1"><p><span class="n">5</span>The judge ___ him to three years in prison.</p><div class="opts"><button>judged</button><button>sentenced</button><button>punished</button></div></div><div class="q" data-a="2"><p><span class="n">6</span>I had to ___ a €100 fine.</p><div class="opts"><button>do</button><button>give</button><button>pay</button></div></div><div class="q" data-a="0"><p><span class="n">7</span>There wasn&#x27;t enough ___ against the suspect.</p><div class="opts"><button>evidence</button><button>evidences</button><button>proofs</button></div></div><div class="q" data-a="1"><p><span class="n">8</span>Instead of prison he did 80 hours of community ___.</p><div class="opts"><button>work</button><button>service</button><button>job</button></div></div><div class="q" data-a="2"><p><span class="n">9</span>A ___ saw the thief run away.</p><div class="opts"><button>victim</button><button>suspect</button><button>witness</button></div></div><div class="q" data-a="0"><p><span class="n">10</span>She was released ___ parole after two years.</p><div class="opts"><button>on</button><button>in</button><button>at</button></div></div><div class="q" data-a="1"><p><span class="n">11</span>The thief broke ___ the flat through the window.</p><div class="opts"><button>in</button><button>into</button><button>to</button></div></div><div class="q" data-a="2"><p><span class="n">12</span>He was accused ___ arson.</p><div class="opts"><button>for</button><button>with</button><button>of</button></div></div></div><div class="row"><button class="btn check">Check</button><button class="btn ghost reset">Reset</button><span class="score"></span></div><p class="spk">Speak: pick three sentences and change them into your own story.</p></div></div></section><section class="s" id="case"><div class="wrap"><div class="shead"><span class="num">5</span><h2>Detective desk</h2><span class="mono">10 min</span></div><div class="task"><h3>What happened?</h3><p class="instr">Choose two cases. Name the crime, the suspect and the evidence. <span class="timer" data-s="240"><span class="t">4:00</span><button>Start</button><button class="r">Reset</button></span></p><div class="case"><b>Case 1: The Museum Night</b><br>A painting has vanished. The alarm was switched off with the correct code. A night guard says he "only went for coffee". He bought a new car last week.</div><div class="case"><b>Case 2: The Bakery Fire</b><br>A bakery burned down at 3 a.m. The owner had insured it for a huge sum two weeks earlier. A neighbour saw a man with a petrol can.</div><div class="case"><b>Case 3: The Strange Messages</b><br>A student gets messages: "I know what you did in the exam. €200 by Friday." Only three classmates were in that room.</div><div class="formula">Deduction: <code>He must have / might have / can't have + V3</code><br>Passive: <code>The alarm was switched off. The bakery had been insured.</code><br>Third conditional: <code>If the guard had stayed, the painting wouldn't have been stolen.</code><br>Purpose: <code>He did it to… / so that he could…</code></div><p class="instr">For each case use one sentence of each type.</p></div></div></section><section class="s" id="talk"><div class="wrap"><div class="shead"><span class="num">6</span><h2>Hot seat</h2><span class="mono">7 min</span></div><div class="task"><h3>Discussion cards</h3><p class="instr">Flip a card and speak for one minute. <span class="timer" data-s="60"><span class="t">1:00</span><button>Start</button><button class="r">Reset</button></span></p><div class="flips adv"><button class="flip"><span class="in"><span class="f">Question 1<small>flip me</small></span><span class="b">Should a shoplifter who steals food because they are hungry be punished?</span></span></button><button class="flip"><span class="in"><span class="f">Question 2<small>flip me</small></span><span class="b">Is a hacker who exposes a company's secrets a criminal or a hero?</span></span></button><button class="flip"><span class="in"><span class="f">Question 3<small>flip me</small></span><span class="b">Should prisons punish people or teach them a new life?</span></span></button><button class="flip"><span class="in"><span class="f">Question 4<small>flip me</small></span><span class="b">Which is worse: fraud against one old lady or vandalism of a whole street?</span></span></button><button class="flip"><span class="in"><span class="f">Question 5<small>flip me</small></span><span class="b">Should CCTV cameras be everywhere to prevent crime?</span></span></button><button class="flip"><span class="in"><span class="f">Question 6<small>flip me</small></span><span class="b">Would you report a friend who was smuggling cigarettes?</span></span></button><button class="flip"><span class="in"><span class="f">Question 7<small>flip me</small></span><span class="b">If you were a judge for one day, which law would you change?</span></span></button><button class="flip"><span class="in"><span class="f">Question 8<small>flip me</small></span><span class="b">Have you, or someone you know, ever almost been cheated? What happened?</span></span></button><button class="flip"><span class="in"><span class="f">Question 9<small>flip me</small></span><span class="b">Why do people like detective series and true crime so much?</span></span></button><button class="flip"><span class="in"><span class="f">Question 10<small>flip me</small></span><span class="b">Should young offenders get community service instead of prison?</span></span></button></div></div></div></section><section class="s" id="boss"><div class="wrap"><div class="shead"><span class="num">7</span><h2>Final Boss: the trial</h2><span class="mono">8 min</span></div><div class="boss"><h3>The People vs. the Pickpocket</h3><p>Max is charged with stealing a phone on a tram. A witness saw him standing close to the victim. The phone was found in Max's bag. Max says someone put it there.</p><p><b>Round 1:</b> you are the prosecutor. <b>Round 2:</b> you are Max's lawyer. <b>Round 3:</b> you are the judge: give a verdict and a sentence. Two minutes each. <span class="timer" data-s="120"><span class="t">2:00</span><button>Start</button><button class="r">Reset</button></span></p><p>Tap every word you use. Goal: 8 of 12.</p><div class="words"><span role="button" tabindex="0">pickpocket</span><span role="button" tabindex="0">evidence</span><span role="button" tabindex="0">witness</span><span role="button" tabindex="0">guilty</span><span role="button" tabindex="0">innocent</span><span role="button" tabindex="0">jury</span><span role="button" tabindex="0">sentence</span><span role="button" tabindex="0">fine</span><span role="button" tabindex="0">community service</span><span role="button" tabindex="0">arrest</span><span role="button" tabindex="0">charge</span><span role="button" tabindex="0">victim</span></div><p class="score" id="wc" style="color:#fff"></p></div></div></section><section class="s" id="extra"><div class="wrap"><div class="shead"><span class="num">+</span><h2>Extra practice</h2><span class="mono">if time is left or at home</span></div><div class="task"><h3>More online and in the book</h3><p class="instr">Open in a new tab.</p><ul><li><a href="https://test-english.com/vocabulary/b1-b2/crime-and-punishment-b1-b2-english-vocabulary/" target="_blank" rel="noopener">Test English: Crime and punishment (B1+), exercises and reading</a></li><li><a href="https://test-english.com/vocabulary/b1-b2/types-of-crime-and-offenders-b1-english-vocabulary/4/" target="_blank" rel="noopener">Test English: Types of crime and offenders (B1+)</a></li><li><a href="https://wordwall.net/el/resource/114036708/crimes" target="_blank" rel="noopener">Wordwall: Crimes (matching, easier)</a></li><li><a href="https://wordwall.net/el/resource/23439758/vocabulary-crime-court-society" target="_blank" rel="noopener">Wordwall: Crime, court, society (matching, harder)</a></li><li><a href="https://ieltsliz.com/crime-and-punishment-vocabulary" target="_blank" rel="noopener">IELTS Liz: word list with audio and a gap-fill</a></li><li><a href="https://www.aptistutor.com/vocabulary-crime-and-criminals/" target="_blank" rel="noopener">Aptis Tutor: Crime and criminals</a></li><li><a href="https://people.unica.it/alanmoat/files/2020/01/crime-and-punishment-vocabulary.pdf" target="_blank" rel="noopener">Crime and punishment vocabulary (PDF)</a></li></ul><p>Textbook: <i>English Vocabulary in Use Upper-intermediate</i>, unit 39 “Crime”.</p></div></div></section><section class="s" id="hw"><div class="wrap"><div class="shead"><span class="num">8</span><h2>Homework</h2><span class="mono">choose one</span></div><div class="task"><h3>★ Easy</h3><p class="instr">Write 8 sentences, each with a different criminal word.</p></div><div class="task"><h3>★★ Medium</h3><p class="instr">Find a short crime news story. Write 80–100 words about it in your own words: crime, suspect, evidence, outcome. Use the passive twice.</p></div><div class="task"><h3>★★★ Hard</h3><p class="instr">Write the judge's speech for Max (120–150 words): verdict, evidence, sentence. Use one third conditional and one purpose clause.</p></div></div></section><section class="s" id="key"><div class="wrap"><div class="shead"><span class="num">✓</span><h2>Key</h2><span class="mono"></span></div><details class="task"><summary>Answer key (teacher)</summary><p><b>A:</b> 1 arsonist · 2 pickpocket · 3 blackmailer · 4 smuggler · 5 shoplifter · 6 burglar · 7 fraudster · 8 stalker · 9 kidnapper · 10 vandal · 11 hacker · 12 terrorist</p><p><b>B:</b> 1 arsonist · 2 burglar · 3 shoplifter · 4 fraudster · 5 blackmailer · 6 smuggler · 7 kidnapper · 8 vandal · 9 terrorist · 10 thief · 11 murderer · 12 robber</p><p><b>C:</b> 1 arrested · 2 charged · 3 committed · 4 guilty · 5 sentenced · 6 pay · 7 evidence · 8 service · 9 witness · 10 on · 11 into · 12 of</p><p><b>Detective desk (possible answers):</b> 1 theft, the guard might have helped (code, new car); 2 arson and insurance fraud, the owner must have planned it (possible, not proved); 3 blackmail, one of the three classmates must have sent the messages (or someone they told). Other logical answers are fine.</p><p><b>Trial and homework:</b> open answers.</p></details></div></section></main>
+<script>
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{document.body.className=b.dataset.l;document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('sel',x===b))});
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{[...b.parentNode.children].forEach(x=>x.className='');b.className='sel'});
+document.querySelectorAll('.task').forEach(t=>{const c=t.querySelector('.check');if(!c)return;const s=t.querySelector('.score');
+c.onclick=()=>{let n=0,all=0;t.querySelectorAll('.mc .q').forEach(q=>{all++;const b=[...q.querySelectorAll('.opts button')],i=b.findIndex(x=>x.className);if(i<0)return;const ok=i==q.dataset.a;b[i].className=ok?'ok':'bad';n+=ok});
+t.querySelectorAll('td input').forEach(i=>{all++;const v=i.value.trim().toLowerCase().replace(/^(a|an|the) /,'');i.className='';if(!v)return;const ok=v===i.dataset.a;i.className=ok?'ok':'bad';n+=ok});s.textContent=n+' / '+all};
+t.querySelector('.reset').onclick=()=>{t.querySelectorAll('.opts button').forEach(b=>b.className='');t.querySelectorAll('td input').forEach(i=>{i.value='';i.className=''});s.textContent=''}});
+document.querySelectorAll('.timer').forEach(el=>{const d=+el.dataset.s,o=el.querySelector('.t'),[go,r]=el.querySelectorAll('button');let left=d,id;const show=()=>o.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');const stop=()=>{clearInterval(id);id=null;go.textContent='Start'};
+go.onclick=()=>{if(id)return stop();if(!left){left=d;el.classList.remove('done');show()}go.textContent='Pause';id=setInterval(()=>{left--;show();if(!left){stop();el.classList.add('done')}},1000)};r.onclick=()=>{stop();left=d;el.classList.remove('done');show()}});
+const w=[...document.querySelectorAll('.words span')];w.forEach(x=>{x.onclick=()=>{x.classList.toggle('lit');document.getElementById('wc').textContent=w.filter(y=>y.classList.contains('lit')).length+' / '+w.length};x.onkeydown=e=>{if(e.key==='Enter')x.click()}});
+const links=[...document.querySelectorAll('nav.top a')];
+links.forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView()});
+addEventListener('scroll',()=>{let c;document.querySelectorAll('section.s').forEach(s=>{if(s.getBoundingClientRect().top<120)c=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));const h=document.documentElement;document.querySelector('.bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+</script>
+</body>
+</html>
