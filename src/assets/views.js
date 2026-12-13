@@ -5,6 +5,8 @@
   var V = (window.V = {});
 
   var LVL_NONE = 'none';
+  // материалы без уровня образуют категорию Guides; IELTS остаётся только в своей теме
+  var lvlKey = function (l) { return l.level || (l.topic === 'ielts' ? '' : LVL_NONE); };
   var lvlText = function (l) { return l.levelLabel || l.level || ''; };
   var href = function (hash) { return '#/' + hash; };
   V.lessonHref = function (l) { return '#/lesson/' + l.id; };
@@ -62,7 +64,7 @@
     var list = T.lessons.slice();
     if (p.subject) list = list.filter(function (l) { return l.subject === p.subject; });
     if (p.topic) list = list.filter(function (l) { return l.topic === p.topic; });
-    if (p.level) list = list.filter(function (l) { return p.level === LVL_NONE ? !l.level : l.level === p.level; });
+    if (p.level) list = list.filter(function (l) { return lvlKey(l) === p.level; });
     if (p.type) list = list.filter(function (l) { return l.type === p.type; });
     if (p.lang) list = list.filter(function (l) { return l.lang === p.lang; });
     if (p.status === 'new') list = list.filter(T.isNew);
@@ -89,7 +91,7 @@
 
   function filterBar(p, fixedSubject) {
     var levels = T.LEVELS.filter(function (x) { return T.lessons.some(function (l) { return l.level === x; }); });
-    var hasNone = T.lessons.some(function (l) { return !l.level; });
+    var hasNone = T.lessons.some(function (l) { return lvlKey(l) === LVL_NONE; });
     var types = uniq(T.lessons.map(function (l) { return l.type; }));
     var langs = uniq(T.lessons.map(function (l) { return l.lang; }));
     var topics = [];
@@ -100,7 +102,7 @@
       h += '<label>Предмет<select name="subject"><option value="">Все</option>' + T.subjects.map(function (s) { return opt(s.id, s.title, p.subject); }).join('') + '</select></label>';
       h += '<label>Тема<select name="topic"' + (p.subject ? '' : ' disabled') + '><option value="">Все</option>' + topics.map(function (t) { return opt(t.id, t.title, p.topic); }).join('') + '</select></label>';
     }
-    h += '<label>Уровень<select name="level"><option value="">Любой</option>' + levels.map(function (x) { return opt(x, x, p.level); }).join('') + (hasNone ? opt(LVL_NONE, 'Без уровня', p.level) : '') + '</select></label>';
+    h += '<label>Уровень<select name="level"><option value="">Любой</option>' + levels.map(function (x) { return opt(x, x, p.level); }).join('') + (hasNone ? opt(LVL_NONE, 'Guides', p.level) : '') + '</select></label>';
     h += '<label>Тип<select name="type"><option value="">Все</option>' + types.map(function (x) { return opt(x, T.TYPE[x] || x, p.type); }).join('') + '</select></label>';
     h += '<label>Язык<select name="lang"><option value="">Все</option>' + langs.map(function (x) { return opt(x, T.LANG[x] || x, p.lang); }).join('') + '</select></label>';
     h += '<label>Статус<select name="status">' + opt('', 'Все', p.status) + opt('new', 'Новые', p.status) + opt('todo', 'Не пройдено', p.status) + opt('done', 'Пройдено', p.status) + opt('fav', 'Избранное', p.status) + '</select></label>';
@@ -160,15 +162,15 @@
         return '<a class="chip' + (tid === t.id ? ' on' : '') + '" href="#/subject/' + sid + '/' + t.id + '">' + esc(t.title) + ' <span class="n">' + n + '</span></a>';
       }).join('') + '</div>';
     var scope = all.filter(function (l) { return !tid || l.topic === tid; });
-    var lv = uniq(scope.map(function (l) { return l.level || LVL_NONE; })).sort(function (a, b) {
+    var lv = uniq(scope.map(lvlKey).filter(Boolean)).sort(function (a, b) {
       var ia = T.LEVELS.indexOf(a), ib = T.LEVELS.indexOf(b);
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
     });
     var base = '#/subject/' + sid + (tid ? '/' + tid : '');
     h += '<div class="chips" aria-label="Уровни"><a class="chip' + (!p.level ? ' on' : '') + '" href="' + base + '">Любой уровень</a>'
       + lv.map(function (x) {
-        var n = scope.filter(function (l) { return (l.level || LVL_NONE) === x; }).length;
-        return '<a class="chip' + (p.level === x ? ' on' : '') + '" href="' + base + '?level=' + x + '">' + (x === LVL_NONE ? 'Без уровня' : x) + ' <span class="n">' + n + '</span></a>';
+        var n = scope.filter(function (l) { return lvlKey(l) === x; }).length;
+        return '<a class="chip' + (p.level === x ? ' on' : '') + '" href="' + base + '?level=' + x + '">' + (x === LVL_NONE ? 'Guides' : x) + ' <span class="n">' + n + '</span></a>';
       }).join('') + '</div>';
     if (!r.list.length) h += empty('Здесь пока пусто', 'В этом разделе нет материалов выбранного уровня.');
     else if (tid) h += grid(r.list);
