@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Na zmianie: muszę, mogę, chcę</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{--paper:#F7F3EA;--card:#FFFDF8;--navy:#1A2744;--red:#B5263C;--line:#DDD5C3;--soft:#6B6A68;--ok:#2F6B45;--okbg:#E3EFE5;--nobg:#F7E0E3;--warn:#8A5A00;--warnbg:#FBEDC8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3rem)}h2{font-size:1.6rem}h3{font-size:1.12rem;margin:26px 0 8px}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar>div{max-width:880px;margin:0 auto;padding:8px 20px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav a{font:600 .74rem 'JetBrains Mono',monospace;color:var(--soft);text-decoration:none;padding:6px 9px;border-radius:99px;white-space:nowrap}
+nav a.on{background:var(--navy);color:#fff}
+.lang{display:flex;gap:2px}
+button{font:500 .9rem Inter,system-ui,sans-serif;color:var(--navy);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--navy)}
+.lang button{font:600 .72rem 'JetBrains Mono',monospace;padding:5px 9px}
+.lang button.on,button.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+header{padding:40px 0 10px}
+.stamp{display:inline-block;font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border:2px solid var(--red);padding:4px 10px;border-radius:6px;transform:rotate(-2deg);margin-bottom:14px}
+section{margin-top:48px;padding-top:24px;border-top:2px solid var(--navy)}
+.tr{display:block;color:var(--soft);font-size:.86rem;font-weight:400}
+.tr span{display:none;font:inherit}
+body.uk .tr .u,body.both .tr .u,body.ru .tr .r,body.both .tr .r{display:inline}
+body.both .tr .u:after{content:" · "}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.flip{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:500 1.15rem Fraunces,serif;padding:10px}
+.flip small{display:none;font:400 .82rem Inter,sans-serif;margin-top:6px;color:var(--red)}
+.flip.open small{display:block}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:10px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{font:600 .74rem 'JetBrains Mono',monospace;background:#EFE9DA}
+b.e{color:var(--red)}
+.note{border-left:4px solid var(--red);background:var(--card);padding:10px 14px;margin:14px 0}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.item input{font:600 1rem 'JetBrains Mono',monospace;color:var(--navy);border:0;border-bottom:2px solid var(--navy);background:transparent;width:13ch;max-width:100%;margin:0 4px;padding:2px}
+.item.long input{width:100%;margin:6px 0 0}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opts button.sel{background:var(--navy);color:#fff}
+.ok{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important}
+.no{background:var(--nobg)!important;border-color:var(--red)!important;color:var(--red)!important}
+.warn{background:var(--warnbg)!important;border-color:var(--warn)!important;color:var(--warn)!important}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.score{font:600 .86rem 'JetBrains Mono',monospace}
+.chars{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:none;gap:3px;background:var(--navy);padding:6px;border-radius:12px;z-index:9;max-width:96vw;overflow-x:auto}
+.chars.show{display:flex}.chars button{padding:5px 10px;font-size:1rem}
+.timer{display:inline-flex;gap:8px;align-items:center;margin:8px 0}
+.timer output{font:600 1.3rem 'JetBrains Mono',monospace;min-width:4ch}
+details{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 3px;padding:16px 20px;font-size:1.05rem}
+.hw{border-top:5px solid;background:var(--card);border-radius:10px;padding:12px 16px;margin:12px 0}
+@media print{.bar,.chars,.tools,.timer{display:none!important}}
+</style>
+</head>
+<body class="both">
+<div class="bar"><div>
+  <nav id="nav"></nav>
+  <div class="lang" id="lang"><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="both" class="on">UA·RU</button><button data-l="off">PL</button></div>
+</div></div>
+<div class="wrap">
+<header>
+  <span class="stamp">Kuchnia · zmiana wieczorna</span>
+  <h1>Na zmianie:<br>muszę, mogę, chcę</h1>
+  <p>Po tej lekcji mówisz, co robisz w pracy, prosisz o pomoc i rozumiesz polecenia szefa. Nawet te wykrzyczane.
+  <span class="tr"><span class="u">Після уроку ти кажеш, що робиш на роботі, просиш про допомогу й розумієш команди шефа.</span><span class="r">После урока ты говоришь, что делаешь на работе, просишь о помощи и понимаешь команды шефа.</span></span></p>
+</header>
+
+<section id="s0" data-n="Rozgrzewka">
+  <h2>0. Rozgrzewka</h2>
+  <p>Przeczytaj na głos. Potem kliknij i sprawdź.<span class="tr"><span class="u">Прочитай вголос. Потім натисни й перевір.</span><span class="r">Прочитай вслух. Потом нажми и проверь.</span></span></p>
+  <div class="timer" data-s="60"></div>
+  <div class="cards" id="warm"></div>
+  <h3>Nowe słowa</h3>
+  <div class="cards" id="voc"></div>
+</section>
+
+<section id="s1" data-n="Czasowniki">
+  <h2>1. Co robisz w pracy?</h2>
+  <p>Trzy wzory. Znajdź końcówkę, reszta idzie sama.<span class="tr"><span class="u">Три моделі. Знайди закінчення, далі піде саме.</span><span class="r">Три модели. Найди окончание, дальше пойдёт само.</span></span></p>
+  <div class="tbl"><table>
+    <tr><th></th><th>sprzątać (-am, -asz)</th><th>robić (-ę, -isz)</th><th>gotować (-uję, -ujesz)</th></tr>
+    <tr><td>ja</td><td>sprząt<b class="e">am</b></td><td>rob<b class="e">ię</b></td><td>got<b class="e">uję</b></td></tr>
+    <tr><td>ty</td><td>sprząt<b class="e">asz</b></td><td>rob<b class="e">isz</b></td><td>got<b class="e">ujesz</b></td></tr>
+    <tr><td>on / ona</td><td>sprząt<b class="e">a</b></td><td>rob<b class="e">i</b></td><td>got<b class="e">uje</b></td></tr>
+    <tr><td>my</td><td>sprząt<b class="e">amy</b></td><td>rob<b class="e">imy</b></td><td>got<b class="e">ujemy</b></td></tr>
+    <tr><td>wy</td><td>sprząt<b class="e">acie</b></td><td>rob<b class="e">icie</b></td><td>got<b class="e">ujecie</b></td></tr>
+    <tr><td>oni / one</td><td>sprząt<b class="e">ają</b></td><td>rob<b class="e">ią</b></td><td>got<b class="e">ują</b></td></tr>
+  </table></div>
+  <div class="note">Do zapamiętania: <b>brać</b> → biorę, bierzesz, bierze, bierzemy, bierzecie, biorą · <b>myć</b> → myję, myjesz · <b>smażyć</b> → smażę, smażysz · <b>kroić</b> → kroję, kroisz · <b>mieć</b> → mam, masz, mają</div>
+  <h3>Ćwiczenie 1. Wpisz formę czasownika</h3>
+  <div class="ex" id="e1"></div>
+</section>
+
+<section id="s2" data-n="Modalne">
+  <h2>2. Muszę, mogę, chcę</h2>
+  <p>Po tych słowach stoi bezokolicznik: <b>muszę umyć</b>, <b>mogę pomóc</b>, <b>chcę zjeść</b>.<span class="tr"><span class="u">Після них стоїть інфінітив.</span><span class="r">После них стоит инфинитив.</span></span></p>
+  <div class="tbl"><table>
+    <tr><th></th><th>musieć</th><th>móc</th><th>chcieć</th></tr>
+    <tr><td>ja</td><td>muszę</td><td>mogę</td><td>chcę</td></tr>
+    <tr><td>ty</td><td>musisz</td><td>możesz</td><td>chcesz</td></tr>
+    <tr><td>on / ona</td><td>musi</td><td>może</td><td>chce</td></tr>
+    <tr><td>my</td><td>musimy</td><td>możemy</td><td>chcemy</td></tr>
+    <tr><td>wy</td><td>musicie</td><td>możecie</td><td>chcecie</td></tr>
+    <tr><td>oni / one</td><td>muszą</td><td>mogą</td><td>chcą</td></tr>
+  </table></div>
+  <div class="note"><b>trzeba</b> umyć = треба помити · <b>można</b> wejść? = можно войти? Bez osoby, bez odmiany. Prezent od polskiej gramatyki, rzadkość.</div>
+  <h3>Ćwiczenie 2. Wybierz</h3>
+  <div class="ex" id="e2"></div>
+  <p><b>Powiedz:</b> trzy rzeczy, które musisz zrobić w pracy, i jedną, której chcesz.<span class="tr"><span class="u">Три речі, які мусиш зробити, і одну, якої хочеш.</span><span class="r">Три вещи, которые должен сделать, и одну, которую хочешь.</span></span></p>
+  <div class="timer" data-s="60"></div>
+</section>
+
+<section id="s3" data-n="Biernik">
+  <h2>3. Biernik: kroję co? widzę kogo?</h2>
+  <div class="tbl"><table>
+    <tr><th>rodzaj</th><th>rzeczownik</th><th>przymiotnik</th><th>przykład</th></tr>
+    <tr><td>żeński</td><td>-a → <b class="e">-ę</b></td><td>-a → <b class="e">-ą</b></td><td>czyst<b class="e">ą</b> szklank<b class="e">ę</b></td></tr>
+    <tr><td>męski: ludzie i zwierzęta</td><td><b class="e">+a</b></td><td><b class="e">-ego</b></td><td>now<b class="e">ego</b> kelner<b class="e">a</b>, kurczak<b class="e">a</b></td></tr>
+    <tr><td>męski: rzeczy</td><td>bez zmian</td><td>bez zmian</td><td>duży nóż</td></tr>
+    <tr><td>nijaki</td><td>bez zmian</td><td>bez zmian</td><td>świeże mięso</td></tr>
+  </table></div>
+  <div class="note">Tak, <b>kurczak</b> na patelni gramatycznie nadal jest żywy. Nie nasza decyzja.<br>Na później: po „nie” jest inny przypadek (mam nóż → nie mam noża).</div>
+  <h3>Ćwiczenie 3. Wpisz w bierniku</h3>
+  <div class="ex" id="e3"></div>
+</section>
+
+<section id="s4" data-n="Polecenia">
+  <h2>4. Polecenia: rób!</h2>
+  <div class="tbl"><table>
+    <tr><th>polecenie</th><th>znaczenie</th><th>polecenie</th><th>znaczenie</th></tr>
+    <tr><td>umyj</td><td>помий</td><td>posprzątaj</td><td>прибери / убери</td></tr>
+    <tr><td>pokrój</td><td>наріж / нарежь</td><td>wyrzuć</td><td>викинь / выбрось</td></tr>
+    <tr><td>podaj</td><td>подай</td><td>zamknij</td><td>зачини / закрой</td></tr>
+    <tr><td>weź</td><td>візьми / возьми</td><td>otwórz</td><td>відчини / открой</td></tr>
+    <tr><td>usmaż</td><td>посмаж / пожарь</td><td>poczekaj</td><td>зачекай / подожди</td></tr>
+    <tr><td>posól</td><td>посоли</td><td>uważaj!</td><td>обережно / осторожно</td></tr>
+  </table></div>
+  <p>Do kilku osób dodaj <b>-cie</b>: umyj<b class="e">cie</b>, weź<b class="e">cie</b>.</p>
+  <h3>Ćwiczenie 4. Co powie szef?</h3>
+  <div class="ex" id="e4"></div>
+  <h3>Ćwiczenie 5. Przetłumacz na polski</h3>
+  <p><span class="tr"><span class="u">Перевірка приймає не всі правильні варіанти: спірне перевіряє вчитель.</span><span class="r">Проверка принимает не все правильные варианты: спорное проверяет учитель.</span></span></p>
+  <div class="ex" id="e5"></div>
+</section>
+
+<section id="s5" data-n="Mówienie">
+  <h2>5. Zmiana trwa</h2>
+  <p>Jedna osoba jest szefem, druga pracownikiem. Potem zamiana. Kliknij kartę, żeby zobaczyć pomoc.<span class="tr"><span class="u">Один шеф, другий працівник. Потім міняєтесь.</span><span class="r">Один шеф, другой работник. Потом меняетесь.</span></span></p>
+  <div class="timer" data-s="90"></div>
+  <div class="cards" id="role"></div>
+</section>
+
+<section id="s6" data-n="Final Boss">
+  <h2>6. Final Boss: wiadomość od szefa</h2>
+  <p>Przeczytaj na głos, bez tłumacza.<span class="tr"><span class="u">Прочитай вголос, без перекладача.</span><span class="r">Прочитай вслух, без переводчика.</span></span></p>
+  <div class="timer" data-s="120"></div>
+  <div class="msg">Cześć! Dzisiaj mamy dużo gości, więc musisz być w pracy o piętnastej. Najpierw umyj ręce i weź czysty fartuch. Potem pokrój cebulę i pomidory. Kurczaka usmaży Marek, ale ty musisz przygotować sos. O osiemnastej możesz zrobić przerwę. Na koniec zmiany nie zapomnij wyrzucić śmieci! Dzięki, Tomek</div>
+  <p class="tr"><span class="u">o piętnastej = о 15:00 · o osiemnastej = о 18:00 · fartuch = фартух · nie zapomnij = не забудь</span><span class="r">o piętnastej = в 15:00 · o osiemnastej = в 18:00 · fartuch = фартук · nie zapomnij = не забудь</span></p>
+  <div class="ex" id="e6"></div>
+  <p><b>Ostatni cios:</b> odpowiedz szefowi głosem. Trzy zdania: o której będziesz, co zrobisz najpierw, o co chcesz zapytać. Zacznij od: <i>Cześć, Tomek! Będę o…</i></p>
+</section>
+
+<section id="s7" data-n="Praca domowa">
+  <h2>7. Praca domowa</h2>
+  <div class="hw" style="border-color:#2F6B45"><b>🟢 Łatwy.</b> Nagraj 10 poleceń z części 4, jak prawdziwy szef.<span class="tr"><span class="u">Запиши голосове з 10 командами.</span><span class="r">Запиши голосовое с 10 командами.</span></span></div>
+  <div class="hw" style="border-color:#C99700"><b>🟡 Średni.</b> Napisz 8 zdań o swojej zmianie: 3 × <i>muszę</i>, 2 × <i>mogę</i>, 3 z biernikiem.<span class="tr"><span class="u">8 речень про свою зміну.</span><span class="r">8 предложений о своей смене.</span></span></div>
+  <div class="hw" style="border-color:#B5263C"><b>🔴 Trudny.</b> Napisz do szefa: nie możesz pracować w sobotę, chcesz zamienić zmianę na niedzielę (6–8 zdań).<span class="tr"><span class="u">Напиши шефу: не можеш у суботу, хочеш помінятися на неділю. Підказка: Czy mogę zamienić zmianę?</span><span class="r">Напиши шефу: не можешь в субботу, хочешь поменяться на воскресенье. Подсказка: Czy mogę zamienić zmianę?</span></span></div>
+</section>
+
+<section id="s8" data-n="Klucz">
+  <h2>8. Klucz odpowiedzi</h2>
+  <details><summary>Pokaż klucz</summary><div id="key"></div></details>
+</section>
+</div>
+<div class="chars" id="chars"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
+const tr=(u,r)=>`<span class="tr"><span class="u">${u}</span><span class="r">${r}</span></span>`;
+
+function cards(id,list){list.forEach(([f,b])=>{const c=el('button','flip',`${f}<small>${b}</small>`);c.onclick=()=>c.classList.toggle('open');$(id).append(c)})}
+cards('#warm',[['chleb','хліб · хлеб'],['masło','масло (вершкове · сливочное)'],['szynka','шинка · ветчина'],['czosnek','часник · чеснок'],['ogórek','огірок · огурец'],['łyżka','ложка'],['szklanka','склянка · стакан'],['dziękuję','дякую · спасибо'],['przepraszam','перепрошую · извините'],['chrząszcz','жук (просто щоб не розслаблявся)']]);
+cards('#voc',[['zmiana','зміна · смена'],['naczynia','посуд · посуда'],['zamówienie','замовлення · заказ'],['przerwa','перерва · перерыв'],['śmieci','сміття · мусор'],['ręce','руки'],['brudny','брудний · грязный'],['czysty','чистий · чистый'],['gorący','гарячий · горячий'],['ślisko','слизько · скользко'],['zmywać','мити посуд · мыть посуду'],['wołać','кликати · звать']]);
+cards('#role',[
+ ['Brudne naczynia','Trzeba pozmywać. Możesz…?'],
+ ['Nie masz noża','Przepraszam, gdzie jest nóż? Mogę wziąć ten?'],
+ ['Chcesz przerwę','Czy mogę zrobić przerwę? Muszę coś zjeść.'],
+ ['Dużo zamówień','Pokrój…! Usmaż…! Szybko!'],
+ ['Mokra podłoga','Uważaj, ślisko! Posprzątaj, proszę.'],
+ ['Nie rozumiesz','Przepraszam, nie rozumiem. Może pan powtórzyć?']]);
+
+const norm=s=>s.toLowerCase().replace(/[.,!?;:—–-]/g,' ').replace(/\s+/g,' ').trim();
+const bare=s=>norm(s).replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const key=[];
+
+function typed(id,title,items,long){
+  const box=$(id), rows=[];
+  items.forEach(([q,a],i)=>{
+    const ans=a.split('|');
+    const d=el('div','item'+(long?' long':''));
+    const inp='<input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="odpowiedź">';
+    d.innerHTML=`${i+1}. `+(long?q+inp:q.replace('___',inp));
+    box.append(d);rows.push([$('input',d),ans]);
+  });
+  const t=el('div','tools','<button class="main">Sprawdź</button><button>Od nowa</button><span class="score"></span>');box.append(t);
+  const [chk,rst]=$$('button',t), sc=$('.score',t);
+  chk.onclick=()=>{let n=0,w=0;rows.forEach(([i,a])=>{i.classList.remove('ok','no','warn');
+    const strip=v=>long?v.replace(/^(ja|my|oni|one) /,''):v;
+    if(a.some(x=>strip(norm(x))===strip(norm(i.value)))){i.classList.add('ok');n++}
+    else if(a.some(x=>strip(bare(x))===strip(bare(i.value)))){i.classList.add('warn');w++}
+    else i.classList.add('no')});
+    sc.textContent=`${n}/${rows.length}`+(w?` · żółte: popraw polskie litery (${w})`:'')};
+  rst.onclick=()=>{rows.forEach(([i])=>{i.value='';i.className=''});sc.textContent=''};
+  key.push([title,items.map(x=>x[1].split('|')[0])]);
+}
+function choice(id,title,items){
+  const box=$(id), rows=[];
+  items.forEach(([q,opts,right],i)=>{
+    const d=el('div','item',`${i+1}. ${q}`), o=el('div','opts');
+    const shift=i%opts.length, order=opts.map((_,k)=>opts[(k+shift)%opts.length]);
+    order.forEach(v=>{const b=el('button','',v);b.onclick=()=>{$$('button',o).forEach(x=>x.className='');b.className='sel'};o.append(b)});
+    d.append(o);box.append(d);rows.push([o,opts[right]]);
+  });
+  const t=el('div','tools','<button class="main">Sprawdź</button><button>Od nowa</button><span class="score"></span>');box.append(t);
+  const [chk,rst]=$$('button',t), sc=$('.score',t);
+  chk.onclick=()=>{let n=0;rows.forEach(([o,a])=>{const s=$('.sel,.ok,.no',o);if(!s)return;const good=s.textContent===a;s.className=good?'ok':'no';if(good)n++});sc.textContent=`${n}/${rows.length}`};
+  rst.onclick=()=>{rows.forEach(([o])=>$$('button',o).forEach(x=>x.className=''));sc.textContent=''};
+  key.push([title,items.map(x=>x[1][x[2]])]);
+}
+
+typed('#e1','Ćwiczenie 1',[
+ ['Ja ___ kuchnię. <i>(sprzątać)</i>','sprzątam'],['Ty ___ cebulę. <i>(kroić)</i>','kroisz'],['On ___ mięso. <i>(smażyć)</i>','smaży'],
+ ['My ___ naczynia. <i>(zmywać)</i>','zmywamy'],['Ja ___ w restauracji. <i>(pracować)</i>','pracuję'],['Oni ___ na zamówienie. <i>(czekać)</i>','czekają'],
+ ['Ty ___ duży nóż. <i>(brać)</i>','bierzesz'],['Ja ___ ręce. <i>(myć)</i>','myję'],['Wy ___ bar o dziesiątej. <i>(otwierać)</i>','otwieracie'],
+ ['Ona ___ zupę. <i>(gotować)</i>','gotuje'],['Ja ___ sos. <i>(robić)</i>','robię'],['Oni ___ przerwę. <i>(mieć)</i>','mają']]);
+choice('#e2','Ćwiczenie 2',[
+ ['Przed pracą ja ___ umyć ręce.',['muszę','musisz','musi'],0],['Czy ty ___ mi pomóc?',['mogę','możesz','może'],1],['Szef ___ kawę.',['chcesz','chcą','chce'],2],
+ ['My ___ posprzątać stół.',['musimy','muszą','musicie'],0],['Czy ja ___ iść na przerwę?',['możesz','mogę','mogą'],1],['Oni nie ___ dzisiaj pracować.',['może','możemy','mogą'],2],
+ ['Czy wy ___ coś do picia?',['chcecie','chcemy','chcesz'],0],['Kucharz ___ pokroić warzywa.',['muszę','musi','muszą'],1],['Ja ___ mówić po polsku.',['chce','chcesz','chcę'],2],
+ ['Ty ___ uważać, zupa jest gorąca!',['musisz','musi','muszę'],0]]);
+typed('#e3','Ćwiczenie 3',[
+ ['Kroję ___. <i>(cebula)</i>','cebulę'],['Myję ___. <i>(talerz)</i>','talerz'],['Wołam ___. <i>(szef)</i>','szefa'],['Gotuję ___. <i>(zupa)</i>','zupę'],
+ ['Mam ___. <i>(przerwa)</i>','przerwę'],['Smażę ___. <i>(kurczak)</i>','kurczaka'],['Biorę ___. <i>(nóż)</i>','nóż'],['Kroję ___. <i>(mięso)</i>','mięso'],
+ ['Znam ___. <i>(nowy kelner)</i>','nowego kelnera'],['Myję ___. <i>(brudna szklanka)</i>','brudną szklankę'],['Robię ___. <i>(ostry sos)</i>','ostry sos'],['Lubię ___. <i>(moja praca)</i>','moją pracę']]);
+choice('#e4','Ćwiczenie 4',[
+ ['Nóż jest brudny.',['Umyj nóż!','Pokrój nóż!','Posól nóż!'],0],['Na podłodze jest woda.',['Usmaż to!','Uważaj, ślisko!','Posól zupę!'],1],['Potrzebujesz soli.',['Wyrzuć sól!','Umyj sól!','Podaj sól!'],2],
+ ['Cebula jest cała, a ma być w kawałkach.',['Pokrój cebulę!','Zamknij cebulę!','Poczekaj na cebulę!'],0],['Z okna jest bardzo zimno.',['Otwórz okno!','Zamknij okno!','Weź okno!'],1],['Mięso jest surowe.',['Posprzątaj mięso!','Wyrzuć mięso!','Usmaż mięso!'],2],
+ ['Zupa nie ma smaku.',['Posól zupę!','Pokrój zupę!','Zamknij zupę!'],0],['Stół jest brudny.',['Usmaż stół!','Posprzątaj stół!','Podaj stół!'],1],['Kosz jest pełny.',['Posól śmieci!','Otwórz śmieci!','Wyrzuć śmieci!'],2],
+ ['Danie jest duże, a talerz mały.',['Weź duży talerz!','Umyj mały talerz!','Pokrój talerz!'],0]]);
+typed('#e5','Ćwiczenie 5',[
+ [tr('Я мушу помити посуд.','Я должен помыть посуду.'),'muszę umyć naczynia|muszę pozmywać naczynia|muszę pozmywać'],
+ [tr('Можеш мені допомогти?','Можешь мне помочь?'),'możesz mi pomóc?|czy możesz mi pomóc?'],
+ [tr('Я хочу зробити перерву.','Я хочу сделать перерыв.'),'chcę zrobić przerwę|chcę mieć przerwę'],
+ [tr('Ми ріжемо цибулю і помідори.','Мы режем лук и помидоры.'),'kroimy cebulę i pomidory'],
+ [tr('Подай, будь ласка, ніж.','Подай, пожалуйста, нож.'),'podaj proszę nóż|podaj nóż proszę|proszę podaj nóż'],
+ [tr('Я кличу шефа.','Я зову шефа.'),'wołam szefa'],
+ [tr('Вони мусять прибрати кухню.','Они должны убрать кухню.'),'muszą posprzątać kuchnię'],
+ [tr('Обережно, суп гарячий!','Осторожно, суп горячий!'),'uważaj, zupa jest gorąca|uwaga, zupa jest gorąca|uważaj, gorąca zupa|uwaga, gorąca zupa']],true);
+choice('#e6','Final Boss',[
+ ['O której musisz być w pracy?',['o 15:00','o 18:00','o 5:00'],0],['Dlaczego?',['Tomek jest chory','Jest dużo gości','Kuchnia jest brudna'],1],['Co robisz najpierw?',['Kroję cebulę','Robię sos','Myję ręce'],2],
+ ['Co musisz pokroić?',['cebulę i pomidory','kurczaka','chleb'],0],['Kto usmaży kurczaka?',['Tomek','Marek','ty'],1],['Co musisz przygotować?',['zupę','kurczaka','sos'],2],
+ ['Kiedy możesz zrobić przerwę?',['o 18:00','o 15:00','na koniec zmiany'],0],['O czym nie możesz zapomnieć?',['o fartuchu w domu','o śmieciach','o kawie dla Marka'],1]]);
+
+key.forEach(([t,a])=>$('#key').append(el('div','',`<h3>${t}</h3><ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`)));
+
+$$('.timer').forEach(t=>{const s=+t.dataset.s;let left=s,h=null;
+  t.innerHTML='<output></output><button>Start</button><button>Reset</button>';
+  const o=$('output',t),[go,rs]=$$('button',t);
+  const show=()=>o.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+  const stop=()=>{clearInterval(h);h=null;go.textContent='Start'};
+  go.onclick=()=>{if(h)return stop();if(!left)left=s;go.textContent='Pauza';show();h=setInterval(()=>{left--;show();if(!left)stop()},1000)};
+  rs.onclick=()=>{stop();left=s;show()};show()});
+
+$$('#lang button').forEach(b=>b.onclick=()=>{document.body.className=b.dataset.l;$$('#lang button').forEach(x=>x.classList.toggle('on',x===b))});
+
+let active=null;
+'ą ć ę ł ń ó ś ź ż'.split(' ').forEach(c=>{const b=el('button','',c);b.onpointerdown=e=>{e.preventDefault();if(active){active.setRangeText(c,active.selectionStart,active.selectionEnd,'end')}};$('#chars').append(b)});
+document.addEventListener('focusin',e=>{const i=e.target.tagName==='INPUT';if(i)active=e.target;$('#chars').classList.toggle('show',i)});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(document.activeElement.tagName!=='INPUT')$('#chars').classList.remove('show')},100));
+
+const secs=$$('section');
+secs.forEach(s=>{const a=el('a','',s.dataset.n);a.href='#'+s.id;a.onclick=e=>{e.preventDefault();s.scrollIntoView()};$('#nav').append(a)});
+const mark=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<150)k=i});$$('#nav a').forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',mark,{passive:true});mark();
+</script>
+</body>
+</html>

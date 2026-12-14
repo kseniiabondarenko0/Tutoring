@@ -1,0 +1,13 @@
+{
+  "title": "Na zmianie: muszę, mogę, chcę",
+  "description": "Польский для работы на кухне: глаголы настоящего времени, muszę / mogę / chcę, винительный падеж и повелительные команды.",
+  "type": "lesson",
+  "level": "A1",
+  "levelLabel": "A1+",
+  "lang": "pl",
+  "exercises": true,
+  "added": "2026-12-14",
+  "tags": ["czasownik", "biernik", "tryb rozkazujący", "gastronomia", "praca"],
+  "order": 20,
+  "entry": "index.html"
+}
