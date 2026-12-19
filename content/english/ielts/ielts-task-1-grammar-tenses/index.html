@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Grammar for Task 1: Tenses and Data Language</title>
+<meta name="claude:search" content="An interactive C1 IELTS Writing Task 1 grammar lesson: choosing tenses for past data, processes and forecasts, number and proportion agreement, prepositions with data, error correction, a timed Final Boss and homework. Editorial paper style with a blue accent.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf7f1;--card:#fff;--ink:#1d2433;--mute:#667;--accent:#1f4e8c;--line:#e4ddcf;--ok:#1d7a46;--no:#b5263c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+nav{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px 14px;z-index:5}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mute);font:13px 'JetBrains Mono',monospace;padding:4px 10px;border-radius:20px}nav a.on{background:var(--accent);color:#fff}
+main{max-width:840px;margin:auto;padding:0 18px 80px}h1,h2{font-family:Fraunces,serif;line-height:1.2}h1{font-size:40px;margin:36px 0 6px}h2{margin:52px 0 8px;scroll-margin-top:60px}
+.stamp{display:inline-block;border:2px solid var(--accent);color:var(--accent);font:13px 'JetBrains Mono',monospace;padding:3px 10px;transform:rotate(-2deg)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+button,.btn{font:600 15px Inter,sans-serif;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.sel{background:var(--accent);color:#fff}button.ok{background:var(--ok);border-color:var(--ok);color:#fff}button.no{background:var(--no);border-color:var(--no);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.flip{min-height:160px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--ink);font-weight:400}
+.flip .b,.flip.f .a{display:none}.flip.f .b{display:block}.flip .a{font:700 20px Fraunces,serif}
+input.g{width:130px;font:inherit;border:0;border-bottom:2px solid var(--accent);background:transparent;text-align:center}
+input.g.ok{color:var(--ok);border-color:var(--ok)}input.g.no{color:var(--no);border-color:var(--no)}
+textarea{width:100%;min-height:220px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;background:var(--card)}th,td{border:1px solid var(--line);padding:8px 12px;text-align:center}th{background:#eef2f8;font-family:'JetBrains Mono',monospace;font-size:14px}td:first-child{text-align:left;font-weight:600}
+.timer{font:22px 'JetBrains Mono',monospace;margin-right:10px}.score{font-weight:600;margin-left:12px}li{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.tick{font:14px 'JetBrains Mono',monospace;display:inline-block;margin-right:14px}.tick.ok{color:var(--ok)}.tick.no{color:var(--mute)}
+</style></head><body>
+<nav><a href="#warm">Warm-up</a><a href="#map">Tense map</a><a href="#a">Choose</a><a href="#b">Brackets</a><a href="#c">Number</a><a href="#d">Prepositions</a><a href="#e">Fix it</a><a href="#speak">Speak</a><a href="#boss">Final Boss</a><a href="#hw">Homework</a><a href="#key">Key</a></nav>
+<main>
+<span class="stamp">IELTS TASK 1 · C1 · 60 MIN</span>
+<h1>Grammar for Task 1: Tenses and Data Language</h1>
+<p>A perfect overview with the wrong tense still loses marks. Today we fix the small words that hold the numbers together.</p>
+
+<h2 id="warm">1 · Warm-up: spot the mistake</h2>
+<p>Each sentence describes a graph about a town. There is one grammar mistake in each. Find it, say the correction aloud, then open the answer.</p>
+<ol id="listW"></ol>
+
+<h2 id="map">2 · The tense map</h2>
+<p>Read the clue on the front. Guess the tense, then flip. Look at the trap on the back.</p>
+<div class="grid" id="cards"></div>
+<p><button id="reset">Reset cards</button></p>
+<div class="box"><b>One-line rule:</b> look at the time words first. A finished year means a past tense. No time and a picture of a place or a process means present. A year in the future means a forecast.</div>
+
+<h2 id="a">3 · Choose the tense</h2><ol id="listA"></ol><button id="chkA">Check</button><span class="score" id="scA"></span>
+
+<h2 id="b">4 · Open the brackets</h2><p>Write the correct form. Passive forms need <i>is / are / was / were</i>. For item 7 use a forecast phrase.</p><ol id="listB"></ol><button id="chkB">Check</button><span class="score" id="scB"></span>
+
+<h2 id="c">5 · Number and proportion</h2><p>Which word makes the verb agree?</p><ol id="listC"></ol><button id="chkC">Check</button><span class="score" id="scC"></span>
+
+<h2 id="d">6 · Prepositions with data</h2><p>One word in each gap.</p><ol id="listD"></ol><button id="chkD">Check</button><span class="score" id="scD"></span>
+
+<h2 id="e">7 · Fix the paragraph</h2>
+<p>These sentences come from a typical weak Task 1 answer. Rewrite each one correctly, aloud or in your notebook. Then open the model. Other correct versions are welcome.</p><div id="listE"></div>
+
+<h2 id="speak">8 · Say it in two ways</h2>
+<p>Speak for 45 seconds. For each card, describe the data twice: once with a past tense, once with a different structure from the list.</p>
+<div class="box"><span class="timer" id="t1">0:45</span><button data-t="t1" data-s="45">Start timer</button></div><div class="grid" id="cardsS"></div>
+
+<h2 id="boss">9 · Final Boss</h2>
+<div class="box"><b>The table shows how residents of Eastbury travelled to work (% of commuters).</b>
+<table><tr><th>Mode</th><th>2000</th><th>2010</th><th>2020</th><th>2030 (forecast)</th></tr>
+<tr><td>Car</td><td>62</td><td>58</td><td>49</td><td>38</td></tr>
+<tr><td>Bus</td><td>20</td><td>17</td><td>15</td><td>14</td></tr>
+<tr><td>Bicycle</td><td>4</td><td>9</td><td>18</td><td>26</td></tr>
+<tr><td>Train</td><td>14</td><td>16</td><td>18</td><td>22</td></tr></table>
+<p>Write an introduction, an overview and one body paragraph (about 150 words). Use a past tense, a forecast structure and <i>the number of / the proportion of / the share of</i> at least once. No personal opinions.</p></div>
+<p><span class="timer" id="t2">10:00</span><button data-t="t2" data-s="600">Start timer</button></p>
+<textarea id="essay" placeholder="Write here"></textarea>
+<div class="box" id="stats">Words: 0</div>
+<p><small>The ticks are a rough hint only. They look for key words, not for correct grammar. Check the text together.</small></p>
+<details class="box"><summary>Model answer (open after writing)</summary><p>The table shows how residents of Eastbury travelled to work in 2000, 2010 and 2020, together with forecasts for 2030.</p><p>Overall, the car remained the most popular way to commute throughout the period, although its share fell steadily, while cycling became far more common. This trend is expected to continue.</p><p>In 2000, 62% of commuters drove, compared with only 4% who cycled. Over the next two decades, the proportion of drivers fell to 49%, whereas the share of cyclists more than quadrupled to 18%. By 2030, cars are projected to account for 38% of journeys and bicycles for 26%.</p></details>
+
+<h2 id="hw">10 · Homework: choose one</h2>
+<div class="box"><b>Easy (15 min).</b> Write 10 sentences about the Eastbury table, one for each tense on the map. Underline the time word that decides the tense.</div>
+<div class="box"><b>Medium (25 min).</b> Take your Glasgow Task 1. Underline every verb. Mark each one as correct, wrong tense or wrong agreement. Rewrite the paragraph with all errors fixed and delete every opinion.</div>
+<div class="box"><b>Challenge (40 min).</b> Find a new line graph with a forecast on the British Council or Test English website. Write the full Task 1 answer (at least 170 words) in 20 minutes, then correct it with a different colour pen.</div>
+
+<h2 id="key">Answer key</h2><details class="box"><summary>Show answers</summary><div id="keyBody"></div></details>
+</main>
+<script>
+const WU=[["In 2005, the number of cars has risen to 2 million.","has risen → rose. A finished year needs Past Simple."],["The number of visitors were highest in July.","were → was. The subject is the number, which is singular."],["The proportion of women in the workforce increase by 10% between 1990 and 2000.","increase → increased. A past period needs a past verb, and the verb needs its ending."]];
+const T=[["in 2010 · between 1990 and 2000","<b>Past Simple</b><br><i>Sales rose between 1990 and 2000.</i><br><small>Trap: never Present Perfect with a finished year.</small>"],["no dates · a map · a process","<b>Present Simple</b><br><i>The water is filtered, then stored in tanks.</i><br><small>Trap: you describe a picture or a system, not a story, so do not use past.</small>"],["since 2015 · over the last decade · so far","<b>Present Perfect</b><br><i>Prices have risen since 2015.</i><br><small>Trap: it needs a link to now. If the period ended, use Past Simple.</small>"],["by 2030 · forecast · projected","<b>will / is projected to / is expected to</b><br><i>Demand is projected to reach 5 million by 2030.</i><br><small>Trap: not will be rising. Use will rise or will have risen.</small>"],["one past point before another","<b>Past Perfect</b><br><i>By 2010, sales had already doubled.</i><br><small>Trap: rare in Task 1. Use it only when two past moments are compared.</small>"],["the chart itself","<b>Present Simple</b><br><i>The chart shows how energy use changed.</i><br><small>Trap: the chart exists now, but the data inside it is past.</small>"]];
+const A=[["In 2010, unemployment ___ 8%.",["reached","has reached","will reach"],0],["The chart ___ how energy use changed between 1990 and 2020.",["shows","will show","had shown"],0],["By 2030, the population ___ 12 million, according to forecasts.",["will reach","reached","has reached"],0],["Since 2015, the number of users ___ steadily.",["rose","has risen","will rise"],1],["The diagram shows how glass ___ recycled.",["is","was","has been"],0],["The map shows a town centre in 1950. In 1950, there ___ one supermarket.",["is","was","has been"],1],["Between 2000 and 2010, the figure ___ from 20% to 35%.",["grew","has grown","grows"],0],["The figure ___ stable at 15% since 2018.",["remained","has remained","will remain"],1],["Experts predict that demand ___ by 20% over the next decade.",["rose","will rise","has risen"],1],["Currently, 40% of households ___ a car.",["owned","own","will own"],1]];
+const B=[["In 1990, the population of the town (be) ___ 20,000.",["was"]],["The number of tourists (peak) ___ in August 2019.",["peaked"]],["Between 2010 and 2020, the proportion of cyclists (double) ___.",["doubled"]],["Since 2000, car ownership (rise) ___ steadily.",["has risen"]],["The process (begin) ___ when the raw material is collected.",["begins"]],["The water (filter) ___ and then stored in tanks.",["is filtered"]],["By 2040, renewable energy (account) ___ for half of production.",["will account","is expected to account","is projected to account","is forecast to account"]],["By 2015, prices (already, fall) ___ below the 2010 level.",["had already fallen","had fallen already"]],["The chart (show) ___ how people spend their free time.",["shows"]],["Sales (fluctuate) ___ throughout the period, but ended higher.",["fluctuated"]]];
+const C=[["The number of students ___ risen.",["has","have"],0],["A number of students ___ complained.",["has","have"],1],["The proportion of men ___ fallen.",["has","have"],0],["The percentage of households with a car ___ 70%.",["was","were"],0],["The figures for 2015 ___ higher than for 2010.",["was","were"],1],["___ people travelled by bus in 2020 than in 2010.",["Fewer","Less"],0],["The amount of energy used ___ doubled.",["has","have"],0],["Three quarters of the students ___ female.",["was","were"],1]];
+const D=[["Sales rose ___ 10% in 2019.",["by"]],["Unemployment fell from 9% ___ 6%.",["to"]],["The figure peaked ___ 45 million in 2012.",["at"]],["There was a slight rise ___ the number of visitors.",["in"]],["The price rose ___ £2 to £5.",["from"]],["Sales remained stable ___ 200 units.",["at"]],["The company accounts ___ 40% of the market.",["for"]],["Car use fluctuated ___ 2000 and 2010, then fell.",["between"]],["___ the end of the period, the figure was 30%.",["by"]],["The population will keep growing ___ 2040.",["until","till"]]];
+const E=[["In 2010, the number of residents has increased to 600,000.","In 2010, the number of residents rose to 600,000."],["The graph show the population of Glasgow between 1950 and 2020.","The graph shows the population of Glasgow between 1950 and 2020."],["A number of people living in the city was 600,000.","The number of people living in the city was 600,000."],["I think the number of cars is too high.","The number of cars is high compared with other cities. (Delete the opinion and use data.)"],["The figure remained stable at 20% since 2000.","The figure has remained stable at 20% since 2000."],["Between 1990 and 2000, the proportion of older people were rising.","Between 1990 and 2000, the proportion of older people rose. (Or: was rising.)"],["By 2030, the population will be rising to 700,000.","By 2030, the population will rise to 700,000. (Or: is expected to rise.)"],["The number of cars were highest in 2005, which is surprising.","The number of cars was highest in 2005. (Delete the opinion.)"]];
+const S=[["Sales: 2010 → 100 units, 2020 → 250 units","Past Simple, then Present Perfect with since"],["Cyclists: 4% in 2000 → 18% in 2020","Past Simple, then more than quadrupled"],["Car use: 62% in 2000 → 38% by 2030","Past Simple, then a forecast with is projected to"],["Rainfall peaked at 90 mm in July","Past Simple, then There was a peak of…"],["Process: collect → wash → melt → mould","Present Simple passive, then First, then Finally"],["Rent: £500 in 2015, now £800","Present Perfect, then Past Simple"]];
+const $=id=>document.getElementById(id),el=(t,h,c)=>{const e=document.createElement(t);if(h!==undefined)e.innerHTML=h;if(c)e.className=c;return e};
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+WU.forEach(q=>$('listW').append(el('li',`${q[0]}<details><summary>Answer</summary>${q[1]}</details>`)));
+T.forEach(w=>{const b=el('button',`<div class="a">${w[0]}</div><div class="b">${w[1]}</div>`,'flip');b.onclick=()=>b.classList.toggle('f');$('cards').append(b)});
+$('reset').onclick=()=>document.querySelectorAll('#cards .flip').forEach(e=>e.classList.remove('f'));
+function choice(list,data,chk,sc){data.forEach(q=>{const li=el('li',q[0]+'<br>');q[1].forEach(o=>{const b=el('button',o);b.type='button';b.onclick=()=>{li.querySelectorAll('button').forEach(x=>x.className='');b.className='sel'};li.append(b,' ')});$(list).append(li)});
+$(chk).onclick=()=>{let n=0;[...$(list).children].forEach((li,i)=>li.querySelectorAll('button').forEach((b,j)=>{if(b.classList.contains('sel')||b.classList.contains('ok')||b.classList.contains('no')){const r=j===data[i][2];b.className=r?'ok':'no';if(r)n++}}));$(sc).textContent=n+' / '+data.length}}
+function gaps(list,data,chk,sc){data.forEach(q=>$(list).append(el('li',q[0].replace('___','<input class="g" autocomplete="off" aria-label="answer">'))));
+$(chk).onclick=()=>{let n=0;document.querySelectorAll('#'+list+' input').forEach((x,i)=>{const r=data[i][1].includes(norm(x.value));x.className='g '+(r?'ok':'no');if(r)n++});$(sc).textContent=n+' / '+data.length}}
+choice('listA',A,'chkA','scA');gaps('listB',B,'chkB','scB');choice('listC',C,'chkC','scC');gaps('listD',D,'chkD','scD');
+E.forEach((q,i)=>$('listE').append(el('div',`<b>${i+1}.</b> ${q[0]}<details><summary>Model</summary>${q[1]}</details>`,'box')));
+S.forEach(q=>$('cardsS').append(el('div',`${q[0]}<br><small>Structures: <b>${q[1]}</b></small>`,'box')));
+const running={};document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const id=b.dataset.t;clearInterval(running[id]);let s=+b.dataset.s;const show=()=>$(id).textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');show();running[id]=setInterval(()=>{s--;show();if(s<=0){clearInterval(running[id]);$(id).textContent="Time!"}},1000)});
+$('essay').oninput=e=>{const t=e.target.value.toLowerCase(),w=t.match(/[a-z']+/g)||[];
+const past=/\b(rose|fell|peaked|remained|dropped|grew|doubled|was|were|declined|increased|decreased|reached|travelled|drove|cycled)\b/.test(t);
+const fut=/\b(will|is expected to|are expected to|is projected to|are projected to|is forecast to|are forecast to)\b/.test(t);
+const num=/\b(the number of|the proportion of|the share of|the percentage of)\b/.test(t);
+const tk=(ok,l)=>`<span class="tick ${ok?'ok':'no'}">${ok?'✓':'○'} ${l}</span>`;
+$('stats').innerHTML='Words: '+w.length+'<br>'+tk(past,'past tense')+tk(fut,'forecast')+tk(num,'the number / proportion of')};
+$('keyBody').innerHTML='<p><b>Warm-up:</b> 1 rose · 2 was · 3 increased</p><p><b>Choose the tense:</b> '+A.map((q,i)=>(i+1)+' '+q[1][q[2]]).join(' · ')+'</p><p><b>Brackets:</b> '+B.map((q,i)=>(i+1)+' '+q[1][0]).join(' · ')+'</p><p><b>Number:</b> '+C.map((q,i)=>(i+1)+' '+q[1][q[2]]).join(' · ')+'</p><p><b>Prepositions:</b> '+D.map((q,i)=>(i+1)+' '+q[1].join('/')).join(' · ')+'</p><p><b>Fix the paragraph:</b> see the model under each sentence.</p>';
+const links=[...document.querySelectorAll('nav a')];addEventListener('scroll',()=>{let c;links.forEach(a=>{if($(a.hash.slice(1)).getBoundingClientRect().top<120)c=a});links.forEach(a=>a.classList.toggle('on',a===c))});
+</script></body></html>
