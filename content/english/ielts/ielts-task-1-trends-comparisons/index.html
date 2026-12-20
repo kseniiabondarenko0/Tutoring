@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Task 1: Trends and Comparisons</title>
+<meta name="claude:search" content="An interactive C1 IELTS Writing Task 1 lesson combining trend vocabulary (verbs, adverbs, nouns) with comparison grammar (twice as many as, whereas, by far the largest), with flip cards, self-checking exercises, error correction, timers, a Final Boss and homework. Editorial paper style with a purple accent.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf7f1;--card:#fff;--ink:#1d2433;--mute:#667;--accent:#6b3fa0;--line:#e4ddcf;--ok:#1d7a46;--no:#b5263c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+nav{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px 14px;z-index:5}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mute);font:13px 'JetBrains Mono',monospace;padding:4px 10px;border-radius:20px}nav a.on{background:var(--accent);color:#fff}
+main{max-width:840px;margin:auto;padding:0 18px 80px}h1,h2{font-family:Fraunces,serif;line-height:1.2}h1{font-size:40px;margin:36px 0 6px}h2{margin:52px 0 8px;scroll-margin-top:60px}
+.stamp{display:inline-block;border:2px solid var(--accent);color:var(--accent);font:13px 'JetBrains Mono',monospace;padding:3px 10px;transform:rotate(-2deg)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+button,.btn{font:600 15px Inter,sans-serif;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.sel{background:var(--accent);color:#fff}button.ok{background:var(--ok);border-color:var(--ok);color:#fff}button.no{background:var(--no);border-color:var(--no);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.flip{min-height:160px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--ink);font-weight:400}
+.flip .b,.flip.f .a{display:none}.flip.f .b{display:block}.flip .a{font:700 20px Fraunces,serif}
+input.g{width:140px;font:inherit;border:0;border-bottom:2px solid var(--accent);background:transparent;text-align:center}
+input.g.ok{color:var(--ok);border-color:var(--ok)}input.g.no{color:var(--no);border-color:var(--no)}
+textarea{width:100%;min-height:220px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;background:var(--card)}th,td{border:1px solid var(--line);padding:8px 12px;text-align:center}th{background:#f1ecf7;font-family:'JetBrains Mono',monospace;font-size:14px}td:first-child{text-align:left;font-weight:600}
+.timer{font:22px 'JetBrains Mono',monospace;margin-right:10px}.score{font-weight:600;margin-left:12px}li{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.tick{font:14px 'JetBrains Mono',monospace;display:inline-block;margin-right:14px}.tick.ok{color:var(--ok)}.tick.no{color:var(--mute)}
+</style></head><body>
+<nav><a href="#warm">Warm-up</a><a href="#words">Trend words</a><a href="#a">Choose</a><a href="#b">Nouns</a><a href="#map">Comparisons</a><a href="#c">Choose</a><a href="#d">Gaps</a><a href="#e">Fix it</a><a href="#speak">Speak</a><a href="#boss">Final Boss</a><a href="#hw">Homework</a><a href="#key">Key</a></nav>
+<main>
+<span class="stamp">IELTS TASK 1 · C1 · 60 MIN</span>
+<h1>Task 1: Trends and Comparisons</h1>
+<p>Yesterday you fixed the tenses. Today the numbers get better words and better comparisons.</p>
+
+<h2 id="warm">1 · Warm-up: no “go up”, no “go down”</h2>
+<p>Describe each set of data in one sentence. You may not say <i>go up</i>, <i>go down</i>, <i>big</i> or <i>small</i>.</p>
+<div class="box"><b>Graph 1.</b> Internet users in Norland: 2010 – 20 million, 2020 – 48 million.<details><summary>Possible answer</summary>The number of internet users more than doubled between 2010 and 2020.</details></div>
+<div class="box"><b>Graph 2.</b> Monthly rainfall: January 30 mm, April 80 mm, July 85 mm, October 40 mm.<details><summary>Possible answer</summary>Rainfall peaked in July and was lowest in January.</details></div>
+
+<h2 id="words">2 · Trend words</h2>
+<p>Read the clue. Say a verb and a noun for it. Then flip and check the catch.</p>
+<div class="grid" id="cards"></div>
+<p><button id="reset">Reset cards</button></p>
+
+<h2 id="a">3 · Choose the word</h2><ol id="listA"></ol><button id="chkA">Check</button><span class="score" id="scA"></span>
+
+<h2 id="b">4 · From verb to noun</h2><p>Complete the second sentence so that it means the same. One word each. Some gaps accept more than one word.</p><ol id="listB"></ol><button id="chkB">Check</button><span class="score" id="scB"></span>
+
+<h2 id="map">5 · Comparison toolkit</h2>
+<p>Guess the structure from the clue, then flip.</p>
+<div class="grid" id="cardsG"></div>
+<p><button id="resetG">Reset cards</button></p>
+
+<h2 id="c">6 · Choose the structure</h2><ol id="listC"></ol><button id="chkC">Check</button><span class="score" id="scC"></span>
+
+<h2 id="d">7 · Complete the comparison</h2><p>One word in each gap. If there is a word in brackets, change its form.</p><ol id="listD"></ol><button id="chkD">Check</button><span class="score" id="scD"></span>
+
+<h2 id="e">8 · Fix it</h2>
+<p>Each sentence has one mistake. Correct it aloud or in your notebook, then open the model. Other correct versions are welcome.</p><div id="listE"></div>
+
+<h2 id="speak">9 · Say it two ways</h2>
+<p>Speak for 45 seconds. Describe each set of data in two different ways, using the structures on the card.</p>
+<div class="box"><span class="timer" id="t1">0:45</span><button data-t="t1" data-s="45">Start timer</button></div><div class="grid" id="cardsS"></div>
+
+<h2 id="boss">10 · Final Boss</h2>
+<div class="box"><b>The table shows average weekly household spending in Westland (£).</b>
+<table><tr><th>Category</th><th>2005</th><th>2015</th><th>2025</th></tr>
+<tr><td>Housing</td><td>180</td><td>240</td><td>310</td></tr>
+<tr><td>Food</td><td>95</td><td>98</td><td>97</td></tr>
+<tr><td>Transport</td><td>85</td><td>90</td><td>70</td></tr>
+<tr><td>Leisure</td><td>40</td><td>62</td><td>105</td></tr></table>
+<p>Write an introduction, an overview and one body paragraph (about 150 words). Use at least two trend verbs with adverbs, one noun phrase such as <i>a sharp rise</i>, and two comparison structures. No personal opinions.</p></div>
+<p><span class="timer" id="t2">10:00</span><button data-t="t2" data-s="600">Start timer</button></p>
+<textarea id="essay" placeholder="Write here"></textarea>
+<div class="box" id="stats">Words: 0</div>
+<p><small>The ticks are a rough hint only. They look for key words, not for correct grammar. Check the text together.</small></p>
+<details class="box"><summary>Model answer (open after writing)</summary><p>The table compares how much a typical household in Westland spent each week on four categories in 2005, 2015 and 2025.</p><p>Overall, housing was by far the largest expense throughout the period, whereas leisure, the smallest category at first, grew most rapidly. Spending on food remained almost unchanged.</p><p>In 2005, households spent £180 on housing, nearly twice as much as on food (£95). Housing then rose steadily to £310 in 2025. Leisure spending, by contrast, more than doubled from £40 to £105, overtaking both food and transport. Transport edged up to £90 in 2015 before falling to £70.</p></details>
+
+<h2 id="hw">11 · Homework: choose one</h2>
+<div class="box"><b>Easy (15 min).</b> Write 10 sentences about the Westland table. Use ten different verbs or nouns from the trend cards and do not repeat a comparison structure.</div>
+<div class="box"><b>Medium (25 min).</b> Take your Glasgow Task 1. Replace every <i>increase</i>, <i>decrease</i> and <i>show</i> with a better word. Add two comparisons you did not have. Underline all changes.</div>
+<div class="box"><b>Challenge (40 min).</b> Find a new bar chart on the British Council or Test English website. Write the full Task 1 answer (at least 170 words) in 20 minutes. Use at least three comparison structures and one ratio such as <i>twice as</i> or <i>three times</i>.</div>
+
+<h2 id="key">Answer key</h2><details class="box"><summary>Show answers</summary><div id="keyBody"></div></details>
+</main>
+<script>
+const T=[["went up quickly","<b>surged · soared · rocketed</b><br><i>a sharp rise · a surge</i><br><small>Catch: soared and rocketed are strong. Use them only for big changes.</small>"],["went up a little","<b>edged up · crept up · rose slightly</b><br><i>a slight increase</i><br><small>Catch: edge up has no object. Prices edged up, not edged prices.</small>"],["went down quickly","<b>plunged · plummeted · slumped</b><br><i>a steep fall · a dramatic drop</i><br><small>Catch: plunge and plummet mean large and sudden. Never plummeted slightly.</small>"],["went down a little","<b>dipped · eased · declined slightly</b><br><i>a marginal dip · a slight decline</i><br><small>Catch: a dip is usually short. It often comes back up.</small>"],["stayed the same","<b>remained stable · held steady · stayed constant</b><br><i>a period of stability</i><br><small>Catch: remained stable at 15%. The number follows at.</small>"],["stopped rising or falling","<b>levelled off · plateaued</b><br><i>a levelling off · a plateau</i><br><small>Catch: it happens after a change. Use it after a rise or a fall, not at the start.</small>"],["up and down","<b>fluctuated</b><br><i>fluctuations</i><br><small>Catch: no object. It fluctuated between 20 and 30, not fluctuated the figure.</small>"],["the highest point","<b>peaked at</b><br><i>reached a peak of</i><br><small>Catch: the preposition is at for the verb and of for the noun.</small>"],["the lowest point","<b>bottomed out at · hit a low of</b><br><i>a low of 12%</i><br><small>Catch: bottomed out means it stopped falling. It suggests a recovery.</small>"],["came back after a fall","<b>rebounded · picked up · recovered</b><br><i>a recovery · a rebound</i><br><small>Catch: only after a fall. You cannot recover from nothing.</small>"],["became twice as big","<b>doubled · more than doubled</b><br><i>a twofold increase</i><br><small>Catch: it doubled to 40%, not doubled by 40%. Check the data first.</small>"]];
+const A=[["Sales ___ from 200 to 800 units in a year.",["edged up","soared"],1],["The figure ___ from 31% to 32%.",["edged up","plummeted"],0],["After the crisis, house prices ___ and returned to their earlier level.",["rebounded","levelled off"],0],["Temperature ___ between 15 and 20 degrees all week.",["fluctuated","peaked"],0],["Unemployment ___ at 5% for five years.",["remained stable","plunged"],0],["The number of visitors ___ 90,000 in August.",["peaked at","peaked"],0],["There was a ___ fall in rainfall, from 90 mm to 20 mm.",["marginal","dramatic"],1],["Prices ___ slightly in March, but then recovered.",["dipped","soared"],0],["Energy use rose until 2010 and then ___.",["levelled off","rocketed"],0],["The figure ___ over the decade.",["more than doubled","more than double"],0]];
+const B=[["Sales increased sharply. → There was a sharp ___ in sales.",["increase","rise"]],["Prices fell steeply. → There was a steep ___ in prices.",["fall","drop","decline"]],["Numbers fluctuated. → There were ___ in numbers.",["fluctuations"]],["Unemployment peaked at 9%. → Unemployment reached a ___ of 9%.",["peak"]],["Profits recovered. → There was a ___ in profits.",["recovery"]],["Demand grew steadily. → There was steady ___ in demand.",["growth"]],["Output declined slightly. → There was a slight ___ in output.",["decline","decrease","drop","fall"]],["The figure levelled off. → There was a ___ in the figure.",["levelling off","leveling off","plateau"]],["Exports rose dramatically. → Exports showed a dramatic ___.",["rise","increase"]],["Rents dipped. → There was a small ___ in rents.",["dip","fall","drop","decrease"]]];
+const G=[["A is double B","<b>twice as many / as much as</b><br><i>Spain had twice as many visitors as Italy.</i><br><small>Catch: as … as, never twice more than.</small>"],["a small gap","<b>slightly higher than</b><br><i>Rents were slightly higher than in 2010.</i><br><small>Catch: the modifier goes before the comparative: slightly, considerably, far, a little.</small>"],["the biggest of all","<b>by far the largest</b><br><i>Housing was by far the largest expense.</i><br><small>Catch: the superlative needs the. Never the most largest.</small>"],["two things in contrast","<b>whereas · while</b><br><i>Car use fell, whereas cycling rose.</i><br><small>Catch: whereas joins two full clauses. Put a comma before it.</small>"],["against another year","<b>compared with · in comparison with</b><br><i>Compared with 2000, there are fewer smokers.</i><br><small>Catch: use with or to after compared. Not than.</small>"],["second place","<b>the second highest</b><br><i>Japan had the second highest rate.</i><br><small>Catch: ordinal + superlative. Not the second most highest.</small>"],["almost no difference","<b>similar to · the same as</b><br><i>Figures for men were similar to those for women.</i><br><small>Catch: the same as, not same with. Use those for to avoid repeating figures.</small>"],["count or uncount","<b>fewer / far fewer · less / much less</b><br><i>Fewer people and less money.</i><br><small>Catch: fewer with plural nouns, less with uncountable nouns.</small>"]];
+const C=[["Spain received ___ many visitors as Italy.",["twice as","twice more"],0],["Rents were ___ higher in London than in Leeds.",["considerably","many"],0],["Housing was ___ the biggest expense.",["by far","far by"],0],["Car use fell, ___ cycling rose.",["whereas","despite"],0],["There were ___ cars than bikes.",["fewer","less"],0],["Japan had the ___ highest rate.",["second","two"],0],["The 2020 figure was the same ___ the 2010 figure.",["as","than"],0],["Compared ___ 2000, there are fewer smokers.",["with","than"],0]];
+const D=[["Exports were twice as high ___ imports.",["as"]],["Canada's rate was far ___ (high) than Italy's.",["higher"]],["Women spent ___ (little) time online than men.",["less"]],["Sweden had the ___ (low) rate of all the countries.",["lowest"]],["Rice was by far the ___ (popular) crop.",["most popular"]],["Fewer people owned a car in 2020 ___ in 2000.",["than"]],["The figure for men was similar ___ that for women.",["to"]],["Rail use rose sharply, ___ bus use stayed flat.",["whereas","while"]],["The number of men was the same ___ the number of women.",["as"]],["There were ___ (many) women than men in the sample.",["more"]]];
+const E=[["The number of cars is more higher than bikes.","The number of cars is higher than the number of bikes."],["Cars are twice more than bikes.","There are twice as many cars as bikes."],["In 2010, sales raised to 500 units.","In 2010, sales rose to 500 units. (Raise needs an object.)"],["Unemployment was the most highest in 2012.","Unemployment was the highest in 2012."],["Sales plummeted slightly in March.","Sales dipped slightly in March. (Plummet is a strong verb and clashes with slightly.)"],["The figure fluctuated the whole period.","The figure fluctuated throughout the period."],["Women spent less hours online than men.","Women spent fewer hours online than men."],["Rail use rose, however bus use fell.","Rail use rose, whereas bus use fell. (Or: Rail use rose; however, bus use fell.)"],["The percentage of smokers was same as in 2000.","The percentage of smokers was the same as in 2000."]];
+const S=[["Energy: coal 40% → 25%, solar 5% → 20% (2000–2020)","whereas + a ratio such as quadrupled"],["Rent: London £1,400, Leeds £700","twice as … as, then by far the …"],["Sales: Jan 100, Feb 90, Mar 95, Apr 200","dipped, then surged · a dip followed by a surge"],["Temperature over a week: 16, 16, 17, 16","remained stable · fluctuated slightly"],["Unemployment: 12% in 2012 → 6% in 2022","halved · a steady decline"],["Smokers in 2020: men 25%, women 22%","slightly higher than · similar to"]];
+const $=id=>document.getElementById(id),el=(t,h,c)=>{const e=document.createElement(t);if(h!==undefined)e.innerHTML=h;if(c)e.className=c;return e};
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+function cards(id,data,rst){data.forEach(w=>{const b=el('button',`<div class="a">${w[0]}</div><div class="b">${w[1]}</div>`,'flip');b.onclick=()=>b.classList.toggle('f');$(id).append(b)});$(rst).onclick=()=>document.querySelectorAll('#'+id+' .flip').forEach(e=>e.classList.remove('f'))}
+cards('cards',T,'reset');cards('cardsG',G,'resetG');
+function choice(list,data,chk,sc){data.forEach(q=>{const li=el('li',q[0]+'<br>');q[1].forEach(o=>{const b=el('button',o);b.type='button';b.onclick=()=>{li.querySelectorAll('button').forEach(x=>x.className='');b.className='sel'};li.append(b,' ')});$(list).append(li)});
+$(chk).onclick=()=>{let n=0;[...$(list).children].forEach((li,i)=>li.querySelectorAll('button').forEach((b,j)=>{if(b.classList.contains('sel')||b.classList.contains('ok')||b.classList.contains('no')){const r=j===data[i][2];b.className=r?'ok':'no';if(r)n++}}));$(sc).textContent=n+' / '+data.length}}
+function gaps(list,data,chk,sc){data.forEach(q=>$(list).append(el('li',q[0].replace('___','<input class="g" autocomplete="off" aria-label="answer">'))));
+$(chk).onclick=()=>{let n=0;document.querySelectorAll('#'+list+' input').forEach((x,i)=>{const r=data[i][1].includes(norm(x.value));x.className='g '+(r?'ok':'no');if(r)n++});$(sc).textContent=n+' / '+data.length}}
+choice('listA',A,'chkA','scA');gaps('listB',B,'chkB','scB');choice('listC',C,'chkC','scC');gaps('listD',D,'chkD','scD');
+E.forEach((q,i)=>$('listE').append(el('div',`<b>${i+1}.</b> ${q[0]}<details><summary>Model</summary>${q[1]}</details>`,'box')));
+S.forEach(q=>$('cardsS').append(el('div',`${q[0]}<br><small>Structures: <b>${q[1]}</b></small>`,'box')));
+const running={};document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const id=b.dataset.t;clearInterval(running[id]);let s=+b.dataset.s;const show=()=>$(id).textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');show();running[id]=setInterval(()=>{s--;show();if(s<=0){clearInterval(running[id]);$(id).textContent="Time!"}},1000)});
+$('essay').oninput=e=>{const t=e.target.value.toLowerCase(),w=t.match(/[a-z']+/g)||[];
+const trend=/\b(surged|soared|rocketed|edged up|crept up|plunged|plummeted|slumped|dipped|eased|levelled off|plateaued|fluctuated|peaked|rebounded|recovered|doubled|halved|rose|fell|climbed|declined)\b/.test(t);
+const nounp=/\ba\s+(\w+\s+)?(rise|fall|increase|decrease|dip|drop|decline|peak|surge|recovery|plateau)\b/.test(t);
+const comp=/\b(twice as|three times|whereas|while|by far|compared with|compared to|the same as|similar to|slightly (higher|lower)|considerably (higher|lower)|far (higher|lower|fewer)|than)\b/.test(t);
+const tk=(ok,l)=>`<span class="tick ${ok?'ok':'no'}">${ok?'✓':'○'} ${l}</span>`;
+$('stats').innerHTML='Words: '+w.length+'<br>'+tk(trend,'trend verb')+tk(nounp,'noun phrase')+tk(comp,'comparison')};
+$('keyBody').innerHTML='<p><b>Warm-up:</b> see the possible answers.</p><p><b>Choose the word:</b> '+A.map((q,i)=>(i+1)+' '+q[1][q[2]]).join(' · ')+'</p><p><b>Verb to noun:</b> '+B.map((q,i)=>(i+1)+' '+q[1].join('/')).join(' · ')+'</p><p><b>Choose the structure:</b> '+C.map((q,i)=>(i+1)+' '+q[1][q[2]]).join(' · ')+'</p><p><b>Comparison gaps:</b> '+D.map((q,i)=>(i+1)+' '+q[1].join('/')).join(' · ')+'</p><p><b>Fix it:</b> see the model under each sentence.</p>';
+const links=[...document.querySelectorAll('nav a')];addEventListener('scroll',()=>{let c;links.forEach(a=>{if($(a.hash.slice(1)).getBoundingClientRect().top<120)c=a});links.forEach(a=>a.classList.toggle('on',a===c))});
+</script></body></html>
