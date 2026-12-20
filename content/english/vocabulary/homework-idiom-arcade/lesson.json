@@ -1,0 +1,18 @@
+{
+  "title": "Homework · Idiom Arcade (Grade 7)",
+  "description": "Домашнее задание к уроку: три уровня без письма (match, выбор идиомы, голосовое на 45 секунд). Ключ в конце.",
+  "type": "homework",
+  "level": "",
+  "levelLabel": "Grade 7",
+  "lang": "en",
+  "exercises": true,
+  "added": "2026-12-20",
+  "tags": [
+    "idioms",
+    "homework",
+    "figurative language"
+  ],
+  "series": "Idiom Arcade",
+  "order": 20,
+  "entry": "content.md"
+}
