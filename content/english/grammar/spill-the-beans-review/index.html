@@ -261,14 +261,17 @@ $$(".timer").forEach(t=>{let sec=+t.dataset.sec,left=sec,iv=null;const fmt=s=>`$
  go.onclick=()=>{if(iv){clearInterval(iv);iv=null;go.textContent="Start";return}if(left<=0)left=sec;t.classList.remove("done");go.textContent="Pause";iv=setInterval(()=>{left--;out.textContent=fmt(left);if(left<=0){clearInterval(iv);iv=null;go.textContent="Start";t.classList.add("done");out.textContent="Time!"}},1000)};
  rs.onclick=()=>{clearInterval(iv);iv=null;left=sec;out.textContent=fmt(sec);go.textContent="Start";t.classList.remove("done")};});
 
-const optHtml=o=>`<div class="opts">${shuffle(o).map(x=>`<button>${x}</button>`).join("")}</div>`;
+// the right answer is spread evenly over the positions and never repeats a position twice in a row
+const spread=n=>{let p;do{p=shuffle([...Array(n)].map((_,i)=>i%3))}while(p.some((x,i)=>i&&x===p[i-1]));return p};
+const place=(o,a,k)=>{const w=shuffle(o.filter(x=>x!==a));w.splice(k,0,a);return w};
+const optHtml=o=>`<div class="opts">${o.map(x=>`<button>${x}</button>`).join("")}</div>`;
 function wire(id){$$("#"+id+" .opts button").forEach(b=>b.onclick=()=>{$$("button",b.parentNode).forEach(x=>x.classList.remove("sel","ok","bad"));b.classList.add("sel")});}
-const q=(i,text,opts,a)=>`<div class="q" data-a="${a}"><p><span class="n">${i+1}.</span>${text}</p>${optHtml(opts)}</div>`;
+const q=(i,text,opts,a,k)=>`<div class="q" data-a="${a}"><p><span class="n">${i+1}.</span>${text}</p>${optHtml(place(opts,a,k))}</div>`;
 
 flips("warmFlips",warm,d=>`${d[0]}<small>click for help</small>`,d=>`<em>${d[1]}</em>`);
 flips("twist",twist,d=>`${d[0]}<small>click for help</small>`,d=>`<em>${d[1]}</em>`);
 flips("startFlips",start,d=>`${d[0]}<small>click for help</small>`,d=>d[1]);
-for(const [id,data] of [["mc",mc],["lex",lex],["cond",cond]]) $("#"+id).innerHTML=data.map((d,i)=>q(i,d[0],d[1],d[2])).join("");
+for(const [id,data] of [["mc",mc],["lex",lex],["cond",cond]]) {const pos=spread(data.length);$("#"+id).innerHTML=data.map((d,i)=>q(i,d[0],d[1],d[2],pos[i])).join("")}
 ["mc","lex","cond"].forEach(wire);
 $$("[data-check]").forEach(b=>b.onclick=()=>{const id=b.dataset.check;let ok=0,qs=$$("#"+id+" .q");qs.forEach(x=>{const s=$(".sel,.ok,.bad",x);$$("button",x).forEach(y=>y.classList.remove("ok","bad"));if(!s)return;if(s.textContent===x.dataset.a){s.classList.add("ok");ok++}else s.classList.add("bad")});$("#"+id+"Score").textContent=`${ok} / ${qs.length}`+(ok===qs.length?" — sorted! 🎉":"");});
 $$("[data-clear]").forEach(b=>b.onclick=()=>{const id=b.dataset.clear;$$("#"+id+" .opts button").forEach(x=>x.classList.remove("sel","ok","bad"));$("#"+id+"Score").textContent=""});
