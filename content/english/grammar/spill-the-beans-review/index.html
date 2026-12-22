@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spill the Beans — review lesson and idiom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{--paper:#F2F0EC;--card:#FCFBF9;--ink:#2E2621;--soft:#6B5A4C;--sepia:#1A2744;--lake:#2F5C8F;--rose:#A8431F;--line:#D6D3CC;--ok:#4F7A4A;--okbg:#E4EEDC;--bad:#A9473C;--badbg:#F6DFD9}
+@media (prefers-color-scheme:dark){:root{--paper:#1E1A17;--card:#28221E;--ink:#F0E6D6;--soft:#B9A893;--sepia:#A9B8E0;--lake:#7FB0BE;--rose:#E59A72;--line:#43392F;--ok:#9BCB8F;--okbg:#2B3A27;--bad:#E08A7C;--badbg:#45282299}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .4em}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sepia)}
+.hand{font-family:Caveat,cursive;font-size:1.35rem;color:var(--lake)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;color:var(--soft);font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:6px 10px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+nav.top a.on{color:var(--card);background:var(--sepia)}
+.bar{height:3px;background:var(--lake);width:0;transition:width .2s}
+
+
+.hero{padding:56px 0 40px;position:relative}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-style:italic;font-weight:400}
+.hero h1 b{font-style:normal;font-weight:600;color:var(--rose)}
+.hero p.lead{max-width:560px;color:var(--soft);font-size:1.05rem}
+.stamp{position:absolute;right:20px;top:46px;width:120px;height:120px;border:2px dashed var(--rose);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);color:var(--rose);font-family:"JetBrains Mono",monospace;font-size:.7rem;line-height:1.3;opacity:.85}
+.stamp b{display:block;font-family:Fraunces,serif;font-size:1.4rem;font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:.85rem}
+@media (max-width:640px){.stamp{position:static;transform:rotate(-6deg);margin-bottom:16px}}
+
+
+section.s{padding:40px 0;border-top:1px solid var(--line)}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:1.9rem}
+.shead .num{font-family:Fraunces,serif;font-style:italic;color:var(--rose);font-size:1.9rem}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 1px 0 var(--line)}
+.task h3{font-size:1.2rem}
+.instr{color:var(--soft);margin:0 0 14px}
+.pl{font-size:.85rem;color:var(--lake);border-left:3px solid var(--lake);padding:4px 10px;margin:10px 0;background:color-mix(in srgb,var(--lake) 8%,transparent);border-radius:0 6px 6px 0}
+.btn{border:1px solid var(--sepia);background:var(--sepia);color:var(--card);border-radius:8px;padding:8px 16px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--sepia)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--sepia)}
+.timer{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 14px;background:var(--paper)}
+.timer .t{font-family:"JetBrains Mono",monospace;font-weight:600;min-width:46px}
+.timer.done .t{color:var(--rose)}
+.timer button{border:none;background:var(--lake);color:#fff;border-radius:99px;padding:4px 12px;font-size:.8rem}
+.timer button.r{background:transparent;color:var(--soft)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.flip{perspective:900px;height:140px;border:none;background:none;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line)}
+.flip .f{background:var(--paper);color:var(--ink);font-family:Fraunces,serif;font-size:1.05rem}
+.flip .b{background:var(--lake);color:#fff;transform:rotateY(180deg);font-size:.9rem}
+.flip .f small{font-family:"JetBrains Mono",monospace;font-size:.65rem;color:var(--soft);margin-top:8px}
+
+
+  .scale{display:flex;gap:8px;flex-wrap:wrap}
+  .scale button{flex:1;min-width:110px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 6px;color:var(--ink)}
+  .scale button span{display:block;font-size:1.8rem}
+  .scale button.sel{background:var(--rose);color:#fff;border-color:var(--rose)}
+  
+
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.ticks button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 12px;text-align:left}
+.ticks button .e{font-size:1.4rem}
+.ticks button.sel{border-color:var(--lake);background:color-mix(in srgb,var(--lake) 15%,var(--paper))}
+.ticks button.ok{border-color:var(--ok);background:var(--okbg)}
+.ticks button.bad{border-color:var(--bad);background:var(--badbg)}
+.ticks button.miss{border-style:dashed;border-color:var(--ok)}
+
+
+.match{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.match button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:left;min-height:44px}
+.match button.sel{border-color:var(--lake);box-shadow:0 0 0 2px var(--lake)}
+.match button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink);opacity:.75}
+.match button.bad{background:var(--badbg);border-color:var(--bad)}
+.who{display:flex;flex-direction:column;gap:12px}
+.who .q{border-bottom:1px dashed var(--line);padding-bottom:10px}
+.who .q p{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 13px;font-size:.9rem}
+.opts button.sel{background:var(--lake);border-color:var(--lake);color:#fff}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+@media (max-width:600px){.match{grid-template-columns:1fr}}
+
+
+.order{display:flex;flex-direction:column;gap:8px}
+.order button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 14px}
+.order button .n{flex:none;width:28px;height:28px;border-radius:50%;border:1px dashed var(--sepia);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--sepia)}
+.order button.sel .n{background:var(--sepia);color:var(--card);border-style:solid}
+.order button.ok{border-color:var(--ok);background:var(--okbg)}
+.order button.bad{border-color:var(--bad);background:var(--badbg)}
+.tf{display:flex;flex-direction:column;gap:8px}
+.tf .q{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px dashed var(--line);padding:6px 0;flex-wrap:wrap}
+
+
+.rule{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mcard{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper);position:relative}
+.mcard h4{margin:0 0 4px;font-family:Fraunces,serif;font-size:1.25rem;color:var(--rose)}
+.mcard .use{font-family:"JetBrains Mono",monospace;font-size:.7rem;text-transform:uppercase;color:var(--sepia);letter-spacing:.06em}
+.mcard p{margin:8px 0 0;font-size:.93rem}
+.mcard .ex{font-family:Caveat,cursive;font-size:1.25rem;color:var(--lake);line-height:1.25}
+.mcard .plw{font-size:.8rem;color:var(--soft)}
+.formula{margin-top:16px;border:2px solid var(--rose);border-radius:12px;padding:14px 18px;background:var(--card)}
+.formula code{font-family:"JetBrains Mono",monospace;background:var(--paper);padding:2px 6px;border-radius:4px}
+.formula .x{color:var(--bad);text-decoration:line-through}
+
+
+.mc{display:flex;flex-direction:column;gap:12px}
+.mc .q{border-bottom:1px dashed var(--line);padding-bottom:10px}
+.mc .q p{margin:0 0 6px}
+.mc .q .n,.fix .n{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--sepia);margin-right:6px}
+.fix{display:flex;flex-direction:column;gap:10px}
+.fix .q{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center}
+.fix .wrong{text-decoration:line-through wavy var(--rose);text-decoration-thickness:1px}
+.fix input,textarea{width:100%;font:inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 10px}
+.fix input.ok{border-color:var(--ok);background:var(--okbg)}
+.fix input.bad{border-color:var(--bad);background:var(--badbg)}
+.write{display:grid;gap:8px}
+.write label{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center}
+.write label span{font-family:Caveat,cursive;font-size:1.3rem;color:var(--lake)}
+@media (max-width:600px){.fix .q,.write label{grid-template-columns:1fr}}
+
+
+.adv .flip{height:190px}
+.adv .flip .f{font-size:1rem;line-height:1.4}
+.opinion{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.opinion div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:8px;padding:12px 14px;font-family:Fraunces,serif}
+
+
+.boss{background:linear-gradient(135deg,var(--sepia),var(--rose));color:#fff;border-radius:16px;padding:26px}
+.boss h3{font-size:1.6rem}
+.boss textarea{min-height:160px;margin-top:10px;font-family:Caveat,cursive;font-size:1.4rem;line-height:1.35}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:14px}
+.checks div{background:rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;font-size:.9rem;transition:background .3s}
+.checks div.lit{background:#fff;color:var(--sepia);font-weight:600}
+.checks div::before{content:"○ "}.checks div.lit::before{content:"✓ "}
+
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:6px 16px}
+.tabs button.on{background:var(--ink);color:var(--paper)}
+.hw{display:none}.hw.on{display:block}
+.box{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.box span{border:1px dashed var(--sepia);border-radius:6px;padding:2px 10px;font-family:"JetBrains Mono",monospace;font-size:.8rem}
+.hw ol{padding-left:22px}.hw li{margin-bottom:6px}
+.letter{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:Caveat,cursive;font-size:1.35rem;line-height:1.5;color:var(--lake)}
+
+
+details.key{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:18px 0 60px}
+details.key summary{cursor:pointer;font-family:Fraunces,serif;font-size:1.3rem}
+details.key h4{font-family:"JetBrains Mono",monospace;font-size:.78rem;text-transform:uppercase;color:var(--sepia);margin:18px 0 6px;letter-spacing:.06em}
+details.key p{margin:0;font-size:.95rem}
+
+.chat{max-width:560px;display:flex;flex-direction:column;gap:8px}
+.chat .m{background:var(--paper);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:9px 14px;align-self:flex-start;max-width:92%}
+.chat .m.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.chat .m b{display:block;font-size:.75rem;color:var(--rose)}
+.chat .opts{margin-top:6px}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cal{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.cal h4{margin:0;padding:8px 12px;background:var(--sepia);color:var(--card);font-family:Fraunces,serif}
+.cal div,.cal button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:8px 12px;font-size:.9rem;min-height:40px}
+.cal button.hid{color:var(--soft)}
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:16px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tblwrap{overflow-x:auto}
+@media (max-width:600px){.cals{grid-template-columns:1fr}}
+
+.vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#vidGo{position:absolute;inset:0;width:100%;border:0;background:var(--sepia);color:var(--card);font-size:3rem}#vidGo small{display:block;font-size:1rem}
+.boss .timer{color:var(--ink)}
+a.btn{display:inline-block;text-decoration:none}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Lesson sections"><div class="wrap" id="navlinks"><a href="#warmup">1 · Warm-up</a><a href="#video">2 · Video</a><a href="#idiom">3 · Idiom</a><a href="#review">4 · Review</a><a href="#purpose">5 · to / for</a><a href="#ifs">6 · If</a><a href="#mistakes">7 · Mistakes</a><a href="#speak">8 · Speaking</a><a href="#boss">9 · Final Boss</a><a href="#homework">10 · Homework</a></div><div class="bar" id="bar"></div></nav>
+<header class="hero wrap">
+<div class="stamp"><div>TOP<b>Secret</b>say nothing</div></div>
+<div class="mono">English · B1 · Review + British idiom</div>
+<h1>Don't spill the <b>beans!</b></h1>
+<p class="lead">One idiom, one video from London, and a review of <strong>future forms</strong>, <strong>to / for / so that</strong> and <strong>conditionals</strong>.</p>
+<p class="hand">“I can keep a secret. It's my friends who can't.”</p>
+<div class="meta"><span>⏱ 60 min</span><span>🎬 video</span><span>🗣 speaking</span></div>
+</header>
+<section class="s wrap" id="warmup">
+<div class="shead"><span class="num">01</span><h2>Christmas plans</h2></div>
+<p class="instr">Open a card and talk. What is fixed, and what isn't?</p>
+<div class="task"><div class="flips" id="warmFlips"></div><div class="row"><span class="timer" data-sec="300"></span><button class="btn ghost" data-reset="warmFlips">↺ Reset cards</button></div></div>
+</section>
+<section class="s wrap" id="video">
+<div class="shead"><span class="num">02</span><h2>Watch: what do Londoners say?</h2></div>
+<p class="instr">Before you watch: your friend is planning a surprise party and you tell everyone. What did you do? <b>I spilled the ___.</b></p>
+<div class="task"><p><b>While you watch:</b> which phrases do you hear? Which do you already know?</p><div class="vid" id="vid"><button id="vidGo" type="button">▶<small>Play the video</small></button></div><div class="row"><a class="btn ghost" href="https://learnenglish.britishcouncil.org/free-resources/general/video-zone/do-you-know-what-these-phrases-really-mean" target="_blank" rel="noopener">Video + Task 1 on British Council ↗</a></div></div>
+</section>
+<section class="s wrap" id="idiom">
+<div class="shead"><span class="num">03</span><h2>Spill the beans 🫘</h2></div>
+<p class="instr">Look at the examples, then choose.</p>
+<div class="rule"><div class="mcard"><span class="use">meaning</span><h4>spill the beans</h4><p>to tell people a secret</p><p class="plw">Проболтаться, выдать секрет. Прошедшее: spilled или spilt.</p></div><div class="mcard"><span class="use">keep it secret</span><h4>Don't!</h4><p class="ex">Don't spill the beans! It's a surprise.</p></div><div class="mcard"><span class="use">I want to know</span><h4>Come on!</h4><p class="ex">Come on, spill the beans! Who are you meeting tonight?</p></div></div><div class="task"><div class="mc" id="lex"></div><div class="row"><button class="btn" data-check="lex">Check</button><button class="btn ghost" data-clear="lex">↺ Reset</button><span class="score" id="lexScore"></span></div></div><div class="task"><h3>Finish the sentence</h3><p class="instr">Say your own ending. Flip for help.</p><div class="flips" id="startFlips"></div><div class="row"><button class="btn ghost" data-reset="startFlips">↺ Reset cards</button></div></div>
+</section>
+<section class="s wrap" id="review">
+<div class="shead"><span class="num">04</span><h2>Mixed review</h2></div>
+<p class="instr">First say the <b>meaning</b> (decided now? arranged? a reason? not real?). Then write the form.</p>
+<div class="task"><div class="fix" id="gap"></div><div class="row"><button class="btn" id="gapCheck">Check</button><button class="btn ghost" id="gapReset">↺ Reset</button><span class="score" id="gapScore"></span></div></div>
+</section>
+<section class="s wrap" id="purpose">
+<div class="shead"><span class="num">05</span><h2>Why? to · for · so that</h2></div>
+<p class="instr"><b>to</b> + verb, <b>for</b> + noun, <b>so that</b> + a whole sentence.</p>
+<div class="task"><div class="mc" id="mc"></div><div class="row"><button class="btn" data-check="mc">Check</button><button class="btn ghost" data-clear="mc">↺ Reset</button><span class="score" id="mcScore"></span></div></div><div class="row"><a class="btn ghost" href="https://www.englishgrammar.org/grammar-exercise-40/" target="_blank" rel="noopener">More practice: For, To, So That ↗</a></div>
+</section>
+<section class="s wrap" id="ifs">
+<div class="shead"><span class="num">06</span><h2>If…</h2></div>
+<p class="instr">Real, unreal, or too late? Say it first, then choose.</p>
+<div class="task"><div class="mc" id="cond"></div><div class="row"><button class="btn" data-check="cond">Check</button><button class="btn ghost" data-clear="cond">↺ Reset</button><span class="score" id="condScore"></span></div></div><div class="row"><a class="btn ghost" href="https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-third-mixed" target="_blank" rel="noopener">More practice: British Council ↗</a></div>
+</section>
+<section class="s wrap" id="mistakes">
+<div class="shead"><span class="num">07</span><h2>Find the mistake</h2></div>
+<p class="instr">Every sentence has one mistake. Write the correct sentence and explain why.</p>
+<div class="task"><div class="fix" id="fixBox"></div><div class="row"><button class="btn" id="fixCheck">Check</button><button class="btn ghost" id="fixReset">↺ Reset</button><span class="score" id="fixScore"></span></div></div>
+</section>
+<section class="s wrap" id="speak">
+<div class="shead"><span class="num">08</span><h2>One day in London</h2></div>
+<p class="instr">A friend is visiting you for one day. Tell your teacher the plan: <b>two arrangements, two intentions</b> and <b>why</b> you are going to each place. Then open the cards and react.</p>
+<div class="task"><div class="box"><span>I'm just popping to…</span><span>Shall we grab a cuppa?</span><span>I'm knackered</span><span>Fancy a pint?</span></div><div class="flips" id="twist"></div><div class="row"><span class="timer" data-sec="840"></span><button class="btn ghost" data-reset="twist">↺ Reset cards</button></div></div>
+</section>
+<section class="s wrap" id="boss">
+<div class="shead"><span class="num">09</span><h2>🏆 Final Boss: keep the secret</h2></div>
+<p class="instr">Send a one-minute voice message. Your notes light up the list.</p>
+<div class="boss"><h3>Kate's surprise party is on Saturday.</h3><p>Tell Sam what is arranged, why he must come early, and what happens if somebody tells Kate. Ask him a question.</p><textarea id="bossText" placeholder="Hi Sam, it's about Saturday…"></textarea><div class="checks"><div data-c="ph">spill the beans</div><div data-c="pc">I'm / we're …ing</div><div data-c="pu">so that / in order to</div><div data-c="iff">if</div><div data-c="q">a question?</div></div><div class="row"><span class="timer" data-sec="60"></span><span id="bossWin" style="font-family:Fraunces,serif;font-style:italic"></span></div></div>
+</section>
+<section class="s wrap" id="homework">
+<div class="shead"><span class="num">10</span><h2>Homework</h2></div>
+<p class="instr">Choose one.</p>
+<div class="task"><div class="tabs" id="hwTabs"><button class="on" data-hw="0">🟢 Easy</button><button data-hw="1">🟡 Medium</button><button data-hw="2">🔴 Challenge</button></div><div class="hw on"><h3>Five true sentences</h3><p class="instr">Write about your holidays: two about the future, one with to or for, one with if, one with spill the beans.</p></div><div class="hw"><h3>Eight sentences about your holidays</h3><p class="instr">Three about the future, two about purpose, two with if and one with spill the beans.</p></div><div class="hw"><h3>The secret</h3><p class="instr">Write a story of 120–150 words about somebody who spilled the beans. Use two future forms, so that, and one “If … had …” sentence.</p></div></div>
+</section>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,]/g,"").replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"cannot").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'s\b/g," is").replace(/'ll\b/g," will").replace(/\s+/g," ").trim();
+
+const warm=[["What are you doing over Christmas?", "I'm meeting… / I'm going to…"], ["What's already arranged?", "We're …ing on…"], ["What isn't decided yet?", "I think I'll…"], ["Why are you going there?", "To… / For… / So that…"]],lex=[["Kate told Tom about his own surprise party.", ["She spilled the beans.", "She kept it quiet.", "She didn't say a word."], "She spilled the beans."], ["Your friend has big news and won't tell you.", ["Come on, spill the beans!", "I spilled the beans.", "Don't spill the beans!"], "Come on, spill the beans!"], ["You are planning a surprise. Your flatmate knows.", ["Don't spill the beans!", "Come on, spill the beans!", "You spilled the beans."], "Don't spill the beans!"], ["Everybody asked you, but you kept the secret.", ["I didn't spill the beans.", "I spilled the beans.", "I'm going to spill the beans."], "I didn't spill the beans."], ["Your orange juice is all over the floor.", ["I spilled my juice.", "I spilled the beans.", "I'll spill the beans."], "I spilled my juice."]],gap=[["(The phone rings.) Don't get up, I ___ (answer) it.", ["will answer", "will get"]], ["We ___ (meet) Tom at 7. He's booked a table.", ["are meeting", "are going to meet"]], ["Look at that queue! We ___ (miss) the start of the film.", ["are going to miss", "will miss"]], ["I went to Boots ___ (get) some plasters.", ["to get", "in order to get"]], ["I popped into Tesco ___ milk.", ["for", "to get", "to buy"]], ["I wrote it down ___ I wouldn't forget.", ["so that", "so"]], ["If the trains ___ (be) on strike tomorrow, I'll work from home.", ["are"]], ["If I ___ (live) closer to work, I'd walk.", ["lived"]], ["If you'd told me earlier, I ___ (bring) an umbrella.", ["would have brought", "'d have brought", "could have brought"]], ["I'll text you when I ___ (get) there.", ["get"]]],mc=[["I popped into Boots ___ some plasters.", ["to get", "for get", "for getting"], "to get"], ["Let's meet at Waterloo ___ a coffee.", ["for", "to", "so that"], "for"], ["Speak quietly ___ nobody hears us.", ["so that", "for", "to"], "so that"], ["I set two alarms ___ I wouldn't oversleep.", ["so that", "to", "for"], "so that"], ["She moved to London ___ work in a hospital.", ["to", "for", "so that"], "to"], ["Are you free on Friday ___ lunch?", ["for", "to", "so that"], "for"], ["I'm saving up ___ a new phone.", ["for", "to", "so that"], "for"], ["I took a taxi ___ be late.", ["so as not to", "for not", "so that not"], "so as not to"]],cond=[["If it ___ tomorrow, we'll stay in.", ["rains", "will rain", "would rain"], "rains"], ["If you leave ice in the sun, it ___.", ["melts", "would melt", "melted"], "melts"], ["What ___ you do if you won £1,000?", ["would", "will", "do"], "would"], ["I'll tell you if you ___ not to spill the beans.", ["promise", "will promise", "would promise"], "promise"], ["If I ___ you, I'd take the Tube.", ["were", "am", "would be"], "were"], ["If she hadn't told him, last night's party ___ a surprise.", ["would have been", "will be", "had been"], "would have been"], ["If we ___ earlier, we wouldn't have missed the train.", ["had left", "would have left", "leave"], "had left"], ["I'd go out more if I ___ so tired all the time.", ["weren't", "am not", "wouldn't be"], "weren't"]],fix=[["I went to the shop for buy bread.", "(to|in order to) buy bread"], ["If I will have time, I'll call you.", "if i have (the )?time"], ["If I would be rich, I'd buy a flat in Soho.", "if i (were|was) rich"], ["I will see my dentist at 5. I booked it last week.", "i am (seeing|going to see) my dentist"], ["If I would have known, I would have come.", "if i( had|'d) known"]],start=[["If you spill the beans, I…", "First conditional: I'll… / I won't…"], ["I'm not telling you, so that you…", "Purpose: so that you don't / can't…"], ["If he hadn't spilled the beans,…", "Third conditional: …would have…"]],twist=[["1 · The Tube is closed.", "I'll… / Let's…"], ["2 · Your friend has lost his wallet.", "We'll go to… to…"], ["3 · It's pouring with rain.", "If it doesn't stop, we'll…"], ["4 · You find £1,000 to spend today!", "If I had £1,000, I'd…"], ["5 · Your friend's surprise party is tonight. He asks why you look nervous.", "I can't spill the beans, but…"], ["6 · The day was a disaster.", "If we had…, we would have…"]];
+function flips(id,data,front,back){$("#"+id).innerHTML=data.map(d=>`<button class="flip"><div class="in"><div class="f">${front(d)}</div><div class="b">${back(d)}</div></div></button>`).join("");}
+document.addEventListener("click",e=>{const f=e.target.closest(".flip");if(f)f.classList.toggle("on");const r=e.target.closest("[data-reset]");if(r)$$(".flip",$("#"+r.dataset.reset)).forEach(x=>x.classList.remove("on"));});
+
+$$(".timer").forEach(t=>{let sec=+t.dataset.sec,left=sec,iv=null;const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+ t.innerHTML=`⏱ <span class="t">${fmt(sec)}</span><button>Start</button><button class="r">↺</button>`;const [go,rs]=$$("button",t),out=$(".t",t);
+ go.onclick=()=>{if(iv){clearInterval(iv);iv=null;go.textContent="Start";return}if(left<=0)left=sec;t.classList.remove("done");go.textContent="Pause";iv=setInterval(()=>{left--;out.textContent=fmt(left);if(left<=0){clearInterval(iv);iv=null;go.textContent="Start";t.classList.add("done");out.textContent="Time!"}},1000)};
+ rs.onclick=()=>{clearInterval(iv);iv=null;left=sec;out.textContent=fmt(sec);go.textContent="Start";t.classList.remove("done")};});
+
+const optHtml=o=>`<div class="opts">${shuffle(o).map(x=>`<button>${x}</button>`).join("")}</div>`;
+function wire(id){$$("#"+id+" .opts button").forEach(b=>b.onclick=()=>{$$("button",b.parentNode).forEach(x=>x.classList.remove("sel","ok","bad"));b.classList.add("sel")});}
+const q=(i,text,opts,a)=>`<div class="q" data-a="${a}"><p><span class="n">${i+1}.</span>${text}</p>${optHtml(opts)}</div>`;
+
+flips("warmFlips",warm,d=>`${d[0]}<small>click for help</small>`,d=>`<em>${d[1]}</em>`);
+flips("twist",twist,d=>`${d[0]}<small>click for help</small>`,d=>`<em>${d[1]}</em>`);
+flips("startFlips",start,d=>`${d[0]}<small>click for help</small>`,d=>d[1]);
+for(const [id,data] of [["mc",mc],["lex",lex],["cond",cond]]) $("#"+id).innerHTML=data.map((d,i)=>q(i,d[0],d[1],d[2])).join("");
+["mc","lex","cond"].forEach(wire);
+$$("[data-check]").forEach(b=>b.onclick=()=>{const id=b.dataset.check;let ok=0,qs=$$("#"+id+" .q");qs.forEach(x=>{const s=$(".sel,.ok,.bad",x);$$("button",x).forEach(y=>y.classList.remove("ok","bad"));if(!s)return;if(s.textContent===x.dataset.a){s.classList.add("ok");ok++}else s.classList.add("bad")});$("#"+id+"Score").textContent=`${ok} / ${qs.length}`+(ok===qs.length?" — sorted! 🎉":"");});
+$$("[data-clear]").forEach(b=>b.onclick=()=>{const id=b.dataset.clear;$$("#"+id+" .opts button").forEach(x=>x.classList.remove("sel","ok","bad"));$("#"+id+"Score").textContent=""});
+$("#gap").innerHTML=gap.map((g,i)=>`<div class="q"><div><span class="n">${i+1}.</span>${g[0]}</div><input aria-label="Gap ${i+1}" placeholder="Write the gap"></div>`).join("");
+$("#gapCheck").onclick=()=>{let ok=0;$$("#gap input").forEach((inp,i)=>{inp.classList.remove("ok","bad");if(!inp.value.trim())return;const good=gap[i][1].map(norm).includes(norm(inp.value));inp.classList.add(good?"ok":"bad");if(good)ok++});$("#gapScore").textContent=`${ok} / ${gap.length}`};
+$("#gapReset").onclick=()=>{$$("#gap input").forEach(i=>{i.value="";i.classList.remove("ok","bad")});$("#gapScore").textContent=""};
+$("#fixBox").innerHTML=fix.map((g,i)=>`<div class="q"><div><span class="n">${i+1}.</span>${g[0]}</div><input aria-label="Sentence ${i+1}" placeholder="Correct sentence"></div>`).join("");
+$("#fixCheck").onclick=()=>{let ok=0;$$("#fixBox input").forEach((inp,i)=>{inp.classList.remove("ok","bad");if(!inp.value.trim())return;const good=new RegExp(fix[i][1]).test(norm(inp.value));inp.classList.add(good?"ok":"bad");if(good)ok++});$("#fixScore").textContent=`${ok} / ${fix.length}`};
+$("#fixReset").onclick=()=>{$$("#fixBox input").forEach(i=>{i.value="";i.classList.remove("ok","bad")});$("#fixScore").textContent=""};
+const tests={ph:/spil(l|ls|led|t|ling) the beans/i,pc:/\b(i'm|we're|i am|we are)\s+(not\s+)?(?!going to\b)\w+ing\b/i,pu:/\b(so that|in order to|so as (not )?to)\b/i,iff:/\bif\b/i,q:/\?/};
+$("#bossText").addEventListener("input",e=>{const v=e.target.value.replace(/[’]/g,"'");let all=true;for(const k in tests){const on=tests[k].test(v);$(`[data-c="${k}"]`).classList.toggle("lit",on);all=all&&on}$("#bossWin").textContent=all?"🎉 Boss defeated. The secret is safe.":""});
+$$("#hwTabs button").forEach(b=>b.onclick=()=>{$$("#hwTabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".hw").forEach((h,i)=>h.classList.toggle("on",i==b.dataset.hw))});
+$("#vidGo").onclick=()=>{$("#vid").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/tw6wgHa7j8A?autoplay=1" title="British Council: Do you know what these phrases really mean?" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`};
+const secs=$$("#navlinks a").map(a=>$(a.getAttribute("href")));
+addEventListener("scroll",()=>{const y=scrollY+120;let cur=0;secs.forEach((s,i)=>{if(s&&s.offsetTop<=y)cur=i});$$("#navlinks a").forEach((a,i)=>a.classList.toggle("on",i===cur));$("#bar").style.width=Math.min(100,scrollY/(document.body.scrollHeight-innerHeight)*100)+"%";},{passive:true});
+</script>
+</body>
+</html>
