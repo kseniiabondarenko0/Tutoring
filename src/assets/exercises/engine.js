@@ -27,6 +27,15 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
+  // Options in random order, but the right one never lands in the same place twice running.
+  var lastSlot = -1;
+  function mix(list, isRight) {
+    var out = shuffle(list);
+    if (list.length < 2 || !list.some(isRight)) return out;
+    while (out.findIndex(isRight) === lastSlot) out = shuffle(list);
+    lastSlot = out.findIndex(isRight);
+    return out;
+  }
   function norm(s) {
     return String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/[.!?,;:"“”]/g, ' ')
       .replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b/g, 'cannot').replace(/n't\b/g, ' not')
@@ -90,7 +99,7 @@
     card.appendChild(el('p', 'ex-q', item.prompt));
     var row = el('div', 'ex-opts'); card.appendChild(row);
     var fb = makeFeedback(item, card);
-    shuffle(item.options).forEach(function (text) {
+    mix(item.options, function (t) { return t === item.answer; }).forEach(function (text) {
       var b = button('ex-opt', text, function () {
         if (card.classList.contains('done')) return;
         if (text === item.answer) { b.classList.add('ok'); fb.right(); return; }
@@ -268,7 +277,7 @@
       }
       bubble(s.who, s.say);
       if (!s.replies.length) { step++; return turn(); } // closing line
-      shuffle(s.replies).forEach(function (r) {
+      mix(s.replies, function (r) { return r.ok; }).forEach(function (r) {
         var b = button('ex-opt', r.text, function () {
           if (r.ok) { bubble('You', r.text); fb.note(r.note); step++; turn(); }
           else { b.classList.add('no'); b.disabled = true; if (clean) { clean = false; record(item, false); } fb.note(r.note); }
@@ -347,7 +356,7 @@
         if (!queue.length) queue = shuffle(pool);
         var item = queue.pop();
         q.textContent = item.prompt + (item.ask ? ' — ' + item.ask : ''); opts.textContent = '';
-        shuffle(item.options).forEach(function (text) {
+        mix(item.options, function (t) { return t === item.answer; }).forEach(function (text) {
           opts.appendChild(button('ex-opt', text, function () {
             if (text === item.answer) { score++; last.textContent = '✓'; } else last.textContent = '✗ ' + item.prompt.replace('___', item.answer);
             tick(); if (Date.now() < end) next();
