@@ -285,7 +285,7 @@
     var s = T.subject(l.subject), t = T.topic(l.subject, l.topic);
     var fav = T.fav.has(l.id), done = T.done.has(l.id), teach = T.teacher.get();
     var h = crumbs([['Home', '#/'], ['Library', '#/catalog'], [s.title, '#/subject/' + s.id], [t.title, '#/subject/' + s.id + '/' + t.id], [l.title]]);
-    h += '<div class="lesson-top" data-level="' + esc(band(l)) + '"><div style="min-width:0;flex:1 1 360px"><h1>' + esc(l.title) + '</h1><div class="meta">'
+    h += '<div class="lesson-top" data-level="' + esc(band(l)) + '"><div><h1>' + esc(l.title) + '</h1><div class="meta">'
       + (l.level ? '<a class="pill" href="#/level/' + band(l) + '">' + esc(l.levelLabel || l.level) + '</a>' : pill(l))
       + '<span>' + esc(skillName(l)) + '</span>' + (l.minutes ? '<span>· ' + l.minutes + ' min</span>' : '') + (l.audience === 'teacher' ? '<span class="tag teacher">For teachers</span>' : '') + '</div></div>';
     h += '<div class="lesson-actions">'

@@ -84,9 +84,12 @@ for (const id of fs.readdirSync(DIST)) {
     ok(!/Answer:/.test(await card.innerText()), `${id}: first mistake gives a hint, not the answer`);
     await card.getByRole('button', { name: 'Check', exact: true }).click();
     ok(/Answer:/.test(await card.innerText()), `${id}: second mistake shows the answer`);
+    const read = () => page.evaluate(([k, i]) => JSON.parse(localStorage.getItem(k))?.items[i], [`tutoring:v1:lesson:${id}`, gapId]);
+    ok((await read())?.ok === false, `${id}: the miss is saved`);
+    // headless Chromium occasionally drops a file:// localStorage write if the page reloads at once
+    await page.waitForTimeout(150);
     await page.reload();
-    const stored = await page.evaluate(([k, i]) => JSON.parse(localStorage.getItem(k)).items[i], [`tutoring:v1:lesson:${id}`, gapId]);
-    ok(stored && stored.ok === false, `${id}: the miss is remembered after reload`);
+    ok((await read())?.ok === false, `${id}: the miss is remembered after reload`);
     ok((await page.locator(`[data-id="${gapId}"]`).count()) === 1, `${id}: a missed item comes back first`);
     if (await has('[data-ex-summary]')) ok(/to revise/.test(await page.locator('[data-ex-summary]').innerText()), `${id}: summary lists what to revise`);
   }
