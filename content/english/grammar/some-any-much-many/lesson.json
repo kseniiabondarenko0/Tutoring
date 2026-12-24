@@ -1,0 +1,22 @@
+{
+  "title": "Some, any, much, many, a few",
+  "description": "Quantities: what goes with countable and uncountable nouns, tested on an empty fridge.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A2",
+  "levelLabel": "A2",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 45,
+  "scene": "food",
+  "goals": "Ask about quantities; Say how much you have",
+  "tags": [
+    "quantifiers",
+    "countable",
+    "uncountable"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 30,
+  "added": "2026-12-24"
+}

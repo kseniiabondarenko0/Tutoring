@@ -1,0 +1,22 @@
+{
+  "title": "Reported speech: he said, she asked",
+  "description": "Pass on messages, gossip responsibly and report questions without question word order.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "B1",
+  "levelLabel": "B1",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 60,
+  "scene": "news",
+  "goals": "Report statements, questions and requests",
+  "tags": [
+    "reported speech",
+    "indirect speech",
+    "backshift"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 30,
+  "added": "2026-12-24"
+}

@@ -1,6 +1,6 @@
 {
   "title": "Phrase list: confusing verbs (A2–B1+)",
-  "description": "Устойчивые сочетания к урокам про глаголы-близнецы: see/look/watch, say/tell/speak/talk, make/do, get/take/have и фразовые глаголы, с переводом и примером.",
+  "description": "Verbs that learners mix up, with example phrases.",
   "type": "reference",
   "level": "A2",
   "levelLabel": "A2–B1+",
@@ -13,5 +13,7 @@
     "phrasal verbs"
   ],
   "order": 10,
-  "entry": "content.md"
+  "entry": "content.md",
+  "skill": "vocabulary",
+  "scene": "letter"
 }

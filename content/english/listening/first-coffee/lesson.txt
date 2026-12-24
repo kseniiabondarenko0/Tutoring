@@ -1,0 +1,52 @@
+@words Before you listen
+coffee | a hot brown drink | A coffee, please.
+tea | a hot drink from leaves | Tea with milk.
+water | you drink it, no colour | Still water, please.
+small | not big | A small tea.
+large | very big | A large coffee.
+please | the polite word | Coffee, please.
+here | in this place | For here, thanks.
+@listen At the counter
+Barista: Hi! What can I get you?
+Lee: A coffee, please.
+Barista: Small or large?
+Lee: Small, please.
+Barista: With milk?
+Lee: No, thank you.
+Barista: For here or to take away?
+Lee: To take away.
+Barista: That's two euros.
+Lee: Here you are. Thank you!
+@quiz What happened?
+? What does Lee order?
++ a coffee
+- a tea | Listen to Lee's first line.
+- water
+! "A coffee, please."
+? What size?
++ small
+- large
+- medium
+! Lee says "Small, please."
+? Does Lee want milk?
++ No
+- Yes | Lee says "No, thank you."
+! No milk.
+~ Make the question. :: what can I get you? :: This is what staff say first.
+@scenario Now you order
+setup: You are at the counter. You want a large tea for here.
+Barista: Hi! What can I get you?
++ A tea, please. | Short and polite.
+- Give me tea. | Without "please" it sounds rude.
+- I am tea. | That means you are a drink.
+Barista: Small or large?
++ Large, please. | Perfect.
+- Yes. | The barista asked you to choose.
+- Big tea me. | Say "Large, please."
+Barista: For here or to take away?
++ For here, please. | Done.
+- Here is it. | Say "For here".
+! Keep it short: the thing, then "please".
+@speak Swap roles
+- One is the barista, one is the customer. Order three different drinks.
+- Add a mistake on purpose ("large" instead of "small") and correct it: "No, small, please."

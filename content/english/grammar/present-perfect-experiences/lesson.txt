@@ -1,0 +1,48 @@
+@warmup Truth or lie
+Say two true things and one lie with "I have…". | I've eaten snails. I've met a minister.
+@rule The bridge
+Experience | have / has + past participle | I've been to Peru.; She's never flown. | No time given.
+Details | past simple | I went in 2022.; It was amazing. | A finished time means past simple.
+been / gone | been = went and came back · gone = still there | He's been to Rome.; He's gone to Rome. |
+@quiz Participles
+= I've never ___ (ride) a horse. :: ridden :: ride, rode, ridden.
+= Has she ever ___ (eat) octopus? :: eaten :: eat, ate, eaten.
+= We've ___ (see) that film twice. :: seen :: see, saw, seen.
+= He has ___ (break) his arm. :: broken :: break, broke, broken.
+@quiz Perfect or past?
+? ___ you ever been on TV?
++ Have
+- Did
+- Are
+! Experience: have you ever.
+? I ___ to Spain last year.
++ went
+- have been | "Last year" is a finished time.
+- have gone
+! Past simple with a finished time.
+^ I have *saw* a shark. :: seen :: have + participle.
+^ *Did you ever try* skiing? Correct the start: ___ you ever tried skiing? :: Have :: Experience question.
+? "Where's Mum?" — "She's ___ to the shop. Back soon."
++ gone
+- been | "Been" means she already returned.
+- going
+! Still there: gone.
+@scenario At a party
+setup: You meet someone who travels a lot.
+Jo: I've just come back from Iceland.
++ Really? I've never been. When did you go? | Experience, then a past question.
+- Really? When have you gone? | "When" needs the past simple.
+- Really? I never was. | Say "I've never been".
+Jo: I went in February. It was freezing.
++ Did you see the northern lights? | Details: past simple.
+- Have you seen the northern lights in February? | The time is finished: use "did".
+- Do you see lights? | That asks about habits.
+Jo: Twice! Have you ever seen them?
++ No, I haven't, but I'd love to. | Short answer with have.
+- No, I didn't ever. | The question uses "have".
+- No, I don't. | Wrong auxiliary.
+! Open with "Have you ever", continue with "When / Did".
+@speak Ever survey
+- Make four "Have you ever…?" questions. Ask until someone says yes, then get three details.
+@links More
+British Council: present perfect reference | https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-perfect

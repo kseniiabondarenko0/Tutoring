@@ -1,6 +1,6 @@
 {
   "title": "Wortschatz Einheit 11",
-  "description": "Тренажёр лексики курса DaF A2: блоки 11A, 11B, 11C, Perfekt и Präteritum. Прогресс хранится в браузере, есть сброс.",
+  "description": "German vocabulary trainer for Unit 11, with spaced repetition.",
   "type": "lesson",
   "level": "A2",
   "lang": "de",
@@ -12,5 +12,7 @@
     "Präteritum"
   ],
   "order": 10,
-  "entry": "index.html"
+  "entry": "index.html",
+  "skill": "vocabulary",
+  "scene": "shop"
 }

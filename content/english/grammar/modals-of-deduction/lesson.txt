@@ -1,0 +1,41 @@
+@table How sure are you?
+certainty | present | past
+almost sure it's true | must be | must have been
+possible | might / may / could be | might have been
+almost sure it's false | can't be | can't have been
+@quiz Deduce
+? The lights are off and the car is gone. They ___ out.
++ must be
+- can't be
+- must have be
+! Strong evidence: must.
+? She's just eaten three sandwiches. She ___ hungry.
++ can't be
+- mustn't be | For deduction the opposite of "must" is "can't".
+- might not to be
+! Logically impossible: can't.
+? The ground is wet. It ___ rained in the night.
++ must have
+- must
+- can't have
+! Past deduction: must have + participle.
+= He didn't answer. He might ___ (fall) asleep. :: have fallen :: might have + participle.
+^ You *mustn't* be serious! You're joking. :: can't :: Disbelief: can't be.
+^ She must have *went* home. :: gone :: have + past participle.
+~ Put the words in order. :: somebody could have left the window open :: modal + have + participle.
+@reading The evidence
+At 7 a.m. Ines finds the butter on the floor and tiny greasy prints across the table. The kitchen window was closed all night. Her flatmate, Jon, says he got home at midnight and went straight to bed. There is a single ginger hair on Jon's black coat. Ines does not own anything ginger. Neither, officially, does Jon.
+@quiz Solve it
+? Which is the best conclusion?
++ Jon must have brought an animal home.
+- Someone can't have been in the kitchen.
+- The butter might have walked.
+! Closed window, ginger hair, greasy prints.
+? The visitor ___ come through the window.
++ can't have
+- must have
+- should have
+! The window was closed all night.
+@speak Picture detective
+- Look at a photo of a stranger's desk or bag. Make six deductions and defend each.
+- Sherlock game: your partner gives three clues about their weekend.

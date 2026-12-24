@@ -1,0 +1,22 @@
+{
+  "title": "Can I try it on?",
+  "description": "Shop language: sizes, colours, prices and returning something.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A1",
+  "levelLabel": "A1",
+  "lang": "en",
+  "skill": "speaking",
+  "minutes": 45,
+  "scene": "shop",
+  "goals": "Buy clothes and ask for a different size",
+  "tags": [
+    "shopping",
+    "role play",
+    "functional language"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

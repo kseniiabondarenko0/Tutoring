@@ -1,0 +1,40 @@
+@listen Booking
+Receptionist: Green Street Clinic, good morning.
+Patient: Hello. I'd like to see a doctor, please. My back really hurts.
+Receptionist: We have Thursday at quarter past three, or Friday at nine.
+Patient: Is there anything today?
+Receptionist: Only if it's urgent. Is it?
+Patient: No, I suppose not. Thursday, please.
+@quiz The phone call
+? What is the problem?
++ back pain
+- a headache
+- a cough
+! "My back really hurts."
+? When is the appointment?
++ Thursday 3.15
+- Friday 9.00
+- Thursday 2.45 | "Quarter past" is after three.
+! Quarter past three.
+? Why not today?
++ It is not urgent.
+- The clinic is closed.
+- The doctor is ill.
+! "Only if it's urgent."
+@listen In the room
+Doctor: So, how long have you had this pain?
+Patient: About two weeks. It's worse when I sit.
+Doctor: Do you sit a lot at work?
+Patient: Ten hours a day.
+Doctor: Right. Stand up every hour, walk for twenty minutes each day, and come back in two weeks if it's no better.
+@quiz The advice
+% What does the doctor say? :: do it / not mentioned :: stand up every hour>1|walk every day>1|stay in bed>2|take antibiotics>2|come back if no better>1 :: Listen for imperatives.
+? How long has the patient had the pain?
++ two weeks
+- two days
+- two months
+! "About two weeks."
+@speak Role play
+- Book an appointment by phone, sitting back to back so you cannot see each other.
+@links More listening
+British Council: A2 listening | https://learnenglish.britishcouncil.org/free-resources/listening/a2

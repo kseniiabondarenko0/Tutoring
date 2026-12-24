@@ -1,0 +1,23 @@
+{
+  "title": "There is, there are: what's in the room?",
+  "description": "Describe rooms and neighbourhoods, with prepositions of place.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A1",
+  "levelLabel": "A1",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 45,
+  "scene": "home",
+  "goals": "Describe a room; Say where things are",
+  "tags": [
+    "there is",
+    "there are",
+    "prepositions",
+    "house"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 30,
+  "added": "2026-12-24"
+}

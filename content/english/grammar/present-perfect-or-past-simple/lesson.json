@@ -1,0 +1,24 @@
+{
+  "title": "Present Perfect or Past Simple?",
+  "description": "The classic B1 headache, sorted by one question: is the time finished?",
+  "type": "lesson",
+  "audience": "student",
+  "level": "B1",
+  "levelLabel": "B1",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 60,
+  "scene": "time",
+  "goals": "Choose the tense from the time reference; Give news and then details",
+  "tags": [
+    "present perfect",
+    "past simple",
+    "contrast",
+    "for",
+    "since"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

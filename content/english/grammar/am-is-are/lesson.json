@@ -1,0 +1,24 @@
+{
+  "title": "I am, you are, she is",
+  "description": "The verb \"to be\" for names, jobs, places and feelings. The first sentences a learner ever makes.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A0",
+  "levelLabel": "A0",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 40,
+  "scene": "people",
+  "goals": "Introduce yourself and another person; Ask and answer \"Are you…?\"",
+  "tags": [
+    "to be",
+    "am",
+    "is",
+    "are",
+    "beginner"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

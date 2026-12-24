@@ -1,6 +1,6 @@
 {
   "title": "Aspekt czasownika po polsku",
-  "description": "Вид глагола в польском: niedokonany и dokonany, слова-сигналы, три способа образования пар, «ложные друзья» между языками, практика.",
+  "description": "Perfective and imperfective verbs in Polish.",
   "type": "lesson",
   "level": "A2",
   "lang": "pl",
@@ -11,5 +11,7 @@
     "czasownik"
   ],
   "order": 10,
-  "entry": "index.html"
+  "entry": "index.html",
+  "skill": "grammar",
+  "scene": "time"
 }

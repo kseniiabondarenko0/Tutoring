@@ -1,0 +1,22 @@
+@rule Two jobs
+Plan | am / is / are going to + verb | I'm going to study Japanese.; We aren't going to drive. | You decided before speaking.
+Prediction | something you can see | Look at those clouds. It's going to rain. | The evidence is in front of you.
+@quiz Build it
+= I ___ going to call her tonight. :: am;'m :: I am going to.
+= ___ you going to take the job? :: Are :: Question: be first.
+= Watch out! That glass ___ (fall). :: is going to fall :: You can see it happening.
+~ Put the words in order. :: we are not going to stay long :: not goes after be.
+~ Put the words in order. :: what are you going to wear :: Question word + be + subject + going to.
+^ She is going to *travels* in May. :: travel :: going to + base verb.
+^ They *going* to move house. :: are going :: Do not drop "be".
+@dialogue Summer plans
+Ana: What are you going to do this summer?
+Ben: I'm going to walk part of the Camino.
+Ana: Wow. Are you going to go alone?
+Ben: No, my aunt is coming. She's going to complain every day.
+Ana: And you're going to love it.
+@speak Three envelopes
+- Say one plan for tonight, one for this year and one for "someday".
+- Look at three photos. What is going to happen next?
+@homework
+Write five plans and five things you are not going to do.

@@ -1,0 +1,23 @@
+{
+  "title": "Op-ed: the price of never waiting",
+  "description": "An argumentative essay with irony and concession. Read between the lines, then answer back.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "C1",
+  "levelLabel": "C1+",
+  "lang": "en",
+  "skill": "reading",
+  "minutes": 60,
+  "scene": "tech",
+  "goals": "Detect irony and implication; Evaluate an argument",
+  "tags": [
+    "reading",
+    "opinion",
+    "argument",
+    "implication"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

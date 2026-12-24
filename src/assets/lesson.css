@@ -1,0 +1,91 @@
+/* Lessons written in lesson.txt. Colours and fonts come from tokens.css. */
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body.lesson{--paper:var(--surface-2);--card:var(--surface);--soft:var(--muted);--lake:var(--lv);--rose:var(--lv);
+  margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--lv,var(--accent));outline-offset:2px}
+.stages{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.stages div{display:flex;gap:2px;overflow-x:auto;max-width:920px;margin:auto;padding:0 16px;scrollbar-width:none}
+.stages a{flex:none;display:flex;gap:6px;align-items:center;padding:11px 9px 9px;font-size:.82rem;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent}
+.stages a i{font-style:normal;font-weight:700;color:var(--lv)}
+.stages a.on{color:var(--ink);border-bottom-color:var(--lv)}
+.hero{max-width:920px;margin:auto;padding:44px 24px 28px;display:grid;grid-template-columns:1fr 260px;gap:28px;align-items:center}
+.eyebrow{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.lv{background:var(--lv);color:var(--bg);border-radius:6px;padding:2px 9px;letter-spacing:.04em}
+.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:1.08rem;max-width:54ch}
+.goals{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:4px;font-size:.95rem}
+.goals li::before{content:"→";color:var(--lv);font-weight:700;margin-right:9px}
+.art{color:var(--lv)}.art .scene{width:100%;height:auto}
+main{max-width:920px;margin:auto;padding:0 24px 80px}
+.blk{padding:38px 0;border-top:1px solid var(--line);scroll-margin-top:48px}
+.blk>h2{display:flex;gap:14px;align-items:baseline;font-size:1.65rem;margin-bottom:18px}
+.blk>h2 i{font:italic 400 1.5rem var(--display);color:var(--lv);min-width:1.1em}
+.hl{color:var(--lv);font-weight:700}
+.hint{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:.92rem;font-weight:600;min-height:40px}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.talk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.talk-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--lv);border-radius:var(--r);padding:18px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;font:600 1.12rem/1.35 var(--display)}
+.talk-card em{font:italic .92rem/1.4 var(--sans);color:var(--muted);visibility:hidden}
+.talk-card.open em{visibility:visible}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.rule h3{font-size:1.15rem;margin-bottom:8px}
+.rule .form{margin:0 0 10px;font:600 .9rem var(--mono);background:var(--surface-2);border-radius:8px;padding:8px 10px}
+.rule ul{margin:0;padding:0;list-style:none}.rule li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.rule .note{margin:10px 0 0;font-size:.88rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--lv);border-bottom:2px solid var(--lv)}
+.word-tools,.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.player .hint{margin:0}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.word{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.word .say{grid-row:span 3;align-self:start;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--lv);font-size:.7rem}
+.word b{font-size:1.05rem}.word .mean{color:var(--muted);font-size:.92rem}.word i{font-size:.88rem;margin-top:4px}
+.words.hidden .mean{filter:blur(6px);cursor:pointer}.words.hidden .mean.show{filter:none}
+.flash{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center}
+.flash .face{width:min(520px,90vw);min-height:260px;display:grid;place-content:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--lv);border-radius:20px;padding:28px;font:600 2rem/1.25 var(--display)}
+.flash .face small{font:400 1rem var(--sans);color:var(--muted)}
+.flash div.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.script{display:grid;gap:8px}.script[hidden]{display:none}
+.turn{margin:0;display:flex;flex-direction:column;align-items:flex-start;max-width:86%}
+.turn.v1{align-self:end;justify-self:end;align-items:flex-end}
+.turn b{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.line{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:9px 15px}
+.turn.v1 .line{border-radius:16px 4px 16px 16px;background:var(--surface-2)}
+.line.on{border-color:var(--lv);box-shadow:0 0 0 2px var(--lv)}
+.passage{font:1.13rem/1.8 var(--display);max-width:66ch;border-left:3px solid var(--lv);padding-left:22px}
+.passage.model{font-family:var(--sans);font-size:1rem;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--lv);border-radius:var(--r);padding:6px 22px}
+.tasks{counter-reset:t;list-style:none;padding:0;display:grid;gap:10px}
+.tasks li{counter-increment:t;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:14px}
+.tasks li::before{content:counter(t);font:italic 1.3rem var(--display);color:var(--lv)}
+.roles,.taboo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;align-self:start}
+.role summary{cursor:pointer;font:600 1.15rem var(--display);color:var(--lv)}
+.hw{padding-left:20px}.hw li{margin-bottom:8px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.links a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.links a:hover{border-color:var(--lv)}.links span{font-size:.82rem;color:var(--muted)}
+.timer{display:flex;gap:10px;align-items:center;margin-top:16px;font:600 1.2rem var(--mono)}
+.timer .t{min-width:62px}.timer.done .t{color:var(--accent)}
+.teacher-only{display:none}
+:root[data-teacher=on] .teacher-only{display:block}
+:root[data-teacher=on] .blk-teacher{background:var(--accent-soft);border:0;border-radius:var(--r);padding:24px}
+.worksheet{display:none}
+@media (max-width:700px){.hero{grid-template-columns:1fr;padding-top:24px}.art{max-width:110px;order:-1}.turn{max-width:95%}}
+@media print{
+  :root,:root[data-theme=dark]{--bg:#fff;--surface:#fff;--surface-2:#fff;--ink:#000;--muted:#333;--line:#bbb;color-scheme:light}
+  body.lesson{font-size:12px}
+  .stages,.player,.word-tools,.timer,.hint,.art,.flash,.say,.blk-quiz,.blk-scenario,.blk-write,.blk-timed,.blk-summary,.blk-links,.blk-warmup .talk-card em{display:none!important}
+  .blk{padding:12px 0}.hero{display:block;padding:0 24px}
+  .words{grid-template-columns:1fr 1fr}.word,.rule,.talk-card{break-inside:avoid;min-height:0}
+  .script[hidden]{display:none}
+  .worksheet{display:block;max-width:920px;margin:auto;padding:0 24px}
+  .worksheet p{break-inside:avoid;margin:10px 0}.worksheet .key{break-before:page;columns:2}
+  .blank{display:block;border-bottom:1px solid #888;height:26px}
+}

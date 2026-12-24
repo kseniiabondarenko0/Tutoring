@@ -1,6 +1,6 @@
 {
   "title": "Miejscownik po polsku",
-  "description": "Конспект урока (60 мин, 1-on-1) для русско- и украиноязычных учеников: Miejscownik после предлогов w, na, o, przy, po; чередования согласных, практика.",
+  "description": "The Polish locative case: forms, uses and practice.",
   "type": "lesson",
   "level": "A2",
   "lang": "pl",
@@ -12,5 +12,7 @@
   ],
   "series": "Cykl przypadków",
   "order": 10,
-  "entry": "index.html"
+  "entry": "index.html",
+  "skill": "grammar",
+  "scene": "city"
 }

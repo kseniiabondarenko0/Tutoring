@@ -1,12 +1,18 @@
 {
   "title": "Synonyms That Work — IELTS C1",
-  "description": "Точные синонимы для IELTS Writing: видео, карточки, выбор слова, предлоги, перефразирование, speaking, Final Boss, ДЗ и ключ.",
+  "description": "Ten vocabulary upgrades for IELTS writing, and the catch with each one.",
   "type": "lesson",
   "level": "C1",
   "lang": "en",
   "exercises": true,
   "added": "2026-12-13",
-  "tags": ["synonyms", "IELTS writing", "vocabulary"],
+  "tags": [
+    "synonyms",
+    "IELTS writing",
+    "vocabulary"
+  ],
   "order": 11,
-  "entry": "index.html"
+  "entry": "index.html",
+  "skill": "vocabulary",
+  "scene": "idea"
 }

@@ -1,0 +1,22 @@
+{
+  "title": "Reading signs around town",
+  "description": "Real-world reading for starters: open, closed, push, pull and friends.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A0",
+  "levelLabel": "A0",
+  "lang": "en",
+  "skill": "reading",
+  "minutes": 30,
+  "scene": "city",
+  "goals": "Understand common signs",
+  "tags": [
+    "signs",
+    "travel",
+    "survival english"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

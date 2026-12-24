@@ -1,0 +1,22 @@
+{
+  "title": "The alphabet: can you spell that?",
+  "description": "Letter names, the pairs that cause trouble, and how to spell your name on the phone.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A0",
+  "levelLabel": "A0",
+  "lang": "en",
+  "skill": "vocabulary",
+  "minutes": 30,
+  "scene": "letter",
+  "goals": "Spell your name and email address; Understand a spelled word",
+  "tags": [
+    "alphabet",
+    "spelling",
+    "pronunciation"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

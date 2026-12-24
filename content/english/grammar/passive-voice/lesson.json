@@ -1,6 +1,6 @@
 {
-  "title": "Passive Voice — конспект (B1)",
-  "description": "Утворення й вживання Passive Voice: be + V3 у різних часах, активне → пасивне за 3 кроки, типові помилки, самоперевірка та посилання на практику.",
+  "title": "Passive Voice: notes (B1)",
+  "description": "Notes on the passive voice with forms, uses and examples (in Ukrainian and English).",
   "type": "notes",
   "level": "B1",
   "lang": "uk",
@@ -11,5 +11,7 @@
     "tenses"
   ],
   "order": 50,
-  "entry": "content.md"
+  "entry": "content.md",
+  "skill": "grammar",
+  "scene": "news"
 }

@@ -1,0 +1,46 @@
+@warmup Set the stage
+Which sounds like a film trailer: "I have never seen this" or "Never have I seen this"? | The second one, because …
+@table Trigger and pattern
+trigger | pattern
+Never / Rarely / Seldom | + auxiliary + subject
+Not only … | inverted first clause, normal second
+No sooner … than | had + subject + participle
+Hardly / Scarcely … when | had + subject + participle
+Only when / Only after | inversion in the MAIN clause
+Under no circumstances | should / must + subject
+Had / Were / Should | replaces "if"
+@quiz Invert
+= Never ___ such a mess. (I / see, present perfect) :: have I seen :: Auxiliary before subject. :: Three words.
+= Not only ___ late, but he also forgot the slides. (he / be, past) :: was he :: "Be" inverts without an auxiliary.
+= No sooner ___ sat down than the alarm rang. (we) :: had we :: No sooner had … than.
+= Only after the audit ___ the error. (they / discover) :: did they discover :: Inversion in the main clause, with "did". :: Past simple needs an auxiliary.
+= ___ you require assistance, please ring. (formal "if") :: Should :: Should = if, politely.
+? Which is correct?
++ Only then did I understand.
+- Only then I did understand.
+- Only then understood I.
+! did + subject + base.
+^ Hardly had I arrived *than* the phone rang. :: when :: Hardly … when; no sooner … than.
+^ Under no circumstances *you should* open this. :: should you :: Invert after the negative phrase.
+~ Put the words in order. :: rarely do we receive complaints of this kind :: Rarely + do + subject.
+@reading In the wild
+Seldom has a product launch gone so publicly wrong. Not only did the app crash within minutes, but it also sent every user the same welcome message forty times. Had the team tested it with more than a dozen people, they might have noticed.
+@quiz Register
+? Where would inversion sound most natural?
++ a formal report or a speech
+- a text to a flatmate
+- ordering coffee
+! It is marked, formal English.
+? Rewrite in neutral English: "Had the team tested it, …"
++ If the team had tested it, …
+- The team had tested it, …
+- Did the team test it, …
+! Inverted third conditional.
+@speak Deliver the speech
+- Give a 60-second acceptance speech for a ridiculous award, using three inversions.
+@links Reference
+British Council C1: emphasis and inversion | https://learnenglish.britishcouncil.org/free-resources/grammar/c1/emphasis-cleft-sentences-inversion-auxiliaries
+British Council C1: inversion in conditionals | https://learnenglish.britishcouncil.org/free-resources/grammar/c1/inversion-conditionals
+Cambridge Grammar: inversion | https://dictionary.cambridge.org/grammar/british-grammar/inversion
+@teacher
+One inversion per paragraph is emphasis; three is a parody. Make learners justify each.

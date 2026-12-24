@@ -3,68 +3,74 @@
   'use strict';
   var T = window.T, esc = T.esc, I = T.icon;
   var V = (window.V = {});
+  var SCENES = window.TUTORING_SCENES || {};
+  var WORDS = window.TUTORING_WORDS || [];
+  var LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
+  var band = function (l) { return l.level === 'C2' ? 'C1' : l.level; };
 
-  var LVL_NONE = 'none';
-  // материалы без уровня образуют категорию Guides; IELTS остаётся только в своей теме
-  var lvlKey = function (l) { return l.level || (l.topic === 'ielts' ? '' : LVL_NONE); };
-  var lvlText = function (l) { return l.levelLabel || l.level || ''; };
-  var href = function (hash) { return '#/' + hash; };
   V.lessonHref = function (l) { return '#/lesson/' + l.id; };
+  var scene = function (name) { return SCENES[name] || SCENES.idea || ''; };
+  var lessons = function (n) { return T.count(n, 'lesson'); };
+  var at = function (level) { return T.lessons.filter(function (l) { return band(l) === level; }); };
+  function pill(l) { return l.level ? '<span class="pill">' + esc(l.levelLabel || l.level) + '</span>' : l.levelLabel ? '<span class="pill">' + esc(l.levelLabel) + '</span>' : ''; }
+  function skillName(l) { return T.SKILLS[l.skill] || T.topic(l.subject, l.topic).title; }
 
   // ───────── building blocks ─────────
-  function badges(l, withNew) {
-    var b = [];
-    if (lvlText(l)) b.push('<span class="badge lvl">' + esc(lvlText(l)) + '</span>');
-    b.push('<span class="badge">' + esc(T.TYPE[l.type] || l.type) + '</span>');
-    if (l.audience === 'teacher') b.push('<span class="badge teacher">Для преподавателя</span>');
-    if (l.exercises) b.push('<span class="badge ex">Упражнения</span>');
-    if (withNew !== false && T.isNew(l)) b.push('<span class="badge new">Новое</span>');
-    return '<div class="badges">' + b.join('') + '</div>';
-  }
-
   function card(l, o) {
     o = o || {};
-    var s = T.subject(l.subject), t = T.topic(l.subject, l.topic);
+    var s = T.subject(l.subject);
     var done = T.done.has(l.id), fav = T.fav.has(l.id);
-    var h = '<article class="card' + (done ? ' is-done' : '') + '" style="--c:' + esc(s.color) + '">';
-    h += '<div class="cat"><span>' + esc(s.title) + '</span><span>›</span><span>' + esc(t.title) + '</span></div>';
-    h += '<div class="acts">'
-      + '<button class="icon-btn done' + (done ? ' on' : '') + '" data-act="done" data-id="' + l.id + '" aria-pressed="' + done + '" title="' + (done ? 'Снять отметку «пройдено»' : 'Отметить пройденным') + '" aria-label="Отметить пройденным">' + I('check', '') + '</button>'
-      + '<button class="icon-btn fav' + (fav ? ' on' : '') + '" data-act="fav" data-id="' + l.id + '" aria-pressed="' + fav + '" title="' + (fav ? 'Убрать из избранного' : 'В избранное') + '" aria-label="В избранное">' + I('star', '') + '</button></div>';
+    var h = '<article class="card' + (done ? ' is-done' : '') + '" data-level="' + esc(band(l)) + '">';
+    h += '<div class="top"><div class="meta">' + pill(l) + '<span>' + esc(s.id === 'english' ? skillName(l) : s.title) + '</span></div>'
+      + (l.scene ? '<span class="thumb">' + scene(l.scene) + '</span>' : '') + '</div>';
     h += '<h3><a href="' + V.lessonHref(l) + '">' + (o.toks ? T.highlight(l.title, o.toks) : esc(l.title)) + '</a></h3>';
-    if (o.snippet) h += '<p class="snip">' + o.snippet + '</p>';
-    else h += '<p>' + (o.toks ? T.highlight(l.description, o.toks) : esc(l.description)) + '</p>';
-    h += '<div class="foot-row">' + badges(l);
-    if (o.print) h += '<a class="btn sm" href="#/lesson/' + l.id + '?print=1" title="Открыть версию для печати">' + I('printer') + ' Печать</a>';
-    else if (o.date) h += '<span class="badge">' + esc(T.fmtDate(l.added)) + '</span>';
-    h += '</div></article>';
-    return h;
+    h += '<p>' + (o.snippet || (o.toks ? T.highlight(l.description, o.toks) : esc(l.description))) + '</p>';
+    h += '<div class="bottom">';
+    if (l.minutes) h += '<span>' + l.minutes + ' min</span>';
+    if (l.type !== 'lesson') h += '<span class="tag">' + esc(T.TYPE[l.type]) + '</span>';
+    if (l.audience === 'teacher') h += '<span class="tag teacher">For teachers</span>';
+    if (o.date) h += '<span>' + esc(T.fmtDate(l.added)) + '</span>';
+    if (o.print) h += '<a class="btn sm" href="#/lesson/' + l.id + '?print=1">' + I('printer') + ' Print</a>';
+    h += '<span class="acts">'
+      + '<button type="button" class="icon-btn done' + (done ? ' on' : '') + '" data-act="done" data-id="' + l.id + '" aria-pressed="' + done + '" title="Mark as taught" aria-label="Mark as taught">' + I('check') + '</button>'
+      + '<button type="button" class="icon-btn fav' + (fav ? ' on' : '') + '" data-act="fav" data-id="' + l.id + '" aria-pressed="' + fav + '" title="Save" aria-label="Save">' + I('star') + '</button></span>';
+    return h + '</div></article>';
   }
   V.card = card;
-
-  function grid(list, o) {
-    return '<div class="grid">' + list.map(function (l) { return card(l, o); }).join('') + '</div>';
-  }
+  function grid(list, o) { return '<div class="grid">' + list.map(function (l) { return card(l, o); }).join('') + '</div>'; }
   function empty(title, text, action) {
     return '<div class="empty"><b>' + esc(title) + '</b>' + esc(text || '') + (action ? '<div style="margin-top:14px">' + action + '</div>' : '') + '</div>';
   }
-  function head(title, desc, crumbs) {
-    var c = '';
-    if (crumbs) c = '<nav class="crumbs" aria-label="Хлебные крошки">' + crumbs.map(function (x) {
+  function crumbs(list) {
+    return '<nav class="crumbs" aria-label="Breadcrumbs">' + list.map(function (x) {
       return x[1] ? '<a href="' + x[1] + '">' + esc(x[0]) + '</a>' : '<span aria-current="page">' + esc(x[0]) + '</span>';
     }).join('<span class="sep">›</span>') + '</nav>';
-    return c + '<div class="page-head"><h1>' + esc(title) + '</h1>' + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</div>';
+  }
+  function head(title, desc, trail) {
+    return (trail ? crumbs(trail) : '') + '<div class="page-head"><h1>' + esc(title) + '</h1>' + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</div>';
+  }
+  function section(title, n, body, more) {
+    return '<section class="section"><h2>' + esc(title) + (n != null ? ' <span class="n">' + lessons(n) + '</span>' : '') + (more ? '<a class="more" href="' + more[1] + '">' + esc(more[0]) + ' →</a>' : '') + '</h2>' + body + '</section>';
   }
   function byDateDesc(a, b) { return b.added.localeCompare(a.added) || a.title.localeCompare(b.title); }
-  V.byDateDesc = byDateDesc;
-  function lessonCount(n) { return T.count(n, 'урок', 'урока', 'уроков'); }
+  function uniq(arr) { return arr.filter(function (v, i) { return v && arr.indexOf(v) === i; }); }
+  function chip(href, label, on, n, level) {
+    return '<a class="chip' + (on ? ' on' : '') + '"' + (level ? ' data-level="' + level + '"' : '') + ' href="' + href + '"' + (on ? ' aria-current="true"' : '') + '>' + esc(label) + (n != null ? ' <span class="n">' + n + '</span>' : '') + '</a>';
+  }
 
   // ───────── filtering ─────────
+  var KEYS = ['q', 'level', 'skill', 'subject', 'topic', 'type', 'lang', 'status', 'sort'];
+  V.query = function (p) {
+    var out = [];
+    KEYS.forEach(function (k) { if (p[k]) out.push(k + '=' + encodeURIComponent(p[k])); });
+    return out.length ? '?' + out.join('&') : '';
+  };
   V.filter = function (p) {
     var list = T.lessons.slice();
     if (p.subject) list = list.filter(function (l) { return l.subject === p.subject; });
     if (p.topic) list = list.filter(function (l) { return l.topic === p.topic; });
-    if (p.level) list = list.filter(function (l) { return lvlKey(l) === p.level; });
+    if (p.level) list = list.filter(function (l) { return band(l) === p.level; });
+    if (p.skill) list = list.filter(function (l) { return l.skill === p.skill; });
     if (p.type) list = list.filter(function (l) { return l.type === p.type; });
     if (p.lang) list = list.filter(function (l) { return l.lang === p.lang; });
     if (p.status === 'new') list = list.filter(T.isNew);
@@ -79,69 +85,117 @@
       list = list.filter(function (l) { return hits[l.id]; });
       if (!p.sort) list.sort(function (a, b) { return hits[b.id].score - hits[a.id].score; });
     }
-    var sort = p.sort;
-    if (sort === 'new') list.sort(byDateDesc);
-    else if (sort === 'title') list.sort(function (a, b) { return a.title.localeCompare(b.title, 'ru'); });
-    else if (sort === 'level') list.sort(function (a, b) { return T.levelRank(a) - T.levelRank(b) || a.title.localeCompare(b.title, 'ru'); });
+    if (p.sort === 'new') list.sort(byDateDesc);
+    else if (p.sort === 'title') list.sort(function (a, b) { return a.title.localeCompare(b.title); });
+    else if (p.sort === 'level') list.sort(function (a, b) { return T.levelRank(a) - T.levelRank(b) || a.title.localeCompare(b.title); });
     return { list: list, toks: toks, hits: hits };
   };
 
-  function uniq(arr) { return arr.filter(function (v, i) { return v && arr.indexOf(v) === i; }); }
   function opt(v, label, cur) { return '<option value="' + esc(v) + '"' + (String(cur || '') === String(v) ? ' selected' : '') + '>' + esc(label) + '</option>'; }
+  function select(name, label, options, cur) {
+    return '<label>' + label + '<select name="' + name + '">' + opt('', 'All', cur) + options.map(function (o) { return opt(o[0], o[1], cur); }).join('') + '</select></label>';
+  }
 
-  function filterBar(p, fixedSubject) {
-    var levels = T.LEVELS.filter(function (x) { return T.lessons.some(function (l) { return l.level === x; }); });
-    var hasNone = T.lessons.some(function (l) { return lvlKey(l) === LVL_NONE; });
-    var types = uniq(T.lessons.map(function (l) { return l.type; }));
-    var langs = uniq(T.lessons.map(function (l) { return l.lang; }));
-    var topics = [];
-    if (p.subject) topics = T.subject(p.subject).topics;
-    var h = '<form class="filters" id="filters" role="search" aria-label="Фильтры">';
-    h += '<label class="q">Поиск<input type="search" name="q" value="' + esc(p.q || '') + '" placeholder="слово или фраза"></label>';
-    if (!fixedSubject) {
-      h += '<label>Предмет<select name="subject"><option value="">Все</option>' + T.subjects.map(function (s) { return opt(s.id, s.title, p.subject); }).join('') + '</select></label>';
-      h += '<label>Тема<select name="topic"' + (p.subject ? '' : ' disabled') + '><option value="">Все</option>' + topics.map(function (t) { return opt(t.id, t.title, p.topic); }).join('') + '</select></label>';
-    }
-    h += '<label>Уровень<select name="level"><option value="">Любой</option>' + levels.map(function (x) { return opt(x, x, p.level); }).join('') + (hasNone ? opt(LVL_NONE, 'Guides', p.level) : '') + '</select></label>';
-    h += '<label>Тип<select name="type"><option value="">Все</option>' + types.map(function (x) { return opt(x, T.TYPE[x] || x, p.type); }).join('') + '</select></label>';
-    h += '<label>Язык<select name="lang"><option value="">Все</option>' + langs.map(function (x) { return opt(x, T.LANG[x] || x, p.lang); }).join('') + '</select></label>';
-    h += '<label>Статус<select name="status">' + opt('', 'Все', p.status) + opt('new', 'Новые', p.status) + opt('todo', 'Не пройдено', p.status) + opt('done', 'Пройдено', p.status) + opt('fav', 'Избранное', p.status) + '</select></label>';
-    h += '<label>Порядок<select name="sort">' + opt('', p.q ? 'По релевантности' : 'По программе', p.sort) + opt('new', 'Сначала новые', p.sort) + opt('title', 'По алфавиту', p.sort) + opt('level', 'По уровню', p.sort) + '</select></label>';
-    h += '<button type="button" class="btn sm" data-act="reset-filters">Сбросить</button>';
+  function filterBar(p) {
+    var link = function (key, value) {
+      var next = Object.assign({}, p); next[key] = value;
+      return '#/catalog' + V.query(next);
+    };
+    var h = '<form class="filters" id="filters" data-base="catalog" role="search" aria-label="Filters">';
+    h += '<div class="chips" aria-label="Level">' + chip(link('level', ''), 'All levels', !p.level)
+      + LEVELS.map(function (x) { return chip(link('level', x), x, p.level === x, null, x); }).join('') + '</div>';
+    h += '<div class="chips" aria-label="Skill">' + chip(link('skill', ''), 'All skills', !p.skill)
+      + Object.keys(T.SKILLS).map(function (k) { return chip(link('skill', k), T.SKILLS[k], p.skill === k); }).join('') + '</div>';
+    h += '<input type="hidden" name="level" value="' + esc(p.level || '') + '"><input type="hidden" name="skill" value="' + esc(p.skill || '') + '">';
+    h += '<div class="fields"><label class="q">Filter<input type="search" name="q" value="' + esc(p.q || '') + '" placeholder="word or phrase"></label>';
+    h += select('subject', 'Subject', T.subjects.map(function (s) { return [s.id, s.title]; }), p.subject);
+    if (p.subject) h += select('topic', 'Topic', T.subject(p.subject).topics.map(function (t) { return [t.id, t.title]; }), p.topic);
+    h += select('type', 'Type', uniq(T.lessons.map(function (l) { return l.type; })).map(function (x) { return [x, T.TYPE[x] || x]; }), p.type);
+    h += select('status', 'Status', [['new', 'New'], ['todo', 'Not taught yet'], ['done', 'Taught'], ['fav', 'Saved']], p.status);
+    h += select('sort', 'Order', [['new', 'Newest'], ['title', 'A to Z'], ['level', 'By level']], p.sort);
+    h += '<button type="button" class="btn" data-act="reset-filters">Reset</button></div>';
     return h + '</form>';
   }
 
   // ───────── pages ─────────
   V.home = function () {
     var total = T.lessons.length, doneN = T.done.count();
-    var hist = T.history.all()[0], cont = hist && T.byId[hist.id];
-    var newest = T.lessons.slice().sort(byDateDesc).slice(0, 6);
-    var favs = T.fav.ids().slice(0, 3).map(function (id) { return T.byId[id]; });
-    var ex = T.lessons.filter(function (l) { return l.exercises; }).length;
-    var h = '<section class="hero"><h1>Tutoring</h1><p>Уроки, конспекты и упражнения для занятий — всё в одном месте. Откройте урок прямо на занятии или распечатайте задания.</p><div class="row">';
-    h += cont ? '<a class="btn primary" href="' + V.lessonHref(cont) + '">' + I('play') + ' Продолжить: ' + esc(cont.title.length > 38 ? cont.title.slice(0, 36) + '…' : cont.title) + '</a>'
-      : '<a class="btn primary" href="#/catalog">' + I('grid') + ' Открыть каталог</a>';
-    h += '<a class="btn" href="#/exercises">' + I('pencil') + ' Упражнения</a><a class="btn" href="#/new">' + I('zap') + ' Новое</a></div>';
-    h += '<div class="stats"><div class="stat"><b>' + total + '</b><span>' + T.plural(total, 'урок', 'урока', 'уроков') + '</span></div>'
-      + '<div class="stat"><b>' + T.subjects.length + '</b><span>' + T.plural(T.subjects.length, 'предмет', 'предмета', 'предметов') + '</span></div>'
-      + '<div class="stat"><b>' + ex + '</b><span>с упражнениями</span></div>'
-      + '<div class="stat"><b>' + doneN + ' / ' + total + '</b><span>пройдено</span></div></div></section>';
-    h += '<section class="section"><h2>Предметы</h2><div class="tiles">' + T.subjects.map(function (s) {
+    var words = WORDS.reduce(function (n, b) { return n + b.words.length; }, 0);
+    var recent = T.history.all().slice(0, 4).map(function (x) { return T.byId[x.id]; });
+    var saved = T.fav.ids().slice(0, 4).map(function (id) { return T.byId[id]; });
+    var h = '<section class="home-hero"><div><h1>What are you <em>teaching</em> today?</h1><p>' + total + ' ready-to-use materials from A0 to C1+: exercises that check themselves, listening, ' + words + ' words in word banks and printable worksheets.</p>'
+      + '<div class="row"><a class="btn primary" href="#/catalog">Browse the library</a><a class="btn" href="#/words">Word banks</a><a class="btn" href="#/exercises">Practice sheets</a></div></div>'
+      + '<div class="art">' + scene('school') + '</div></section>';
+    h += section('Choose a level', null, '<div class="ladder">' + LEVELS.map(function (x) {
+      var info = T.LEVEL_INFO[x];
+      return '<a class="step" data-level="' + x + '" href="#/level/' + x + '"><b>' + x + '</b><strong>' + info[0] + '</strong><span>' + info[1] + '</span><small>' + lessons(at(x).length) + '</small></a>';
+    }).join('') + '</div>');
+    var art = { grammar: 'idea', vocabulary: 'letter', listening: 'music', reading: 'news', speaking: 'talk', writing: 'work' };
+    h += section('Or a skill', null, '<div class="skills">' + Object.keys(T.SKILLS).map(function (k) {
+      var n = T.lessons.filter(function (l) { return l.skill === k; }).length;
+      return '<a class="skill" href="#/catalog?skill=' + k + '">' + scene(art[k]) + '<b>' + T.SKILLS[k] + '</b><small>' + lessons(n) + '</small></a>';
+    }).join('') + '</div>');
+    if (recent.length) h += section('Pick up where you left off', null, grid(recent), ['History', '#/history']);
+    if (saved.length) h += section('Saved', null, grid(saved), ['All saved', '#/favorites']);
+    h += section('Recently added', null, grid(T.lessons.slice().sort(byDateDesc).slice(0, 8), {}), ['All new', '#/new']);
+    h += section('Subjects', null, '<div class="subjects">' + T.subjects.map(function (s) {
       var n = T.lessons.filter(function (l) { return l.subject === s.id; }).length;
-      return '<a class="tile" style="--c:' + esc(s.color) + '" href="#/subject/' + s.id + '"><span class="ico">' + esc(s.icon) + '</span><h3>' + esc(s.title) + '</h3><p>' + esc(s.description) + '</p><span class="meta">' + lessonCount(n) + ' · ' + T.count(s.topics.length, 'тема', 'темы', 'тем') + '</span></a>';
-    }).join('') + '</div></section>';
-    h += '<section class="section"><h2>Недавно добавлено <a class="more" href="#/new">Все новинки →</a></h2>' + grid(newest, { date: true }) + '</section>';
-    if (favs.length) h += '<section class="section"><h2>Избранное <a class="more" href="#/favorites">Все →</a></h2>' + grid(favs) + '</section>';
-    return { title: 'Главная', html: h };
+      return '<a class="subj" style="--c:' + esc(s.color) + '" href="#/subject/' + s.id + '"><i>' + esc(s.icon) + '</i><span><b>' + esc(s.title) + '</b><small>' + lessons(n) + '</small></span></a>';
+    }).join('') + '</div>' + '<p class="result-count">Taught so far: <b>' + doneN + '</b> of ' + total + '</p>');
+    return { title: 'Home', html: h };
+  };
+
+  V.level = function (id) {
+    if (LEVELS.indexOf(id) < 0) return V.notFound();
+    var info = T.LEVEL_INFO[id], list = at(id);
+    var h = crumbs([['Home', '#/'], ['Library', '#/catalog'], [id]]);
+    h += '<div class="page-head level-head" data-level="' + id + '"><h1><b>' + id + '</b> ' + info[0] + '</h1><p>' + info[1] + ' ' + lessons(list.length) + '.</p></div>';
+    h += '<div class="chips" aria-label="Levels">' + LEVELS.map(function (x) { return chip('#/level/' + x, x, x === id, at(x).length, x); }).join('') + '</div>';
+    var english = list.filter(function (l) { return l.subject === 'english'; });
+    Object.keys(T.SKILLS).concat('').forEach(function (k) {
+      var items = english.filter(function (l) { return (T.SKILLS[l.skill] ? l.skill : '') === k; });
+      if (items.length) h += section(T.SKILLS[k] || 'More', items.length, grid(items));
+    });
+    var other = list.filter(function (l) { return l.subject !== 'english'; });
+    if (other.length) h += section('Other subjects', other.length, grid(other));
+    if (!list.length) h += empty('Nothing here yet', 'No materials at this level.');
+    return { title: id + ' ' + info[0], html: h };
+  };
+
+  V.words = function (p) {
+    var level = p.level || '', q = T.norm((p.q || '').trim());
+    var link = function (x) { return '#/words' + V.query({ level: x, q: p.q }); };
+    var h = head('Word banks', 'Every word list in the library. Tap a word to see what it means, or copy a whole list for your board or flashcard app.', [['Home', '#/'], ['Word banks']]);
+    h += '<form class="filters" id="filters" data-base="words" role="search" aria-label="Filters"><div class="chips">' + chip(link(''), 'All levels', !level)
+      + LEVELS.map(function (x) { return chip(link(x), x, level === x, null, x); }).join('') + '</div>'
+      + '<input type="hidden" name="level" value="' + esc(level) + '"><div class="fields"><label class="q">Find a word or topic<input type="search" name="q" value="' + esc(p.q || '') + '" placeholder="airport, happy, make…"></label></div></form>';
+    var shown = 0, total = 0, banks = '';
+    WORDS.filter(function (b) { return T.byId[b.id]; })
+      .sort(function (a, b) { return T.levelRank(T.byId[a.id]) - T.levelRank(T.byId[b.id]); })
+      .forEach(function (b) {
+        var l = T.byId[b.id];
+        if (level && band(l) !== level) return;
+        var whole = !q || T.norm(l.title).indexOf(q) >= 0;
+        var list = whole ? b.words : b.words.filter(function (w) { return T.norm(w[0] + ' ' + (w[1] || '')).indexOf(q) >= 0; });
+        if (!list.length) return;
+        shown++; total += list.length;
+        banks += '<article class="bank" data-level="' + esc(band(l)) + '"><div class="hd">' + pill(l) + '<button type="button" class="btn sm" data-act="copy-words" data-id="' + l.id + '">Copy list</button></div>'
+          + '<h3><a href="' + V.lessonHref(l) + '">' + esc(l.title) + '</a></h3><div class="wchips">' + list.map(function (w) {
+            return '<button type="button" class="wchip" aria-expanded="false"><b>' + esc(w[0]) + '</b><span> — ' + esc(w[1] || '') + '</span></button>';
+          }).join('') + '</div></article>';
+      });
+    h += '<p class="result-count" role="status">' + T.count(total, 'word') + ' in ' + T.count(shown, 'list') + '</p>';
+    h += shown ? '<div class="banks">' + banks + '</div>' : empty('No words found', 'Try another word or level.');
+    return { title: 'Word banks', html: h };
   };
 
   V.catalog = function (p) {
     var r = V.filter(p);
-    var h = head('Каталог', 'Все материалы: фильтруйте по предмету, теме, уровню и типу.', [['Главная', '#/'], ['Каталог']]);
-    h += filterBar(p, false);
-    h += '<p class="result-count" role="status" aria-live="polite">Найдено: ' + lessonCount(r.list.length) + (p.q && !T.searchReady() ? ' (идёт загрузка поиска по тексту…)' : '') + '</p>';
-    h += r.list.length ? grid(r.list, { toks: r.toks }) : empty('Ничего не найдено', 'Попробуйте убрать часть фильтров.', '<button class="btn" data-act="reset-filters">Сбросить фильтры</button>');
-    return { title: 'Каталог', html: h, needSearch: !!p.q };
+    var h = head('Library', 'Filter by level, skill or subject.', [['Home', '#/'], ['Library']]);
+    h += filterBar(p);
+    h += '<p class="result-count" role="status" aria-live="polite">Found: ' + lessons(r.list.length) + (p.q && !T.searchReady() ? ' (loading full-text search…)' : '') + '</p>';
+    h += r.list.length ? grid(r.list, { toks: r.toks }) : empty('Nothing found', 'Try removing a filter.', '<button type="button" class="btn" data-act="reset-filters">Reset filters</button>');
+    return { title: 'Library', html: h, needSearch: !!p.q };
   };
 
   V.subject = function (sid, tid, p) {
@@ -149,136 +203,127 @@
     if (!s) return V.notFound();
     var topic = tid ? s.topics.filter(function (t) { return t.id === tid; })[0] : null;
     if (tid && !topic) return V.notFound();
-    p = Object.assign({}, p, { subject: sid, topic: tid || '' });
-    var r = V.filter(p);
     var all = T.lessons.filter(function (l) { return l.subject === sid; });
-    var crumbs = [['Главная', '#/'], ['Каталог', '#/catalog'], topic ? [s.title, '#/subject/' + sid] : [s.title]];
-    if (topic) crumbs.push([topic.title]);
-    var h = head(topic ? s.title + ' · ' + topic.title : s.title, topic ? (topic.description || s.description) : s.description, crumbs);
-    // topic + level chips
-    h += '<div class="chips" aria-label="Темы"><a class="chip' + (!tid ? ' on' : '') + '" href="#/subject/' + sid + '">Все темы <span class="n">' + all.length + '</span></a>'
-      + s.topics.map(function (t) {
-        var n = all.filter(function (l) { return l.topic === t.id; }).length;
-        return '<a class="chip' + (tid === t.id ? ' on' : '') + '" href="#/subject/' + sid + '/' + t.id + '">' + esc(t.title) + ' <span class="n">' + n + '</span></a>';
-      }).join('') + '</div>';
     var scope = all.filter(function (l) { return !tid || l.topic === tid; });
-    var lv = uniq(scope.map(lvlKey).filter(Boolean)).sort(function (a, b) {
-      var ia = T.LEVELS.indexOf(a), ib = T.LEVELS.indexOf(b);
-      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-    });
+    var list = scope.filter(function (l) { return !p.level || band(l) === p.level; });
+    var trail = [['Home', '#/'], ['Library', '#/catalog'], topic ? [s.title, '#/subject/' + sid] : [s.title]];
+    if (topic) trail.push([topic.title]);
+    var title = topic ? s.title + ' · ' + topic.title : s.title;
+    var h = head(title, topic ? (topic.description || s.description) : s.description, trail);
+    h += '<div class="chips" aria-label="Topics">' + chip('#/subject/' + sid, 'All topics', !tid, all.length)
+      + s.topics.map(function (t) { return chip('#/subject/' + sid + '/' + t.id, t.title, tid === t.id, all.filter(function (l) { return l.topic === t.id; }).length); }).join('') + '</div>';
     var base = '#/subject/' + sid + (tid ? '/' + tid : '');
-    h += '<div class="chips" aria-label="Уровни"><a class="chip' + (!p.level ? ' on' : '') + '" href="' + base + '">Любой уровень</a>'
-      + lv.map(function (x) {
-        var n = scope.filter(function (l) { return lvlKey(l) === x; }).length;
-        return '<a class="chip' + (p.level === x ? ' on' : '') + '" href="' + base + '?level=' + x + '">' + (x === LVL_NONE ? 'Guides' : x) + ' <span class="n">' + n + '</span></a>';
-      }).join('') + '</div>';
-    if (!r.list.length) h += empty('Здесь пока пусто', 'В этом разделе нет материалов выбранного уровня.');
-    else if (tid) h += grid(r.list);
+    var lv = LEVELS.filter(function (x) { return scope.some(function (l) { return band(l) === x; }); });
+    if (lv.length > 1) h += '<div class="chips" aria-label="Levels" style="margin-top:8px">' + chip(base, 'All levels', !p.level)
+      + lv.map(function (x) { return chip(base + '?level=' + x, x, p.level === x, scope.filter(function (l) { return band(l) === x; }).length, x); }).join('') + '</div>';
+    if (!list.length) h += empty('Nothing here yet', 'No materials at this level.');
+    else if (tid) h += '<section class="section">' + grid(list) + '</section>';
     else s.topics.forEach(function (t) {
-      var items = r.list.filter(function (l) { return l.topic === t.id; });
-      if (!items.length) return;
-      h += '<section class="section"><h2>' + esc(t.title) + ' <span class="n">' + lessonCount(items.length) + '</span><a class="more" href="#/subject/' + sid + '/' + t.id + '">Открыть тему →</a></h2>' + grid(items) + '</section>';
+      var items = list.filter(function (l) { return l.topic === t.id; });
+      if (items.length) h += section(t.title, items.length, grid(items), ['Open topic', '#/subject/' + sid + '/' + t.id]);
     });
-    return { title: topic ? s.title + ' · ' + topic.title : s.title, html: h };
+    return { title: title, html: h };
   };
 
-  V.exercises = function () {
-    var list = T.lessons.filter(function (l) { return l.exercises || l.type === 'homework'; });
-    var h = head('Упражнения', 'Уроки с интерактивными заданиями и домашние задания. Кнопка «Печать» открывает урок и вызывает диалог печати.', [['Главная', '#/'], ['Упражнения']]);
-    if (!list.length) return { title: 'Упражнения', html: h + empty('Пока нет упражнений', 'Отметьте урок как "exercises": true в lesson.json.') };
-    T.subjects.forEach(function (s) {
-      var items = list.filter(function (l) { return l.subject === s.id; });
-      if (!items.length) return;
-      h += '<section class="section"><h2>' + esc(s.title) + ' <span class="n">' + T.count(items.length, 'материал', 'материала', 'материалов') + '</span></h2>' + grid(items, { print: true }) + '</section>';
-    });
-    return { title: 'Упражнения', html: h };
+  V.exercises = function (p) {
+    var level = p.level || '';
+    var all = T.lessons.filter(function (l) { return l.exercises || l.type === 'homework'; });
+    var list = all.filter(function (l) { return !level || band(l) === level; });
+    var h = head('Practice', 'Lessons with interactive tasks, and homework. “Print” opens the paper version; turn on Teacher view to add the answer key.', [['Home', '#/'], ['Practice']]);
+    h += '<div class="chips" style="margin-bottom:16px">' + chip('#/exercises', 'All levels', !level, all.length)
+      + LEVELS.map(function (x) { return chip('#/exercises?level=' + x, x, level === x, all.filter(function (l) { return band(l) === x; }).length, x); }).join('') + '</div>';
+    h += list.length ? grid(list, { print: true }) : empty('No practice here yet', 'Choose another level.');
+    return { title: 'Practice', html: h };
   };
 
   V.newest = function () {
-    var list = T.lessons.slice().sort(byDateDesc);
-    var h = head('Недавно добавлено', 'Материалы по дате добавления.', [['Главная', '#/'], ['Новое']]);
-    var cur = '';
-    list.forEach(function (l) {
+    var h = head('Recently added', 'Materials by date added.', [['Home', '#/'], ['New']]);
+    var groups = {}, order = [];
+    T.lessons.slice().sort(byDateDesc).forEach(function (l) {
       var m = T.fmtMonth(l.added);
-      if (m !== cur) { if (cur) h += '</div>'; cur = m; h += '<h2 class="month">' + esc(m) + '</h2><div class="grid">'; }
-      h += card(l, { date: true });
+      if (!groups[m]) { groups[m] = []; order.push(m); }
+      groups[m].push(l);
     });
-    if (cur) h += '</div>';
-    return { title: 'Новое', html: h };
+    order.forEach(function (m) { h += section(m, groups[m].length, grid(groups[m], { date: true })); });
+    return { title: 'New', html: h };
   };
 
   V.favorites = function () {
     var list = T.fav.ids().map(function (id) { return T.byId[id]; });
-    var h = head('Избранное', 'Материалы, которые вы отметили звёздочкой.', [['Главная', '#/'], ['Избранное']]);
-    h += list.length ? '<p><button class="btn sm" data-act="clear-fav">' + I('trash') + ' Очистить избранное</button></p>' + grid(list)
-      : empty('Избранное пусто', 'Нажмите звёздочку на карточке или внутри урока.', '<a class="btn" href="#/catalog">Перейти в каталог</a>');
-    return { title: 'Избранное', html: h };
+    var h = head('Saved', 'Your shortlist. It stays in this browser.', [['Home', '#/'], ['Saved']]);
+    h += '<div class="row" style="margin-bottom:16px"><a class="btn sm" href="#/history">Recently opened</a>' + (list.length ? '<button type="button" class="btn sm" data-act="clear-fav">Clear saved</button>' : '') + '</div>';
+    h += list.length ? grid(list) : empty('Nothing saved yet', 'Tap the star on any lesson.', '<a class="btn" href="#/catalog">Browse the library</a>');
+    return { title: 'Saved', html: h };
   };
 
   V.history = function () {
     var hs = T.history.all();
-    var h = head('Недавно открытые', 'Последние просмотренные материалы (хранятся только в этом браузере).', [['Главная', '#/'], ['История']]);
-    h += hs.length ? '<p><button class="btn sm" data-act="clear-history">' + I('trash') + ' Очистить историю</button></p>' + grid(hs.map(function (x) { return T.byId[x.id]; }))
-      : empty('История пуста', 'Здесь появятся уроки, которые вы откроете.', '<a class="btn" href="#/catalog">Перейти в каталог</a>');
-    return { title: 'История', html: h };
+    var h = head('Recently opened', 'The last materials you looked at, stored only in this browser.', [['Home', '#/'], ['History']]);
+    h += hs.length ? '<p><button type="button" class="btn sm" data-act="clear-history">Clear history</button></p>' + grid(hs.map(function (x) { return T.byId[x.id]; }))
+      : empty('No history yet', 'Lessons you open appear here.', '<a class="btn" href="#/catalog">Browse the library</a>');
+    return { title: 'History', html: h };
   };
 
   V.search = function (q) {
     q = (q || '').trim();
-    var h = head(q ? 'Поиск: «' + q + '»' : 'Поиск', q ? '' : 'Введите запрос в строке поиска сверху.', [['Главная', '#/'], ['Поиск']]);
-    if (!q) return { title: 'Поиск', html: h };
+    var h = head(q ? 'Search: “' + q + '”' : 'Search', q ? '' : 'Type in the search box at the top.', [['Home', '#/'], ['Search']]);
+    if (!q) return { title: 'Search', html: h };
     var res = T.search(q), toks = T.tokens(q);
-    h += '<p class="result-count" role="status" aria-live="polite">Найдено: ' + lessonCount(res.length) + (!T.searchReady() ? ' (идёт загрузка поиска по тексту…)' : '') + '</p>';
+    h += '<p class="result-count" role="status" aria-live="polite">Found: ' + lessons(res.length) + (!T.searchReady() ? ' (loading full-text search…)' : '') + '</p>';
     h += res.length ? '<div class="grid">' + res.map(function (r) {
       return card(r.lesson, { toks: toks, snippet: r.inBody ? T.snippet(r.lesson.id, toks) : '' });
-    }).join('') + '</div>' : empty('Ничего не найдено', 'Проверьте написание или попробуйте другое слово.');
-    return { title: 'Поиск: ' + q, html: h, needSearch: true };
+    }).join('') + '</div>' : empty('Nothing found', 'Check the spelling or try another word.');
+    return { title: 'Search: ' + q, html: h, needSearch: true };
   };
 
   V.notFound = function () {
-    return { title: 'Не найдено', html: head('Страница не найдена', 'Такого адреса нет — возможно, урок переименован или удалён.') + '<p><a class="btn primary" href="#/catalog">Открыть каталог</a> <a class="btn" href="#/">На главную</a></p>' };
+    return { title: 'Not found', html: head('Page not found', 'There is nothing at this address.') + '<p><a class="btn primary" href="#/catalog">Open the library</a> <a class="btn" href="#/">Home</a></p>' };
   };
 
   // ───────── lesson ─────────
   function lessonHead(l, backHref) {
     var s = T.subject(l.subject), t = T.topic(l.subject, l.topic);
-    var fav = T.fav.has(l.id), done = T.done.has(l.id);
-    var crumbs = [['Главная', '#/'], ['Каталог', '#/catalog'], [s.title, '#/subject/' + s.id], [t.title, '#/subject/' + s.id + '/' + t.id], [l.title]];
-    var h = '<nav class="crumbs" aria-label="Хлебные крошки">' + crumbs.map(function (x) {
-      return x[1] ? '<a href="' + x[1] + '">' + esc(x[0]) + '</a>' : '<span aria-current="page">' + esc(x[0]) + '</span>';
-    }).join('<span class="sep">›</span>') + '</nav>';
-    h += '<div class="lesson-top"><div style="min-width:0;flex:1 1 380px"><h1>' + esc(l.title) + '</h1><p class="desc">' + esc(l.description) + '</p>' + badges(l, true) + '</div>';
+    var fav = T.fav.has(l.id), done = T.done.has(l.id), teach = T.teacher.get();
+    var h = crumbs([['Home', '#/'], ['Library', '#/catalog'], [s.title, '#/subject/' + s.id], [t.title, '#/subject/' + s.id + '/' + t.id], [l.title]]);
+    h += '<div class="lesson-top" data-level="' + esc(band(l)) + '"><div style="min-width:0;flex:1 1 360px"><h1>' + esc(l.title) + '</h1><div class="meta">'
+      + (l.level ? '<a class="pill" href="#/level/' + band(l) + '">' + esc(l.levelLabel || l.level) + '</a>' : pill(l))
+      + '<span>' + esc(skillName(l)) + '</span>' + (l.minutes ? '<span>· ' + l.minutes + ' min</span>' : '') + (l.audience === 'teacher' ? '<span class="tag teacher">For teachers</span>' : '') + '</div></div>';
     h += '<div class="lesson-actions">'
-      + '<a class="btn" href="' + esc(backHref) + '" data-role="back">' + I('left') + '<span class="lbl"> К каталогу</span></a>'
-      + '<button class="btn' + (done ? ' on' : '') + '" data-act="done" data-id="' + l.id + '" aria-pressed="' + done + '">' + I('check') + '<span class="lbl">' + (done ? ' Пройдено' : ' Отметить пройденным') + '</span></button>'
-      + '<button class="btn' + (fav ? ' on' : '') + '" data-act="fav" data-id="' + l.id + '" aria-pressed="' + fav + '">' + I('star') + '<span class="lbl">' + (fav ? ' В избранном' : ' В избранное') + '</span></button>'
-      + '<button class="btn" data-act="fs">' + I('maximize') + '<span class="lbl"> На весь экран</span></button>'
-      + '<button class="btn" data-act="print">' + I('printer') + '<span class="lbl"> Печать</span></button>'
-      + '<a class="btn" href="' + esc(T.lessonSrc(l)) + '" target="_blank" rel="noopener" title="Открыть отдельной страницей">' + I('external') + '<span class="lbl"> Отдельно</span></a>'
+      + '<a class="btn" href="' + esc(backHref) + '" data-role="back">' + I('left') + 'Back</a>'
+      + '<button type="button" class="btn' + (done ? ' on' : '') + '" data-act="done" data-id="' + l.id + '" aria-pressed="' + done + '">' + I('check') + (done ? 'Taught' : 'Mark taught') + '</button>'
+      + '<button type="button" class="btn' + (fav ? ' on' : '') + '" data-act="fav" data-id="' + l.id + '" aria-pressed="' + fav + '">' + I('star') + (fav ? 'Saved' : 'Save') + '</button>'
+      + '<button type="button" class="btn" data-act="fs">' + I('maximize') + 'Present</button>'
+      + '<button type="button" class="btn" data-act="print" title="' + (teach ? 'Worksheet with answer key' : 'Worksheet') + '">' + I('printer') + 'Print</button>'
+      + '<a class="btn" href="' + esc(T.lessonSrc(l)) + '" target="_blank" rel="noopener">' + I('external') + 'New tab</a>'
       + '</div></div>';
     return h;
   }
   function lessonFoot(l) {
     var prev = l.prev && T.byId[l.prev], next = l.next && T.byId[l.next];
     var h = '<div class="pager">';
-    h += prev ? '<a class="pn prev" href="' + V.lessonHref(prev) + '" rel="prev"><small>← Предыдущий</small><b>' + esc(prev.title) + '</b></a>' : '<span class="pn ph"></span>';
-    h += '<div class="mid"><a class="btn" href="#/subject/' + l.subject + '/' + l.topic + '">' + I('grid') + ' Тема</a></div>';
-    h += next ? '<a class="pn next" href="' + V.lessonHref(next) + '" rel="next"><small>Следующий →</small><b>' + esc(next.title) + '</b></a>' : '<span class="pn ph"></span>';
+    h += prev ? '<a class="pn prev" href="' + V.lessonHref(prev) + '" rel="prev"><small>← Previous' + (prev.level ? ' · ' + prev.level : '') + '</small><b>' + esc(prev.title) + '</b></a>' : '<span class="pn ph"></span>';
+    h += next ? '<a class="pn next" href="' + V.lessonHref(next) + '" rel="next"><small>Next' + (next.level ? ' · ' + next.level : '') + ' →</small><b>' + esc(next.title) + '</b></a>' : '<span class="pn ph"></span>';
     h += '</div>';
     if (l.series) {
       var sib = T.lessons.filter(function (x) { return x.series === l.series; });
-      if (sib.length > 1) h += '<div class="series"><b>Серия «' + esc(l.series) + '»:</b>' + sib.map(function (x) {
+      if (sib.length > 1) h += '<div class="series"><b>Series “' + esc(l.series) + '”:</b>' + sib.map(function (x) {
         return x.id === l.id ? '<span class="chip on">' + esc(x.title) + '</span>' : '<a class="chip" href="' + V.lessonHref(x) + '">' + esc(x.title) + '</a>';
       }).join('') + '</div>';
+    }
+    if (l.level) {
+      var same = at(band(l)).filter(function (x) { return x.id !== l.id && x.subject === l.subject && x.skill !== l.skill; });
+      var pick = [], seen = {};
+      same.forEach(function (x) { if (!seen[x.skill] && pick.length < 4) { seen[x.skill] = 1; pick.push(x); } });
+      if (pick.length) h += section('Pair it with, at ' + band(l), null, grid(pick), ['All of ' + band(l), '#/level/' + band(l)]);
     }
     return h;
   }
   function fsBar(l) {
     var prev = l.prev && T.byId[l.prev], next = l.next && T.byId[l.next], done = T.done.has(l.id);
     return (prev ? '<a class="btn sm" href="' + V.lessonHref(prev) + '" data-fsnav title="' + esc(prev.title) + '">' + I('left') + '</a>' : '')
-      + '<button class="btn sm' + (done ? ' on' : '') + '" data-act="done" data-id="' + l.id + '">' + I('check') + ' Пройдено</button>'
+      + '<button type="button" class="btn sm' + (done ? ' on' : '') + '" data-act="done" data-id="' + l.id + '">' + I('check') + 'Taught</button>'
       + (next ? '<a class="btn sm" href="' + V.lessonHref(next) + '" data-fsnav title="' + esc(next.title) + '">' + I('right') + '</a>' : '')
-      + '<button class="btn sm" data-act="fsx">' + I('minimize') + ' Выйти</button>';
+      + '<button type="button" class="btn sm" data-act="fsx">' + I('minimize') + 'Exit</button>';
   }
   V.lessonParts = { head: lessonHead, foot: lessonFoot, fsBar: fsBar };
 

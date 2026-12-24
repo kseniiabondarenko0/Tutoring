@@ -1,0 +1,23 @@
+{
+  "title": "Listening: a podcast about sleep",
+  "description": "Two hosts and a researcher. Follow the argument, separate claim from hedge, and steal the signposting.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "B2",
+  "levelLabel": "B2",
+  "lang": "en",
+  "skill": "listening",
+  "minutes": 55,
+  "scene": "health",
+  "goals": "Follow a discussion; Notice hedging and signposting",
+  "tags": [
+    "listening",
+    "podcast",
+    "science",
+    "hedging"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

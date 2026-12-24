@@ -1,0 +1,22 @@
+{
+  "title": "Wish and if only",
+  "description": "Three kinds of complaint: the present you dislike, the past you regret and the habits of other people.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "B2",
+  "levelLabel": "B2",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 45,
+  "scene": "weather",
+  "goals": "Express wishes and regrets accurately",
+  "tags": [
+    "wish",
+    "if only",
+    "regret"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 30,
+  "added": "2026-12-24"
+}

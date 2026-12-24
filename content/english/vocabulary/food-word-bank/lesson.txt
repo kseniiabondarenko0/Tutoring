@@ -1,0 +1,35 @@
+@words In the kitchen
+bread | baked from flour | I eat bread every day.
+rice | small white grains | Rice with vegetables.
+egg | comes from a hen | Two eggs, please.
+cheese | made from milk | French cheese.
+chicken | meat from a bird | Chicken soup.
+fish | it swims, you can eat it | Fish on Friday.
+apple | round fruit | An apple a day.
+onion | it makes you cry | Cut the onion.
+tomato | red, used in salad | Tomato sauce.
+potato | grows under the ground | Fried potatoes.
+butter | yellow, put it on bread | Bread and butter.
+salt | white, gives taste | A little salt.
+@rule Can you count it?
+Countable | a / an, plural | an egg; three apples | Ask: How many?
+Uncountable | no a, no plural | some rice; a little salt | Ask: How much? Use containers: a bottle of water.
+@quiz Words
+% Sort the food. :: you can count it / you cannot :: egg>1|rice>2|apple>1|butter>2|onion>1|salt>2 :: If "two ___s" sounds strange, it is uncountable.
+& Match the container. :: a bottle of=water|a loaf of=bread|a slice of=cake|a cup of=tea|a kilo of=potatoes :: Containers make uncountable things countable.
+? Which one is correct?
++ I like cheese.
+- I like a cheese. | Cheese is uncountable here.
+- I like the cheeses.
+! General likes: no article.
+^ Can I have *a bread*? :: some bread;a loaf of bread :: Bread is uncountable.
+@taboo Describe it
+banana | yellow, fruit
+pizza | Italy, cheese
+soup | hot, spoon
+ice cream | cold, sweet
+@speak Open a café
+- Invent a menu with three starters, three mains, two desserts and prices.
+- Serve your partner. They complain about one thing, nicely.
+@links Go further
+Oxford 3000 and 5000 word lists | https://www.oxfordlearnersdictionaries.com/about/wordlists/oxford3000-5000

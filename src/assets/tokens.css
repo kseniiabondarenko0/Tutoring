@@ -1,0 +1,17 @@
+/* One source of colour and type for the site shell and every lesson. */
+:root{
+  --bg:#FAF8F4;--surface:#FFFFFF;--surface-2:#F1EEE7;--ink:#19171C;--muted:#625E68;--line:#E4E0D7;
+  --accent:#D9431E;--accent-soft:#FDEBE4;--accent-ink:#FFFFFF;
+  --ok:#1F7A4D;--okbg:#E3F3EA;--bad:#B3302E;--badbg:#FBE7E5;
+  --A0:#7A4FE0;--A1:#0B7F76;--A2:#2367C9;--B1:#3B7D2F;--B2:#A85F00;--C1:#BE2D62;
+  --display:Fraunces,"Iowan Old Style",Georgia,serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:14px;color-scheme:light}
+:root[data-theme=dark]{
+  --bg:#121115;--surface:#1B1A20;--surface-2:#24222A;--ink:#F1EEF6;--muted:#A9A4B3;--line:#322F3A;
+  --accent:#FF7A55;--accent-soft:#3A211B;--accent-ink:#19110F;
+  --ok:#6FD3A0;--okbg:#16301F;--bad:#FF9A92;--badbg:#3A1D1D;
+  --A0:#B59BFF;--A1:#4FD1C5;--A2:#7DB4FF;--B1:#96D486;--B2:#F2B35A;--C1:#FF8FB3;color-scheme:dark}
+[data-level=A0]{--lv:var(--A0)}[data-level=A1]{--lv:var(--A1)}[data-level=A2]{--lv:var(--A2)}
+[data-level=B1]{--lv:var(--B1)}[data-level=B2]{--lv:var(--B2)}[data-level=C1]{--lv:var(--C1)}

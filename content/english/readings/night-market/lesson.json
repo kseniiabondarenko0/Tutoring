@@ -1,0 +1,22 @@
+{
+  "title": "The market that opens at midnight",
+  "description": "A short feature about a night food market: scanning for facts, then guessing words.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A2",
+  "levelLabel": "A2",
+  "lang": "en",
+  "skill": "reading",
+  "minutes": 45,
+  "scene": "food",
+  "goals": "Scan for facts; Guess words from context",
+  "tags": [
+    "reading",
+    "food",
+    "city"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

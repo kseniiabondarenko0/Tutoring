@@ -1,10 +1,9 @@
-/* Tutoring — app shell: router, sidebar, topbar, search, fullscreen, events. */
+/* Tutoring — app shell: router, header, search, fullscreen, events. */
 (function () {
   'use strict';
   var T = window.T, V = window.V, esc = T.esc, I = T.icon;
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var view = $('#view'), appEl = $('#app'), sidebar = $('#sidebar');
-  var mqMobile = window.matchMedia('(max-width: 980px)');
+  var view = $('#view'), topbar = $('#topbar');
   var lastList = '#/catalog', current = { name: '', hash: '' };
 
   // ───────── routing ─────────
@@ -19,14 +18,6 @@
     });
     return { parts: path.split('/').filter(Boolean).map(decodeURIComponent), params: params };
   }
-  function buildQuery(p) {
-    var out = [];
-    ['q', 'subject', 'topic', 'level', 'type', 'lang', 'status', 'sort'].forEach(function (k) {
-      if (p[k]) out.push(k + '=' + encodeURIComponent(p[k]));
-    });
-    return out.length ? '?' + out.join('&') : '';
-  }
-
   function render(opts) {
     opts = opts || {};
     var r = parseHash(), p = r.parts, name = p[0] || 'home', res, keepScroll = !!opts.keepScroll;
@@ -41,13 +32,15 @@
       var fr = $('#frame'); fr.dataset.id = nl.id; fr.title = nl.title; fr.src = T.lessonSrc(nl);
       document.title = nl.title + ' — Tutoring'; current = { name: 'lesson', hash: location.hash, id: nl.id };
       T.history.push(nl.id);
-      renderSidebar(); return;
+      renderChrome(); return;
     }
     switch (name) {
       case 'home': res = V.home(); break;
       case 'catalog': res = V.catalog(r.params); break;
       case 'subject': res = p[1] ? V.subject(p[1], p[2], r.params) : V.notFound(); break;
-      case 'exercises': res = V.exercises(); break;
+      case 'exercises': res = V.exercises(r.params); break;
+      case 'level': res = V.level(p[1]); break;
+      case 'words': res = V.words(r.params); break;
       case 'new': res = V.newest(); break;
       case 'favorites': res = V.favorites(); break;
       case 'history': res = V.history(); break;
@@ -56,7 +49,7 @@
       default: res = V.notFound();
     }
     if (document.fullscreenElement && !isLesson) document.exitFullscreen && document.exitFullscreen();
-    if (['catalog', 'subject', 'exercises', 'new', 'favorites', 'history', 'search'].indexOf(name) >= 0) lastList = location.hash;
+    if (['catalog', 'subject', 'level', 'words', 'exercises', 'new', 'favorites', 'history', 'search'].indexOf(name) >= 0) lastList = location.hash;
     var focusName = document.activeElement && document.activeElement.closest && document.activeElement.closest('#filters') ? document.activeElement.name : null;
     var caret = focusName === 'q' ? document.activeElement.selectionStart : null;
     var prevY = window.scrollY;
@@ -74,8 +67,8 @@
       bindFrame(r.params.print === '1');
     }
     if (res.needSearch && !T.searchReady()) T.loadSearch().then(function () { if (current.hash === location.hash) render({ keepScroll: true }); });
-    renderSidebar();
-    if (mqMobile.matches) setSidebar(false);
+    renderChrome();
+    setMenu(false);
     if (!opts.keepScroll && !focusName) { view.focus({ preventScroll: true }); }
   }
 
@@ -84,6 +77,7 @@
     if (!fr) return;
     fr.addEventListener('load', function () {
       post(fr, { type: 'theme', theme: T.theme.get() });
+      post(fr, { type: 'teacher', on: T.teacher.get() });
       if (autoPrint) { autoPrint = false; setTimeout(function () { printFrame(); }, 400); }
     });
   }
@@ -97,53 +91,31 @@
     post(fr, { type: 'print' });
   }
 
-  // ───────── sidebar ─────────
-  function renderSidebar() {
-    var r = parseHash(), name = r.parts[0] || 'home', sid = null, tid = null, lesson = null;
-    if (name === 'subject') { sid = r.parts[1]; tid = r.parts[2]; }
-    if (name === 'lesson' && T.byId[r.parts[1]]) { lesson = T.byId[r.parts[1]]; sid = lesson.subject; tid = lesson.topic; }
-    var doneN = T.done.count(), total = T.lessons.length;
-    var item = function (h, icon, label, key, n) {
-      return '<a class="nav-item' + (name === key ? ' active' : '') + '" href="' + h + '"' + (name === key ? ' aria-current="page"' : '') + '>' + I(icon) + '<span>' + label + '</span>' + (n != null ? '<span class="n">' + n + '</span>' : '') + '</a>';
+  // ───────── header and footer ─────────
+  function renderChrome() {
+    var r = parseHash(), name = r.parts[0] || 'home';
+    var item = function (h, label, keys, n) {
+      var on = keys.indexOf(name) >= 0;
+      return '<a class="' + (on ? 'active' : '') + '" href="' + h + '"' + (on ? ' aria-current="page"' : '') + '>' + label + (n ? '<span class="n">' + n + '</span>' : '') + '</a>';
     };
-    var h = '<a class="brand" href="#/"><span class="brand-mark">T</span>Tutoring</a>';
-    h += item('#/', 'home', 'Главная', 'home');
-    h += item('#/catalog', 'grid', 'Каталог', 'catalog', total);
-    h += item('#/exercises', 'pencil', 'Упражнения', 'exercises', T.lessons.filter(function (l) { return l.exercises || l.type === 'homework'; }).length);
-    h += item('#/new', 'zap', 'Новое', 'new');
-    h += '<div class="nav-label">Предметы</div>';
-    T.subjects.forEach(function (s) {
-      var cnt = T.lessons.filter(function (l) { return l.subject === s.id; }).length, open = sid === s.id;
-      h += '<a class="nav-item' + (open && !tid && name === 'subject' ? ' active' : '') + '" style="--c:' + esc(s.color) + '" href="#/subject/' + s.id + '"><span class="dot"></span><span>' + esc(s.title) + '</span><span class="n">' + cnt + '</span></a>';
-      if (open) {
-        h += '<div class="subnav">' + s.topics.map(function (t) {
-          var n = T.lessons.filter(function (l) { return l.subject === s.id && l.topic === t.id; }).length;
-          return '<a class="nav-item' + (tid === t.id ? ' active' : '') + '" href="#/subject/' + s.id + '/' + t.id + '"><span>' + esc(t.title) + '</span><span class="n">' + n + '</span></a>';
-        }).join('') + '</div>';
-      }
-    });
-    h += '<div class="nav-label">Моё</div>';
-    h += item('#/favorites', 'star', 'Избранное', 'favorites', T.fav.ids().length);
-    h += item('#/history', 'clock', 'Недавно открытые', 'history');
-    h += '<div class="side-foot"><div>Пройдено: <b>' + doneN + '</b> из ' + total + '</div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + doneN + '"><i style="width:' + (total ? Math.round(doneN / total * 100) : 0) + '%"></i></div><button class="link-btn" data-act="reset-progress">Сбросить прогресс</button></div>';
-    sidebar.innerHTML = h;
+    $('#nav').innerHTML = item('#/catalog', 'Library', ['catalog', 'subject', 'level']) + item('#/words', 'Word banks', ['words'])
+      + item('#/exercises', 'Practice', ['exercises']) + item('#/new', 'New', ['new']) + item('#/favorites', 'Saved', ['favorites', 'history'], T.fav.ids().length);
+    $('#teachBtn').setAttribute('aria-pressed', String(T.teacher.get()));
+    $('#foot').innerHTML = '<div><span>Tutoring · progress is stored only in this browser</span><span>Taught: <b>' + T.done.count() + '</b> of ' + T.lessons.length + '</span><button type="button" class="link-btn" data-act="reset-progress">Reset progress</button></div>';
   }
-
-  function setSidebar(open) {
-    if (mqMobile.matches) appEl.classList.toggle('sb-open', open);
-    else { appEl.classList.toggle('sb-collapsed', !open); T.store.set('sbCollapsed', !open); }
+  function setMenu(open) {
+    topbar.classList.toggle('open', open);
     $('#menuBtn').setAttribute('aria-expanded', String(open));
   }
-  function sidebarOpen() { return mqMobile.matches ? appEl.classList.contains('sb-open') : !appEl.classList.contains('sb-collapsed'); }
 
   // ───────── topbar ─────────
   $('#menuBtn').innerHTML = I('menu');
   $('#searchIc').innerHTML = I('search');
-  function themeIcon() { $('#themeBtn').innerHTML = I(T.theme.get() === 'dark' ? 'sun' : 'moon'); $('#themeBtn').title = T.theme.get() === 'dark' ? 'Светлая тема' : 'Тёмная тема'; }
+  function themeIcon() { $('#themeBtn').innerHTML = I(T.theme.get() === 'dark' ? 'sun' : 'moon'); $('#themeBtn').title = T.theme.get() === 'dark' ? 'Light theme' : 'Dark theme'; }
   themeIcon();
-  $('#menuBtn').addEventListener('click', function () { setSidebar(!sidebarOpen()); });
-  $('#scrim').addEventListener('click', function () { setSidebar(false); });
+  $('#menuBtn').addEventListener('click', function () { setMenu(!topbar.classList.contains('open')); });
   $('#themeBtn').addEventListener('click', function () { T.theme.toggle(); });
+  $('#teachBtn').addEventListener('click', function () { T.teacher.toggle(); toast(T.teacher.get() ? 'Teacher view on: notes and answer keys' : 'Teacher view off'); });
 
   var input = $('#searchInput'), sug = $('#suggest'), selIdx = -1, sugItems = [];
   function hideSuggest() { sug.hidden = true; selIdx = -1; }
@@ -156,7 +128,7 @@
       var s = T.subject(r.lesson.subject);
       return '<a role="option" href="' + V.lessonHref(r.lesson) + '" data-i="' + i + '"><span class="t">' + T.highlight(r.lesson.title, toks) + '</span><span class="s">' + esc(s.title) + '</span></a>';
     }).join('');
-    h += res.length ? '<a class="all" href="#/search?q=' + encodeURIComponent(q) + '">Все результаты (' + res.length + ') →</a>' : '<a class="all" href="#/search?q=' + encodeURIComponent(q) + '">Ничего не найдено — открыть поиск</a>';
+    h += res.length ? '<a class="all" href="#/search?q=' + encodeURIComponent(q) + '">All results (' + res.length + ') →</a>' : '<a class="all" href="#/search?q=' + encodeURIComponent(q) + '">Nothing found — open search</a>';
     sug.innerHTML = h; sug.hidden = false; selIdx = -1;
   }
   input.addEventListener('focus', function () { T.loadSearch().then(function () { if (document.activeElement === input) showSuggest(); }); });
@@ -201,24 +173,38 @@
     var b = e.target.closest('[data-act]');
     if (!b) return;
     var act = b.dataset.act, id = b.dataset.id;
-    if (act === 'fav') { e.preventDefault(); toast(T.fav.toggle(id) ? 'Добавлено в избранное' : 'Убрано из избранного'); }
-    else if (act === 'done') { e.preventDefault(); toast(T.done.toggle(id) ? 'Отмечено как пройденное' : 'Отметка снята'); }
+    if (act === 'fav') { e.preventDefault(); toast(T.fav.toggle(id) ? 'Saved' : 'Removed from saved'); }
+    else if (act === 'done') { e.preventDefault(); toast(T.done.toggle(id) ? 'Marked as taught' : 'Mark removed'); }
     else if (act === 'fs') enterFs();
     else if (act === 'fsx') exitFs();
     else if (act === 'print') printFrame();
     else if (act === 'reset-filters') { history.replaceState(null, '', '#/catalog'); render({ keepScroll: true }); }
-    else if (act === 'clear-fav') { if (confirm('Очистить избранное?')) T.fav.clear(); }
-    else if (act === 'clear-history') { if (confirm('Очистить историю?')) T.history.clear(); }
-    else if (act === 'reset-progress') { if (confirm('Сбросить отметки «пройдено», избранное, историю и результаты упражнений?')) { T.resetProgress(); toast('Прогресс сброшен'); } }
+    else if (act === 'copy-words') copyWords(id);
+    else if (act === 'clear-fav') { if (confirm('Clear your saved list?')) T.fav.clear(); }
+    else if (act === 'clear-history') { if (confirm('Clear history?')) T.history.clear(); }
+    else if (act === 'reset-progress') { if (confirm('Reset taught marks, saved lessons, history and exercise results?')) { T.resetProgress(); toast('Progress reset'); } }
+  });
+
+  function copyWords(id) {
+    var bank = (window.TUTORING_WORDS || []).filter(function (b) { return b.id === id; })[0];
+    if (!bank) return;
+    var text = bank.words.map(function (w) { return w[0] + (w[1] ? ' — ' + w[1] : ''); }).join('\n');
+    var fail = function () { window.prompt('Copy the list:', text); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast('List copied'); }, fail);
+    else fail();
+  }
+  document.addEventListener('click', function (e) {
+    var w = e.target.closest('.wchip');
+    if (w) w.setAttribute('aria-expanded', String(w.classList.toggle('open')));
   });
 
   var fdebounce;
   function filtersChanged(ev) {
     var f = $('#filters'); if (!f) return;
     var p = {};
-    ['q', 'subject', 'topic', 'level', 'type', 'lang', 'status', 'sort'].forEach(function (k) { if (f.elements[k]) p[k] = f.elements[k].value; });
+    ['q', 'level', 'skill', 'subject', 'topic', 'type', 'lang', 'status', 'sort'].forEach(function (k) { if (f.elements[k]) p[k] = f.elements[k].value; });
     if (ev && ev.target.name === 'subject') p.topic = '';
-    history.replaceState(null, '', '#/catalog' + buildQuery(p));
+    history.replaceState(null, '', '#/' + f.dataset.base + V.query(p));
     render({ keepScroll: true });
   }
   document.addEventListener('input', function (e) {
@@ -232,7 +218,7 @@
     if (e.key === '/' && tag !== 'input' && tag !== 'select' && tag !== 'textarea' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); input.focus(); }
     else if (e.key === 'Escape') {
       var st = $('#stage'); if (st && st.classList.contains('fs')) exitFs();
-      else if (mqMobile.matches && sidebarOpen()) setSidebar(false);
+      else setMenu(false);
     }
   });
   document.addEventListener('fullscreenchange', function () {
@@ -241,23 +227,20 @@
     var b = $('[data-act="fs"]'); if (b) b.setAttribute('aria-pressed', String(on));
   });
 
-  // keep iframe lessons in sync with the shell theme
+  // keep iframe lessons in sync with the shell theme and teacher view
   T.onChange(function () {
     themeIcon();
-    var fr = $('#frame'); if (fr) post(fr, { type: 'theme', theme: T.theme.get() });
+    var fr = $('#frame'); if (fr) { post(fr, { type: 'theme', theme: T.theme.get() }); post(fr, { type: 'teacher', on: T.teacher.get() }); }
     if (current.name === 'lesson') {
       var l = T.byId[current.id];
       if (l) { $('#lessonHead').innerHTML = V.lessonParts.head(l, lastList); $('#fsbar').innerHTML = V.lessonParts.fsBar(l); }
-      renderSidebar();
+      renderChrome();
     } else render({ keepScroll: true });
   });
 
   window.addEventListener('hashchange', function () { render(); });
-  mqMobile.addEventListener && mqMobile.addEventListener('change', function () { appEl.classList.remove('sb-open'); });
 
   // ───────── init ─────────
   T.theme.apply();
-  if (T.store.get('sbCollapsed', false) && !mqMobile.matches) appEl.classList.add('sb-collapsed');
-  $('#menuBtn').setAttribute('aria-expanded', String(!mqMobile.matches && !appEl.classList.contains('sb-collapsed')));
   render();
 })();

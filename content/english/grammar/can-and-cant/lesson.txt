@@ -1,0 +1,34 @@
+@rule Easy grammar, tricky sound
+can + base verb | no -s, no to | She can swim.; I can't drive. | Never "cans" and never "can to".
+Question | Can + subject + verb? | Can you cook?; Can I open the window? | Permission: "Can I…?" Polite: "Could I…?"
+Sound | can /kən/ · can't /kɑːnt/ | I can go. (weak); I can't go. (strong, long) | In American English listen for the t and the strong vowel.
+@quiz Form
+= He can ___ (speak) three languages. :: speak :: Base verb after can.
+= I'm sorry, I ___ (can, not) come today. :: can't;cannot;can not :: Negative of can.
+^ She *cans* play the guitar. :: can :: No -s with modals.
+^ Can you *to* help me? Tap the word you must remove, then write the verb that stays. :: help :: No "to" after can.
+~ Put the words in order. :: can I use your phone :: Question: Can first.
+? Which is a request for permission?
++ Can I sit here?
+- I can sit here.
+- Can he swim?
+! "Can I…?" asks to be allowed.
+@listen Talent night
+Host: Next is Priya. Priya, what can you do?
+Priya: I can juggle. I can sing a little, but I can't dance.
+Host: Can you juggle and sing together?
+Priya: I can try, but you can't laugh!
+@quiz What can Priya do?
+? Priya can't …
++ dance
+- sing | She can sing a little.
+- juggle
+! "I can't dance."
+? What does Priya say the host can't do?
++ laugh
+- sing
+- leave
+! "You can't laugh!"
+@speak Job interview for a superhero
+- Invent a superhero. Interview them with ten "Can you…?" questions.
+- Make three house rules: "You can…, but you can't…".

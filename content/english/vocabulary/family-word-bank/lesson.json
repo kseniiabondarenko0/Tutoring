@@ -1,0 +1,22 @@
+{
+  "title": "Word bank: my family",
+  "description": "Family words with example sentences, the possessive 's, and a family to describe.",
+  "type": "reference",
+  "audience": "student",
+  "level": "A0",
+  "levelLabel": "A0",
+  "lang": "en",
+  "skill": "vocabulary",
+  "minutes": 35,
+  "scene": "home",
+  "goals": "Name family members; Say whose something is",
+  "tags": [
+    "family",
+    "possessive",
+    "word bank"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 20,
+  "added": "2026-12-24"
+}

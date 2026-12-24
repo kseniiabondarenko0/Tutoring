@@ -1,0 +1,36 @@
+@words Before you listen
+shift | a period of work | I work the night shift.
+patient | a sick person in hospital | Ten patients.
+break | a short rest | a tea break
+quiet | with little noise | a quiet night
+@listen The interview
+Host: When do you start work, Marek?
+Marek: I start at nine in the evening.
+Host: And when do you finish?
+Marek: At seven in the morning. Then I have breakfast. People think it's dinner!
+Host: Do you sleep well?
+Marek: Usually, yes. I sleep from nine to three. My neighbours sometimes play music.
+Host: What do you like about nights?
+Marek: It's quiet, and I often talk to patients who can't sleep.
+@quiz Understanding
+? What time does Marek start?
++ 9 p.m.
+- 7 a.m. | That is when he finishes.
+- 3 p.m.
+! "Nine in the evening."
+? When does he sleep?
++ from 9 a.m. to 3 p.m.
+- from 9 p.m. to 3 a.m. | At night he works.
+- from 7 to 9
+! After breakfast, from nine to three.
+? What is one problem?
++ Sometimes the neighbours play music.
+- He never sleeps.
+- The patients are noisy.
+! "My neighbours sometimes play music."
+= I ___ talk to patients. (the word for "many times") :: often :: Frequency adverb before the verb.
+@speak Interview back
+- Interview your partner about their weekday. Find one surprising thing.
+- Would you work at night? Say why or why not.
+@links More listening
+British Council: A1 listening | https://learnenglish.britishcouncil.org/free-resources/listening/a1

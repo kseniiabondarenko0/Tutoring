@@ -1,0 +1,37 @@
+@words Signs
+open | you can go in | The shop is open.
+closed | you cannot go in | Sorry, we're closed.
+push | move the door away from you | Push the door.
+pull | move the door to you | Pull to open.
+exit | the way out | Where is the exit?
+entrance | the way in | Use the main entrance.
+toilets | WC | The toilets are downstairs.
+free | no money, or not busy | Free Wi-Fi.
+no smoking | do not smoke here | No smoking in the station.
+@reading On the museum door
+CITY MUSEUM. Open Tuesday to Sunday, 10.00 to 18.00. Closed on Monday.
+Entrance free for children. Adults: 8 euros. Please push the door. No food or drink inside. Toilets and café: first floor.
+@quiz Read and answer
+? Can you visit on Monday?
++ No
+- Yes | Look for the word "Closed".
+! "Closed on Monday."
+? A child pays …
++ nothing
+- 8 euros | That is the adult price.
+- 10 euros
+! "Free for children."
+? Where is the café?
++ on the first floor
+- at the entrance
+- outside
+! "Toilets and café: first floor."
+? Can you eat a sandwich inside the museum rooms?
++ No
+- Yes
+- Only children
+! "No food or drink inside."
+& Match the opposites. :: open=closed|push=pull|entrance=exit :: Signs often come in pairs.
+@speak Your street
+- Name three signs you see every day. Say them in English.
+- Draw a sign. Your partner says what it means: "You can't …", "You can …".

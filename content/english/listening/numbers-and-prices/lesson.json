@@ -1,0 +1,22 @@
+{
+  "title": "How much is it? Numbers and prices",
+  "description": "Numbers 1 to 100, the -teen and -ty trap, and prices at a market stall.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A0",
+  "levelLabel": "A0",
+  "lang": "en",
+  "skill": "listening",
+  "minutes": 35,
+  "scene": "money",
+  "goals": "Understand prices; Tell 13 from 30",
+  "tags": [
+    "numbers",
+    "money",
+    "shopping"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

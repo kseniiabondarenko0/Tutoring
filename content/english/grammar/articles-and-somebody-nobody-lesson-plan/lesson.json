@@ -1,6 +1,6 @@
 {
-  "title": "Артикли + somebody/nobody: план занятия и шпаргалка",
-  "description": "Подробный план 60-минутного занятия и шпаргалка по артиклям и some/any/no/every; материал и для преподавателя, и для урока.",
+  "title": "Articles + somebody/nobody: lesson plan and cheat sheet (in Russian)",
+  "description": "Teacher lesson plan and cheat sheet (in Russian): articles and somebody / nobody.",
   "type": "notes",
   "level": "B1",
   "lang": "ru",
@@ -14,5 +14,7 @@
   ],
   "series": "Articles & somebody/nobody",
   "order": 31,
-  "entry": "content.md"
+  "entry": "content.md",
+  "skill": "grammar",
+  "scene": "idea"
 }

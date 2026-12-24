@@ -1,0 +1,48 @@
+@words Before you listen
+retrieval | pulling information out of memory | retrieval practice
+fluency | the feeling that something is easy | the fluency illusion
+spacing | spreading study over time | the spacing effect
+counterintuitive | against expectation | a counterintuitive result
+@listen The lecture
+Lecturer: Today I want to challenge a habit most of you are proud of: rereading your notes.
+Lecturer: Rereading feels productive. The text becomes familiar, and we tend to mistake that familiarity for knowledge. Psychologists sometimes call this an illusion of fluency.
+Lecturer: Now contrast that with testing yourself. You close the book and try to produce the idea. It is slower, it is uncomfortable, and you will get things wrong.
+Lecturer: And yet, across a large body of research, this effort of retrieval generally leads to better long-term retention than additional reading.
+Lecturer: There is a second ingredient, which is spacing. Three short sessions on different days usually beat one long one.
+Lecturer: So, to sum up: if studying feels effortless, be suspicious.
+@quiz Structure
+? What is the lecturer challenging?
++ rereading notes
+- taking notes
+- sleeping before exams
+! First line.
+? The "illusion of fluency" is …
++ mistaking familiarity for knowledge
+- speaking too fast
+- forgetting words
+! Familiar is not learned.
+? Retrieval practice feels …
++ slower and uncomfortable
+- effortless
+- pointless
+! Yet it works better.
+? The second ingredient is …
++ spacing
+- music
+- highlighting
+! Sessions on different days.
+@quiz Signposting
+& Match the phrase and its job. :: Today I want to challenge=announcing the thesis|Now contrast that with=moving to the alternative|There is a second ingredient=adding a point|So, to sum up=concluding :: These are your note-taking cues.
+= "And ___, this effort leads to better retention." (signals surprise) :: yet :: And yet: against expectation.
+@write Reconstruct
+From memory, without replaying, write the argument in 90 words.
+- Thesis
+- The contrast
+- Both techniques
+- One hedge the lecturer used
+@speak Apply it
+- Redesign your learner's weekly vocabulary revision using both findings. Defend it.
+@links More listening
+British Council: C1 listening | https://learnenglish.britishcouncil.org/free-resources/listening/c1
+@teacher
+Play once for gist with no pens, once for notes. Then make the learner teach it back: that is the lecture's own advice.

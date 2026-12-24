@@ -1,0 +1,23 @@
+{
+  "title": "The formal report",
+  "description": "Headings, neutral register, nominalisation and recommendations that someone could act on.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "C1",
+  "levelLabel": "C1+",
+  "lang": "en",
+  "skill": "writing",
+  "minutes": 60,
+  "scene": "work",
+  "goals": "Write a 220-word report with clear recommendations",
+  "tags": [
+    "report",
+    "formal writing",
+    "nominalisation",
+    "recommendations"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

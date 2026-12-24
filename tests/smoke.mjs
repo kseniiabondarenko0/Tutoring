@@ -33,33 +33,51 @@ page.on('requestfailed', (r) => { if (!/fonts\.(googleapis|gstatic)/.test(r.url(
 page.on('response', (r) => { if (r.status() >= 400 && !/fonts\./.test(r.url())) errs.push(r.status() + ' ' + r.url()); });
 
 await page.goto(base);
-await page.waitForSelector('.hero');
-ok(await page.locator('.tile').count() === reg.subjects.length, 'home: subject tiles = ' + reg.subjects.length);
-ok(await page.locator('#sidebar .nav-item').count() > 8, 'sidebar rendered');
+await page.waitForSelector('.home-hero');
+ok(await page.locator('.ladder .step').count() === 6, 'home: six level steps');
+ok(await page.locator('.skills .skill').count() === 6, 'home: six skills');
+ok(await page.locator('.subj').count() === reg.subjects.length, 'home: subject tiles = ' + reg.subjects.length);
+ok(await page.locator('#nav a').count() === 5, 'header navigation rendered');
+
+// content: every CEFR level and every skill has material
+for (const lv of ['A0', 'A1', 'A2', 'B1', 'B2', 'C1']) for (const sk of ['grammar', 'vocabulary', 'listening', 'reading', 'speaking', 'writing']) {
+  if (!reg.lessons.some((l) => l.level === lv && l.skill === sk)) ok(false, `no ${sk} lesson at ${lv}`);
+}
+ok(reg.lessons.length >= 100, `library size ${reg.lessons.length}`);
 
 // every route
-for (const h of ['#/catalog', '#/exercises', '#/new', '#/favorites', '#/history', '#/search?q=passive', ...reg.subjects.map((s) => '#/subject/' + s.id), ...reg.subjects.flatMap((s) => s.topics.map((t) => `#/subject/${s.id}/${t.id}`))]) {
-  await page.goto(base + h); await page.waitForTimeout(150);
+for (const h of ['#/catalog', '#/words', '#/exercises', '#/new', '#/favorites', '#/history', '#/search?q=passive', ...['A0', 'A1', 'A2', 'B1', 'B2', 'C1'].map((x) => '#/level/' + x), ...reg.subjects.map((s) => '#/subject/' + s.id), ...reg.subjects.flatMap((s) => s.topics.map((t) => `#/subject/${s.id}/${t.id}`))]) {
+  await page.goto(base + h); await page.waitForTimeout(100);
   const h1 = await page.locator('#view h1').first().textContent().catch(() => '');
-  ok(!!h1 && !/не найдена/i.test(h1), `route ${h} → "${h1}"`);
+  ok(!!h1 && !/not found/i.test(h1), `route ${h} → "${h1}"`);
 }
-await page.goto(base + '#/nonsense'); ok(/не найдена/i.test(await page.locator('#view h1').textContent()), '404 page');
+await page.goto(base + '#/nonsense'); ok(/not found/i.test(await page.locator('#view h1').textContent()), '404 page');
 
-// catalog total + counts consistency
+// catalogue total, chips and filters
 await page.goto(base + '#/catalog'); await page.waitForSelector('.card');
-ok(await page.locator('.card').count() === reg.lessons.length, `catalog shows all ${reg.lessons.length} lessons`);
-// filter
-await page.selectOption('[name=subject]', 'polish');
-ok(await page.locator('.card').count() === reg.lessons.filter((l) => l.subject === 'polish').length, 'filter by subject');
-await page.selectOption('[name=level]', 'A2');
-ok(await page.locator('.card').count() === reg.lessons.filter((l) => l.subject === 'polish' && l.level === 'A2').length, 'filter by level');
+ok(await page.locator('.card').count() === reg.lessons.length, `library shows all ${reg.lessons.length} lessons`);
+await page.click('#filters a.chip:text-is("A2")'); await page.waitForTimeout(150);
+await page.click('#filters a.chip:text-is("Listening")'); await page.waitForTimeout(150);
+ok(await page.locator('.card').count() === reg.lessons.filter((l) => l.level === 'A2' && l.skill === 'listening').length, 'level and skill chips combine');
+await page.selectOption('[name=subject]', 'english');
+ok(page.url().includes('level=A2') && page.url().includes('skill=listening') && page.url().includes('subject=english'), 'select keeps the chips');
 await page.click('#filters [data-act=reset-filters]'); await page.waitForTimeout(150);
 ok(await page.locator('.card').count() === reg.lessons.length, 'reset filters');
-// text filter w/ diacritics
 await page.goto(base + '#/catalog?q=dopelniacz'); await page.waitForTimeout(500);
-ok(await page.locator('.card').count() >= 2, 'catalog text query');
+ok(await page.locator('.card').count() >= 2, 'library text query');
 await page.goto(base + '#/search?q=dopełniacz'); await page.waitForTimeout(700);
 ok(await page.locator('.card').count() >= 2, 'search with Polish diacritics');
+
+// word banks
+await page.goto(base + '#/words'); await page.waitForSelector('.bank');
+const banks = await page.locator('.bank').count();
+ok(banks >= 15, `word banks listed (${banks})`);
+await page.fill('#filters [name=q]', 'boarding pass'); await page.waitForTimeout(400);
+ok(await page.locator('.wchip').count() === 1, 'word search narrows to the word');
+await page.locator('.wchip').first().click();
+ok(await page.locator('.wchip.open span').isVisible(), 'tapping a word shows its meaning');
+await page.goto(base + '#/words?level=C1'); await page.waitForSelector('.bank');
+ok(await page.locator('.bank:not([data-level=C1])').count() === 0, 'word banks filter by level');
 
 // topbar search suggest
 await page.goto(base + '#/'); await page.keyboard.press('/');
@@ -69,68 +87,87 @@ await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); awai
 ok(page.url().includes('#/lesson/'), 'suggest → lesson');
 
 // each lesson: loads, no console errors in frame, prev/next, breadcrumbs
+let bad = 0;
 for (const l of reg.lessons) {
   await page.goto(base + '#/lesson/' + l.id);
-  await page.waitForSelector('#frame');
-  const fr = page.frameLocator('#frame');
   await page.waitForFunction((id) => { const f = document.getElementById('frame'); return f && f.src.includes('/lessons/' + id + '/'); }, l.id);
-  await page.waitForTimeout(300);
-  const frame = page.frames().find((f) => f.url().includes('/lessons/' + l.id + '/'));
-  if (frame) await frame.waitForLoadState('domcontentloaded');
-  await page.waitForTimeout(250);
+  let frame;
+  for (let i = 0; i < 40 && !frame; i++) { frame = page.frames().find((f) => f.url().includes('/lessons/' + l.id + '/')); if (!frame) await page.waitForTimeout(50); }
+  await frame?.waitForLoadState('load');
   const body = frame ? (await frame.evaluate(() => document.body.innerText.length)) : 0;
-  ok(body > 100, `lesson ${l.id}: content in iframe (${body} chars)`);
-  ok(await page.locator('.crumbs a').count() >= 4, `lesson ${l.id}: breadcrumbs`);
-  ok((await page.locator('.pager a.next').count() === (l.next ? 1 : 0)) && (await page.locator('.pager a.prev').count() === (l.prev ? 1 : 0)), `lesson ${l.id}: prev/next`);
+  const good = body > 100 && await page.locator('.crumbs a').count() >= 4
+    && await page.locator('.pager a.next').count() === (l.next ? 1 : 0) && await page.locator('.pager a.prev').count() === (l.prev ? 1 : 0);
+  if (!good) { bad++; ok(false, `lesson ${l.id}: content, breadcrumbs or pager (${body} chars)`); }
 }
-// lesson interactions
+ok(bad === 0, `all ${reg.lessons.length} lessons open with content, breadcrumbs and prev/next`);
+
+// lesson actions
 const l0 = reg.lessons[0];
 await page.goto(base + '#/lesson/' + l0.id); await page.waitForSelector('#frame');
 await page.click('.lesson-actions [data-act=fav]'); await page.waitForTimeout(100);
-ok(await page.locator('.lesson-actions [data-act=fav].on').count() === 1, 'favorite toggles');
+ok(await page.locator('.lesson-actions [data-act=fav].on').count() === 1, 'save toggles');
 await page.click('.lesson-actions [data-act=done]'); await page.waitForTimeout(100);
-ok(await page.locator('.lesson-actions [data-act=done].on').count() === 1, 'done toggles');
-await page.goto(base + '#/favorites'); ok(await page.locator('.card').count() === 1, 'favorites page lists it');
+ok(await page.locator('.lesson-actions [data-act=done].on').count() === 1, 'taught toggles');
+await page.goto(base + '#/favorites'); ok(await page.locator('.card').count() === 1, 'saved page lists it');
 await page.goto(base + '#/history'); ok(await page.locator('.card').count() >= 1, 'history page lists it');
-ok(/1\s*<\/b>\s*из/.test(await page.locator('.side-foot').innerHTML()), 'sidebar progress = 1');
-// reload keeps state
+const foot = () => page.locator('#foot').innerText();
+ok(/Taught: 1 of/.test(await foot()), 'progress = 1');
 await page.reload(); await page.waitForTimeout(200);
-ok(/1\s*<\/b>\s*из/.test(await page.locator('.side-foot').innerHTML()), 'progress persists after reload');
-// back to catalog remembers filters
+ok(/Taught: 1 of/.test(await foot()), 'progress persists after reload');
+
 await page.goto(base + '#/catalog?subject=english&level=C1'); await page.waitForSelector('.card');
 await page.locator('.card h3 a').first().click(); await page.waitForSelector('#frame');
 await page.click('[data-role=back]'); await page.waitForTimeout(200);
-ok(page.url().includes('subject=english') && page.url().includes('level=C1'), 'back-to-catalog keeps filters');
-// theme
-await page.click('#themeBtn'); const th = await page.getAttribute('html', 'data-theme');
-await page.goto(base + '#/lesson/passive-voice'); await page.waitForTimeout(400);
-const frm = page.frames().find((f) => f.url().includes('/lessons/passive-voice/'));
-const ft = await frm.evaluate(() => document.documentElement.getAttribute('data-theme'));
-ok(ft === th, `theme propagates to markdown lesson (${th} / ${ft})`);
+ok(page.url().includes('subject=english') && page.url().includes('level=C1'), 'back keeps filters');
+
+// theme and teacher view reach the lesson
+const frameOf = async (id) => { await page.goto(base + '#/lesson/' + id); await page.waitForTimeout(500); return page.frames().find((f) => f.url().includes(`/lessons/${id}/`)); };
+let frm = await frameOf('passive-voice');
 await page.click('#themeBtn'); await page.waitForTimeout(200);
-ok((await frm.evaluate(() => document.documentElement.getAttribute('data-theme'))) !== th, 'theme toggle updates iframe live');
+const th = await page.getAttribute('html', 'data-theme');
+ok((await frm.evaluate(() => document.documentElement.getAttribute('data-theme'))) === th, `theme reaches the lesson (${th})`);
+await page.click('#themeBtn');
+frm = await frameOf('present-simple-routines');
+ok(!(await frm.locator('.blk-teacher').isVisible()), 'teacher notes hidden by default');
+await page.click('#teachBtn'); await page.waitForTimeout(200);
+ok(await frm.locator('.blk-teacher').isVisible(), 'teacher view shows notes in the open lesson');
+frm = await frameOf('am-is-are');
+ok(await frm.locator('.blk-teacher').isVisible(), 'teacher view is remembered for the next lesson');
+await page.emulateMedia({ media: 'print' });
+ok(await frm.locator('.worksheet .key').isVisible(), 'printed worksheet has the answer key in teacher view');
+await page.emulateMedia({ media: 'screen' }); await page.click('#teachBtn'); await page.waitForTimeout(200);
+await page.emulateMedia({ media: 'print' });
+ok(await frm.locator('.worksheet').isVisible() && !(await frm.locator('.worksheet .key').isVisible()), 'student worksheet has no answer key');
+await page.emulateMedia({ media: 'screen' });
+
 // fullscreen (pseudo or native)
 await page.click('[data-act=fs]'); await page.waitForTimeout(300);
-const inFs = await page.evaluate(() => !!document.fullscreenElement || document.getElementById('stage').classList.contains('fs'));
-ok(inFs, 'fullscreen enters');
+ok(await page.evaluate(() => !!document.fullscreenElement || document.getElementById('stage').classList.contains('fs')), 'present mode enters');
 await page.click('#fsbar [data-act=fsx]'); await page.waitForTimeout(200);
-ok(await page.evaluate(() => !document.fullscreenElement && !document.getElementById('stage').classList.contains('fs')), 'fullscreen exits');
-// print flow
-await page.evaluate(() => { window.__printed = 0; });
-await page.goto(base + '#/exercises'); ok(await page.locator('a:has-text("Печать")').count() >= 3, 'exercises page has print links');
+ok(await page.evaluate(() => !document.fullscreenElement && !document.getElementById('stage').classList.contains('fs')), 'present mode exits');
+await page.goto(base + '#/exercises'); ok(await page.locator('a:has-text("Print")').count() >= 3, 'practice page has print links');
 
 // mobile
 const m = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true });
 const mp = await m.newPage(); mp.on('pageerror', (e) => errs.push('mobile pageerror: ' + e.message));
-await mp.goto(base); await mp.waitForSelector('.hero');
-ok(!(await mp.locator('#sidebar').isVisible()), 'mobile: sidebar hidden by default');
-await mp.click('#menuBtn'); await mp.waitForTimeout(350);
-ok(await mp.locator('#sidebar').isVisible(), 'mobile: drawer opens');
-await mp.click('#sidebar a[href="#/catalog"]'); await mp.waitForTimeout(350);
-ok(!(await mp.locator('#sidebar').isVisible()), 'mobile: drawer closes after nav');
-ok(await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'mobile: no horizontal overflow (catalog)');
-await mp.goto(base + '#/lesson/passive-voice'); await mp.waitForTimeout(300);
-ok(await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'mobile: no horizontal overflow (lesson)');
+await mp.goto(base); await mp.waitForSelector('.home-hero');
+ok(!(await mp.locator('#nav').isVisible()), 'mobile: menu closed by default');
+await mp.click('#menuBtn');
+ok(await mp.locator('#nav').isVisible(), 'mobile: menu opens');
+await mp.click('#nav a[href="#/catalog"]'); await mp.waitForTimeout(200);
+ok(!(await mp.locator('#nav').isVisible()), 'mobile: menu closes after navigation');
+const wide = () => mp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+for (const h of ['#/', '#/catalog', '#/words', '#/level/B1', '#/lesson/passive-voice', '#/lesson/first-coffee']) {
+  await mp.goto(base + h); await mp.waitForTimeout(250);
+  ok((await wide()) <= 1, 'mobile: no sideways scroll on ' + h);
+}
+const over = [];
+for (const l of reg.lessons) {
+  await mp.goto(base + l.url + 'index.html');
+  const w = await wide();
+  if (w > 1) over.push(`${l.id} +${w}`);
+}
+ok(over.length === 0, 'mobile: no lesson scrolls sideways' + (over.length ? ': ' + over.join(', ') : ''));
 
 ok(errs.length === 0, 'no JS/network errors' + (errs.length ? '\n  ' + [...new Set(errs)].slice(0, 15).join('\n  ') : ''));
 await browser.close(); server.close();

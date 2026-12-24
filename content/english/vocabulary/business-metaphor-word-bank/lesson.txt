@@ -1,0 +1,40 @@
+@words Meeting survival
+ballpark figure | rough estimate | Give me a ballpark figure.
+move the goalposts | change the rules mid-way | The client moved the goalposts again.
+low-hanging fruit | easy wins | Start with the low-hanging fruit.
+on the back burner | postponed | The rebrand is on the back burner.
+cut corners | do it cheaply and badly | Don't cut corners on safety.
+get the ball rolling | start | Who'll get the ball rolling?
+touch base | contact briefly | Let's touch base on Friday.
+a steep learning curve | much to learn fast | The first month was a steep learning curve.
+in the loop | informed | Keep me in the loop.
+bite the bullet | do the unpleasant thing | We'll have to bite the bullet and rewrite it.
+the elephant in the room | obvious issue nobody mentions | The budget is the elephant in the room.
+back to the drawing board | start again | It failed, so back to the drawing board.
+@quiz Decode
+? "Let's put that on the back burner."
++ Let's postpone it.
+- Let's do it urgently.
+- Let's cancel lunch.
+! Low heat: not now.
+? "They keep moving the goalposts."
++ The requirements keep changing.
+- They are renovating.
+- They score often.
+! The target moves.
+& Match. :: in the loop=informed|cut corners=skimp|touch base=check in|bite the bullet=face it :: Plain equivalents.
+= I only need a ___ figure. :: ballpark :: A rough estimate.
+^ Can you keep me *on the loop*? :: in the loop :: Fixed preposition.
+@taboo Explain it plainly
+low-hanging fruit | easy, win
+elephant in the room | obvious, nobody
+drawing board | again, start
+@reading The email
+"Quick one to get the ball rolling. The client has moved the goalposts, so the dashboard is on the back burner. No need to go back to the drawing board, but we may have to bite the bullet on the deadline. I'll keep you in the loop."
+@write Translate to human
+Rewrite the email in plain English for a colleague who started yesterday.
+- No idioms at all
+- Under 70 words
+- One clear request
+@speak Buzzword budget
+- Hold a two-minute meeting. Each speaker may use exactly two idioms. Everything else must be plain.

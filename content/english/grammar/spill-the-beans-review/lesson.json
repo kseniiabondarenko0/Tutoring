@@ -1,6 +1,6 @@
 {
-  "title": "Spill the Beans — повторение + идиома",
-  "description": "Повторение future forms, to / for / so that и conditionals. Идиома spill the beans, видео British Council из Лондона, speaking, Final Boss и ДЗ трёх уровней.",
+  "title": "Spill the Beans: review and an idiom",
+  "description": "A review lesson built around secrets, surprises and one very useful idiom.",
   "type": "lesson",
   "level": "B1",
   "lang": "en",
@@ -18,5 +18,7 @@
   "exercises": true,
   "added": "2026-12-22",
   "order": 14,
-  "entry": "index.html"
+  "entry": "index.html",
+  "skill": "grammar",
+  "scene": "talk"
 }

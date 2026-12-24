@@ -1,12 +1,21 @@
 {
   "title": "Task 1: Trends and Comparisons — IELTS C1",
-  "description": "Лексика и грамматика IELTS Writing Task 1: глаголы и наречия изменения, превращение глагола в существительное, сравнительные конструкции (twice as many as, whereas, by far the largest), Final Boss, ДЗ и ключ.",
+  "description": "IELTS Writing Task 1: the language of trends and comparisons.",
   "type": "lesson",
   "level": "C1",
   "lang": "en",
   "exercises": true,
   "added": "2026-12-20",
-  "tags": ["IELTS writing", "task 1", "vocabulary", "trends", "comparisons", "grammar"],
+  "tags": [
+    "IELTS writing",
+    "task 1",
+    "vocabulary",
+    "trends",
+    "comparisons",
+    "grammar"
+  ],
   "order": 13,
-  "entry": "index.html"
+  "entry": "index.html",
+  "skill": "writing",
+  "scene": "work"
 }

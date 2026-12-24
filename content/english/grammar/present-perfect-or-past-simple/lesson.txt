@@ -1,0 +1,51 @@
+@warmup News
+What's happened to you this month? | I've started / finished / lost …
+How long have you lived here? | I've lived here for / since …
+@table One question decides
+ | Present Perfect | Past Simple
+time | unfinished or not mentioned | finished and named
+signals | just, already, yet, ever, since, so far, this week | yesterday, in 2020, ago, last night
+example | I've lost my keys. | I lost my keys on Monday.
+@rule For and since
+for | a length of time | for ten years; for a week | How long?
+since | a starting point | since 2019; since Monday; since I was six | From when?
+@quiz Choose the tense
+? I ___ him in 2019.
++ met
+- have met | A finished year needs the past simple.
+- have been meeting
+! in 2019 = finished.
+? Don't worry, I ___ the tickets. Here they are.
++ 've already bought
+- already bought yesterday
+- was buying
+! already + present perfect: the result matters now.
+? How long ___ you known her?
++ have
+- did
+- are
+! Still true now.
+? When ___ you get your licence?
++ did
+- have
+- were
+! "When" asks for a finished time.
+= She ___ (live) in Cairo since May. :: has lived;'s lived;has been living;'s been living :: since + unfinished period.
+= We ___ (not / finish) yet. :: haven't finished;have not finished :: yet → present perfect.
+= Shakespeare ___ (write) over thirty plays. :: wrote :: He is dead: his writing time is finished.
+^ I *have seen* that film last night. :: saw :: last night is finished.
+^ He works here *since* three years. Fix the preposition. :: for :: A length of time takes "for". (The verb also needs "has worked".)
+@dialogue Catching up
+Omar: I haven't seen you for ages! What have you been up to?
+Li: I've changed jobs.
+Omar: Really? When did that happen?
+Li: In September. I left the bank and joined a bike company.
+Omar: Have you had to move?
+Li: No, but I've bought three bikes since then.
+@speak News desk
+- Announce an invented headline in the present perfect. Your partner interviews you in the past simple.
+@timed
+@links Reference
+British Council: present perfect | https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-perfect
+@teacher
+The error to catch is present perfect with a finished time. Draw a timeline with a door: open or closed?

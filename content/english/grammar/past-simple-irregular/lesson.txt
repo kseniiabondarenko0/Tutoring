@@ -1,0 +1,59 @@
+@warmup Last weekend
+Where did you go? | I went to …
+What did you buy? | I bought …
+Who did you see? | I saw …
+@table Families, not a list
+pattern | verbs
+-ought / -aught | buy → bought · think → thought · bring → brought · catch → caught
+i → a | swim → swam · drink → drank · begin → began · sing → sang
+i → o | write → wrote · drive → drove · ride → rode
+no change | put → put · cut → cut · cost → cost
+just different | go → went · see → saw · take → took · make → made · have → had
+@quiz Past forms
+= I ___ (buy) these shoes yesterday. :: bought :: buy → bought.
+= We ___ (see) a whale! :: saw :: see → saw.
+= He ___ (take) the wrong bus. :: took :: take → took.
+= It ___ (cost) ten euros. :: cost :: No change.
+= She ___ (think) about it all night. :: thought :: think → thought.
+= They ___ (drive) to the coast. :: drove :: drive → drove.
+@quiz Questions and negatives
+? Did you ___ the film?
++ see
+- saw | "Did" already shows the past.
+- seen
+! did + base verb.
+? I ___ sleep well last night.
++ didn't
+- don't
+- wasn't
+! Past negative: didn't + base.
+^ We didn't *went* out. :: go :: After didn't, the base verb.
+^ I *taked* a photo. :: took :: take is irregular.
+~ Put the words in order. :: what did you do yesterday :: Question word + did + subject + base verb.
+@reading The wrong suitcase
+Last spring I flew to Rome. At the airport I took a black suitcase and went to my hotel. When I opened it, I found a wedding dress. I phoned the airline, and they gave me a number. An hour later I met Chiara at a café. She had my jeans, and she was getting married the next morning. We swapped bags. She invited me to the wedding, and I went.
+@quiz What happened?
+? What did the writer find?
++ a wedding dress
+- a pair of jeans
+- some money
+! "I found a wedding dress."
+? Who had the jeans?
++ Chiara
+- the airline
+- the hotel
+! "She had my jeans."
+? Did the writer go to the wedding?
++ Yes
+- No
+- We don't know
+! "She invited me, and I went."
+@speak Chain story
+- Each person adds one sentence with an irregular verb. Start: "I woke up and heard a noise."
+- Tell a true story in six sentences. Partner asks three "Did you…?" questions.
+@timed
+@links Practise more
+Wordwall: past simple games made by teachers | https://wordwall.net/en-us/community/past-simple-regular-and-irregular-verbs
+British Council A1-A2 grammar | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2
+@teacher
+Teach by family, not alphabetically. Recycle five verbs at the start of the next three lessons.

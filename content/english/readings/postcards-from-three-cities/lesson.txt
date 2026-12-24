@@ -1,0 +1,33 @@
+@reading Postcard one
+Hi Mum! I'm in Lisbon. It's sunny and I'm eating a custard tart for the second time today. The streets go up and down, so my legs are tired. See you on Friday. Dani
+@reading Postcard two
+Dear Sam, greetings from Reykjavik! It's cold, even in June. We're swimming in a warm pool outside. It never gets dark at night, so I don't sleep much. Love, Ola
+@reading Postcard three
+Hello team. I'm in Kyoto. It's raining, my phone is broken and my hotel is far from everything. But the temples are beautiful and the noodles are wonderful. Kit
+@quiz Who is it?
+? Who is swimming?
++ Ola
+- Dani
+- Kit
+! "We're swimming in a warm pool."
+? Who has tired legs?
++ Dani
+- Ola
+- Kit
+! The streets go up and down.
+? Who has a problem with a phone?
++ Kit
+- Dani
+- Ola
+! "My phone is broken."
+? Why does Ola not sleep much?
++ It never gets dark.
+- It is too cold.
+- The pool is noisy.
+! "It never gets dark at night."
+@write Send a postcard
+Write 35 to 50 words from a place you like.
+- Say where you are
+- Describe the weather
+- Say what you are doing now
+- Sign your name

@@ -1,0 +1,23 @@
+{
+  "title": "Say less: ellipsis and substitution",
+  "description": "So do I, I hope not, I'd love to: how fluent speakers leave things out without losing meaning.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "C1",
+  "levelLabel": "C1+",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 50,
+  "scene": "talk",
+  "goals": "Omit recoverable words; Substitute with so, not, one, do so",
+  "tags": [
+    "ellipsis",
+    "substitution",
+    "spoken grammar",
+    "cohesion"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 20,
+  "added": "2026-12-24"
+}

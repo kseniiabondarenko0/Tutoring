@@ -1,6 +1,6 @@
 {
-  "title": "Hedging и participle clauses — теория для преподавателя (IELTS C1)",
-  "description": "Материал для преподавателя: шкала уверенности и hedging, формы participle clauses, план урока на 50–60 минут, CCQ и примеры «было → стало».",
+  "title": "Hedging and participle clauses: theory for the teacher (IELTS C1)",
+  "description": "Theory for the teacher: hedging and participle clauses for IELTS at C1.",
   "type": "reference",
   "level": "C1",
   "lang": "ru",
@@ -14,5 +14,7 @@
     "teacher notes"
   ],
   "order": 30,
-  "entry": "content.md"
+  "entry": "content.md",
+  "skill": "grammar",
+  "scene": "school"
 }

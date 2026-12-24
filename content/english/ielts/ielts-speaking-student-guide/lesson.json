@@ -1,8 +1,8 @@
 {
   "title": "IELTS Speaking: Student Guide",
-  "description": "Памятка для ученика: три части Speaking, критерии оценки, полезные фразы, типичные ошибки и как готовиться к экзамену.",
+  "description": "A student guide to all three parts of IELTS Speaking.",
   "type": "reference",
-  "level": "",
+  "level": "B2",
   "lang": "en",
   "exercises": false,
   "added": "2026-10-05",
@@ -10,5 +10,8 @@
     "IELTS speaking"
   ],
   "order": 40,
-  "entry": "content.md"
+  "entry": "content.md",
+  "skill": "speaking",
+  "scene": "talk",
+  "levelLabel": "B2"
 }

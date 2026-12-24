@@ -1,0 +1,52 @@
+@words Signposts
+having said that | contrasting with what I just said | It's pricey. Having said that, it lasts.
+mind you | a second thought, informal | He's rude. Mind you, he was tired.
+as it happens | by coincidence, or in fact | As it happens, I know her.
+by the way | changing the topic | By the way, your bus is late.
+that said | even so | The plan is risky. That said, I like it.
+in any case | whatever the truth | In any case, we should leave.
+if anything | on the contrary, more likely | I'm not angry. If anything, relieved.
+to be fair | to give a balanced view | To be fair, she did warn us.
+come to think of it | I've just realised | Come to think of it, he was there.
+at the end of the day | ultimately (overused) | At the end of the day, it's your call.
+@quiz Steer the sentence
+? "Was the film boring?" — "No. ___, it was too short."
++ If anything
+- Mind you not
+- By the way
+! It reverses the assumption.
+? "Do you know a plumber?" — "___, my cousin is one."
++ As it happens
+- That said
+- In any case
+! A lucky coincidence.
+? The hotel was awful. ___, the breakfast was superb.
++ Having said that
+- If anything
+- By the way
+! Contrast with the previous point.
+= Nobody else saw it. ___ to think of it, the camera did. :: Come :: Come to think of it.
+& Match the job. :: by the way=new topic|that said=contrast|in any case=dismiss the detail|to be fair=balance a criticism :: Choose by function, not decoration.
+^ *Having told that*, I'd still go. :: Having said that :: Fixed expression.
+@listen Two friends and a flat
+Ren: So, the flat. It's tiny.
+Ola: Tiny. Mind you, the light is amazing.
+Ren: True. Having said that, the rent's mad.
+Ola: If anything, it's cheap for that street.
+Ren: Come to think of it, didn't Sam live there?
+Ola: As it happens, yes. By the way, are you hungry?
+@quiz Follow the turns
+? What does Ola think about the rent?
++ It is reasonable for the area.
+- It is far too high.
+- She does not mention it.
+! "If anything, it's cheap for that street."
+? Which phrase changes the subject completely?
++ By the way
+- Mind you
+- Come to think of it
+! It introduces hunger.
+@speak No dead ends
+- Discuss a purchase for two minutes. Each turn must open with a marker, and not the same one twice.
+@links Reference
+Cambridge Grammar: discourse markers | https://dictionary.cambridge.org/us/grammar/british-grammar/discourse-markers-so-right-okay

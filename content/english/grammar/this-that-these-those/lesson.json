@@ -1,0 +1,22 @@
+{
+  "title": "This, that, these, those",
+  "description": "Point at things near and far, one or many, and ask what something is.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A0",
+  "levelLabel": "A0",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 35,
+  "scene": "shop",
+  "goals": "Name objects around you; Ask \"What's this?\"",
+  "tags": [
+    "demonstratives",
+    "objects",
+    "classroom"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 20,
+  "added": "2026-12-24"
+}

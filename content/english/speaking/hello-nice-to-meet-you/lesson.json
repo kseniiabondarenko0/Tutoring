@@ -1,0 +1,22 @@
+{
+  "title": "Hello, nice to meet you",
+  "description": "The first conversation: greet, ask a name, ask where someone is from, say goodbye.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A0",
+  "levelLabel": "A0",
+  "lang": "en",
+  "skill": "speaking",
+  "minutes": 40,
+  "scene": "talk",
+  "goals": "Have a 60-second first conversation",
+  "tags": [
+    "greetings",
+    "introductions",
+    "role play"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

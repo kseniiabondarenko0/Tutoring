@@ -1,6 +1,6 @@
 {
   "title": "IELTS Writing Task 2: Opinion Essay (C1)",
-  "description": "Структура opinion essay, как писать вступление, абзацы и вывод, полезные конструкции, пример эссе, типичные ошибки и задание на 250+ слов.",
+  "description": "IELTS Writing Task 2: how to plan and write an opinion essay.",
   "type": "notes",
   "level": "C1",
   "lang": "uk",
@@ -11,5 +11,7 @@
     "essay"
   ],
   "order": 20,
-  "entry": "content.md"
+  "entry": "content.md",
+  "skill": "writing",
+  "scene": "letter"
 }

@@ -1,0 +1,40 @@
+@words The family
+mother | your female parent | My mother is a nurse.
+father | your male parent | His father is tall.
+sister | a girl with the same parents | I have one sister.
+brother | a boy with the same parents | Her brother is six.
+parents | mother and father | My parents are at work.
+son | a boy child | Their son is a student.
+daughter | a girl child | Our daughter likes music.
+grandmother | your parent's mother | My grandmother cooks well.
+grandfather | your parent's father | My grandfather has a garden.
+husband | the man someone is married to | Her husband is kind.
+wife | the woman someone is married to | His wife is from Peru.
+baby | a very young child | The baby is asleep.
+@reading Meet the Okafors
+This is the Okafor family. Ada is the mother. She is a driver. Emeka is Ada's husband. He is a teacher.
+They have two children. Chidi is their son. He is ten. Ngozi is their daughter. She is seven. Ngozi's grandmother lives with them. She is Emeka's mother.
+@quiz Who is who?
+? Who is Ada's husband?
++ Emeka
+- Chidi | Chidi is her son.
+- Ngozi
+! "Emeka is Ada's husband."
+? Who is Chidi's sister?
++ Ngozi
+- Ada | Ada is Chidi's mother.
+- the grandmother
+! Ngozi is the daughter, so she is his sister.
+? The grandmother is …
++ Emeka's mother
+- Ada's mother | Read the last sentence.
+- Chidi's sister
+! "She is Emeka's mother."
+& Make the pairs. :: mother=father|sister=brother|son=daughter|wife=husband :: Female and male pairs.
+= Chidi is Ada's ___. :: son :: A boy child is a son.
+@speak Draw your tree
+- Draw your family (or an invented one) and point: "This is my …".
+- Say one thing about each person.
+- Ask your partner: "Who is this?" "How old is he?"
+@homework
+Write six sentences with 's: "My sister's name is …".

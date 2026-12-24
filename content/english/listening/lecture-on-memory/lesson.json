@@ -1,0 +1,23 @@
+{
+  "title": "Listening: a lecture on remembering",
+  "description": "A short lecture with signposting, a counterintuitive claim and note-taking practice.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "C1",
+  "levelLabel": "C1+",
+  "lang": "en",
+  "skill": "listening",
+  "minutes": 60,
+  "scene": "school",
+  "goals": "Follow lecture structure; Take notes and reconstruct the argument",
+  "tags": [
+    "listening",
+    "lecture",
+    "note-taking",
+    "academic"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Should, must, have to: advice and rules",
+  "description": "Give advice, state rules, and discover that \"mustn't\" and \"don't have to\" are opposites in disguise.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A2",
+  "levelLabel": "A2",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 45,
+  "scene": "health",
+  "goals": "Give advice; Explain rules",
+  "tags": [
+    "modals",
+    "obligation",
+    "advice"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 60,
+  "added": "2026-12-24"
+}

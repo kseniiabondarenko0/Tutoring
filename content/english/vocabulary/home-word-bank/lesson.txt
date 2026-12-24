@@ -1,0 +1,23 @@
+@words At home
+kitchen | where you cook | The kitchen is small.
+bathroom | where you wash | One bathroom, five people.
+bedroom | where you sleep | My bedroom is blue.
+living room | where you relax | TV in the living room.
+wardrobe | cupboard for clothes | Hang it in the wardrobe.
+shelf | flat board for books | Put it on the shelf.
+fridge | keeps food cold | Milk is in the fridge.
+sink | you wash dishes in it | The sink is full.
+stairs | steps to another floor | Run up the stairs.
+carpet | soft floor cover | A red carpet.
+@quiz Where and what
+& Match the thing and the room. :: bed=bedroom|cooker=kitchen|shower=bathroom|sofa=living room|coats=hall :: Think where you usually find it.
+% Make or do? :: make / do :: the bed>1|the washing up>2|dinner>1|homework>2|a cup of tea>1|the shopping>2 :: "Make" creates something; "do" is for tasks. "Make the bed" is just English being itself.
+? You keep milk in the …
++ fridge
+- shelf
+- wardrobe
+! Cold food goes in the fridge.
+^ I must *make* my homework. :: do :: We do homework.
+@speak Who does what?
+- Say who does six jobs in your home.
+- Negotiate a new rota: "I'll do the washing up if you make dinner."

@@ -1,0 +1,40 @@
+@rule Likely or imagined
+First | if + present, will + verb | If it rains, we'll stay in. | A real possibility.
+Second | if + past, would + verb | If I won, I'd travel. | Unlikely or imaginary. The past form is not past time.
+Extras | unless = if not · If I were you | Unless you hurry, you'll miss it.; If I were you, I'd apologise. |
+@quiz Which one?
+? If I ___ time tonight, I'll call you.
++ have
+- will have | No "will" after "if" here.
+- had
+! If + present, will.
+? If cats could talk, they ___ complain all day.
++ would
+- will | Cats will not learn to talk: imaginary.
+- are going
+! Unreal: would.
+= If I ___ (be) you, I wouldn't send that. :: were;was :: The advice formula.
+= She'd be happier if she ___ (not / work) so late. :: didn't work;did not work :: Second conditional: past form.
+= We'll be late unless we ___ (leave) now. :: leave :: unless + present.
+^ If I *will see* her, I'll tell her. :: see :: Present after if.
+^ If I *would have* a garden, I'd grow tomatoes. :: had :: "Would" goes in the result, not the condition.
+~ Put the words in order. :: what would you do if you lost your passport :: would in the question, past after if.
+@scenario A wallet on the bus
+setup: You and a friend find a wallet with cash in it.
+Friend: If we keep it, nobody will know.
++ Maybe, but if it were yours, how would you feel? | Second conditional to imagine.
+- Maybe, but if it was yours, how will you feel? | Keep the unreal pattern: would.
+- Maybe, but if it would be yours, you feel bad. | No "would" after "if".
+Friend: Fine. So what do we do?
++ If we give it to the driver, they'll contact the owner. | A realistic plan: first conditional.
+- If we would give it to the driver, they contact. | Present after "if", will in the result.
+- If we gave it to the driver yesterday, they will. | The tenses clash.
+! Real plan: first. Imagining: second.
+@speak Dilemma cards
+- What would you do if your boss took credit for your idea?
+- What will you do if your plans for this weekend fail?
+- Build a chain: If I won the lottery, I'd … If I …, I'd …
+@homework
+Write five pieces of advice starting "If I were you".
+@links Grammar pages
+Cambridge Grammar: conditionals | https://dictionary.cambridge.org/us/grammar/british-grammar/conditionals

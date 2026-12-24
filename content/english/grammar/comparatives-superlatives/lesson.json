@@ -1,0 +1,22 @@
+{
+  "title": "Bigger, better, the best",
+  "description": "Compare cities, phones and people's habits without saying \"more cheaper\".",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A2",
+  "levelLabel": "A2",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 50,
+  "scene": "city",
+  "goals": "Compare two things; Say what is the most in a group",
+  "tags": [
+    "comparatives",
+    "superlatives",
+    "adjectives"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 20,
+  "added": "2026-12-24"
+}

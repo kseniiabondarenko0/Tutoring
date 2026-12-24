@@ -1,0 +1,22 @@
+{
+  "title": "Three postcards",
+  "description": "Three short messages from holidays. Who is where, what are they doing, and who is not having fun?",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A1",
+  "levelLabel": "A1",
+  "lang": "en",
+  "skill": "reading",
+  "minutes": 40,
+  "scene": "travel",
+  "goals": "Find information in short messages",
+  "tags": [
+    "reading",
+    "holidays",
+    "present continuous"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

@@ -1,0 +1,53 @@
+@table Length decides
+adjective | comparative | superlative
+short: cheap | cheaper | the cheapest
+ends in e: nice | nicer | the nicest
+one vowel + consonant: big | bigger | the biggest
+ends in y: busy | busier | the busiest
+long: expensive | more expensive | the most expensive
+irregular: good / bad / far | better / worse / further | the best / the worst / the furthest
+@rule Little words around them
+than | after a comparative | Oslo is colder than Rome. |
+as … as | equal | He's as tall as me.; It isn't as big as London. |
+much / a bit | how different | much cheaper; a bit longer | Not "very cheaper".
+@quiz Forms
+= A train is ___ (fast) than a bus. :: faster :: Short adjective + -er.
+= This is the ___ (big) room in the house. :: biggest :: Double the g.
+= My bag is ___ (heavy) than yours. :: heavier :: y → ier.
+= Is maths ___ (difficult) than history? :: more difficult :: Long adjective.
+= It was the ___ (bad) day of my life. :: worst :: bad → worse → worst.
+@quiz Spot and choose
+^ Gold is *more expensive as* silver. :: more expensive than :: Comparative + than.
+^ She is the *most young* in the class. :: youngest :: Short adjective: -est.
+^ This one is *more better*. :: better :: "Better" is already a comparative.
+? He is not as old ___ she is.
++ as
+- than
+- like
+! not as … as.
+~ Put the words in order. :: Tokyo is much bigger than Paris :: much + comparative + than.
+@reading Two flats
+Flat A is in the centre. It costs 900 euros a month and it has one bedroom. It is small but very bright. Flat B is twenty minutes away by tram. It costs 700 euros, has two bedrooms and a balcony, and it is quieter. The kitchen in Flat B is older.
+@quiz Which flat?
+? Which is cheaper?
++ Flat B
+- Flat A
+- They cost the same
+! 700 < 900.
+? Which has the more modern kitchen?
++ Flat A
+- Flat B
+- neither
+! The kitchen in B is older.
+? Which is closer to the centre?
++ Flat A
+- Flat B
+- both
+! Flat A is in the centre.
+@speak Choose one
+- Agree on the best flat for two students with one bike.
+- Rank five holiday places: cheapest, warmest, most interesting.
+@homework
+Compare your town now and ten years ago in six sentences.
+@links Explanation
+British Council: comparative adjectives | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/comparative-adjectives

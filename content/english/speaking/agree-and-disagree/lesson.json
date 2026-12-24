@@ -1,0 +1,22 @@
+{
+  "title": "Agree, disagree, stay friends",
+  "description": "Functional language for opinions, then quick-fire debates on things nobody should care this much about.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "B1",
+  "levelLabel": "B1",
+  "lang": "en",
+  "skill": "speaking",
+  "minutes": 50,
+  "scene": "talk",
+  "goals": "Give and defend an opinion; Disagree politely",
+  "tags": [
+    "discussion",
+    "opinions",
+    "debate"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

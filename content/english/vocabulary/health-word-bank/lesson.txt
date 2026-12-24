@@ -1,0 +1,28 @@
+@words Symptoms
+headache | pain in the head | I've got a headache.
+sore throat | pain when you swallow | a sore throat
+cough | loud air from the chest | a bad cough
+temperature | a fever | She's got a temperature.
+stomach ache | pain in the belly | I ate too much: stomach ache.
+dizzy | the room goes round | I feel dizzy.
+sick | about to vomit, or ill | I feel sick.
+prescription | doctor's note for medicine | Take this prescription.
+pharmacy | medicine shop | The pharmacy is open late.
+rest | relax, do nothing | You need to rest.
+@quiz Phrases
+% Which structure? :: I've got a … / I feel … :: headache>1|dizzy>2|cough>1|sick>2|temperature>1|tired>2 :: Nouns follow "I've got"; adjectives follow "I feel".
+& Problem and advice. :: a cold=drink something hot|a cut=put a plaster on it|a sprained ankle=put ice on it|no sleep=no coffee at night :: Each problem has its usual remedy.
+^ My head *is hurting me a* lot. Simpler: I've ___ a bad headache. :: got :: I've got a headache.
+? The doctor gives you a …
++ prescription
+- receipt | A receipt shows you paid.
+- recipe | A recipe is for cooking. The classic false friend.
+! Prescription = medicine order.
+@dialogue At the pharmacy
+Pharmacist: How can I help?
+Customer: I've got a sore throat and a bit of a cough.
+Pharmacist: Since when?
+Customer: Since Monday.
+Pharmacist: Try these. If you get a temperature, see a doctor.
+@speak Patient and doctor
+- Mime a symptom. The doctor names it and gives two pieces of advice.

@@ -1,6 +1,6 @@
 {
-  "title": "Defining & Non-defining Clauses (A2+): конспект и ДЗ",
-  "description": "Relative clauses: who / which / that / where, defining и non-defining, роль запятых, типичные ошибки русскоговорящих. Пять заданий для ДЗ.",
+  "title": "Defining & Non-defining Clauses (A2+): notes and homework",
+  "description": "Notes and homework on defining and non-defining relative clauses.",
   "type": "notes",
   "level": "A2",
   "levelLabel": "A2+",
@@ -12,5 +12,7 @@
     "commas"
   ],
   "order": 40,
-  "entry": "content.md"
+  "entry": "content.md",
+  "skill": "grammar",
+  "scene": "people"
 }

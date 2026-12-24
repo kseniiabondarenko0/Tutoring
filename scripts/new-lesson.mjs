@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Scaffold a lesson:  npm run new -- <subject>/<topic>/<lesson-id> [--title "…"] [--md]
+// Scaffold a lesson:  npm run new -- <subject>/<topic>/<lesson-id> [--title "…"] [--txt|--md]
 // Creates content/<subject>/<topic>/<lesson-id>/{lesson.json,index.html|content.md}
 // and _meta.json for a new subject/topic. Then run `npm run build`.
 import fs from 'node:fs';
@@ -11,10 +11,11 @@ const args = process.argv.slice(2);
 const target = args.find((a) => !a.startsWith('--'));
 const flag = (n) => { const i = args.indexOf('--' + n); return i < 0 ? null : args[i + 1]; };
 const md = args.includes('--md');
+const txt = args.includes('--txt');
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 
 if (!target || target.split('/').length !== 3 || !target.split('/').every((p) => ID.test(p))) {
-  console.error('Usage: npm run new -- <subject>/<topic>/<lesson-id> [--title "Title"] [--md]\n' +
+  console.error('Usage: npm run new -- <subject>/<topic>/<lesson-id> [--title "Title"] [--txt|--md]\n' +
     'Each part: lowercase latin letters, digits and dashes. Example: english/grammar/present-perfect');
   process.exit(1);
 }
@@ -33,10 +34,25 @@ writeMeta(path.join(sdir, topic, '_meta.json'), { title: titleCase(topic), descr
 const today = new Date().toISOString().slice(0, 10);
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'lesson.json'), JSON.stringify({
-  title, description: 'Короткое описание урока (1–2 предложения).', type: 'lesson', audience: 'student',
-  level: '', levelLabel: '', lang: 'en', tags: [], series: '', exercises: false, order: 50, added: today,
+  title, description: 'One or two sentences about the lesson.', type: 'lesson', audience: 'student',
+  level: '', levelLabel: '', lang: 'en', skill: '', minutes: 45, scene: 'idea', goals: '', tags: [], series: '', exercises: false, order: 50, added: today,
 }, null, 2) + '\n');
-if (md) fs.writeFileSync(path.join(dir, 'content.md'), `# ${title}\n\nТекст урока в Markdown.\n`);
+if (txt) fs.writeFileSync(path.join(dir, 'lesson.txt'), `@warmup Start talking
+A question to open the lesson | A way to begin the answer …
+@rule The idea
+Name | form | example; example | note
+@quiz Check
+? A question
++ the right answer
+- a wrong answer | why it is wrong
+! the explanation
+= She ___ (go) to work. :: goes :: third person adds -s
+@speak Your turn
+- A speaking task
+@homework
+A task for later
+`);
+else if (md) fs.writeFileSync(path.join(dir, 'content.md'), `# ${title}\n\nТекст урока в Markdown.\n`);
 else fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
 <html lang="en">
 <head>

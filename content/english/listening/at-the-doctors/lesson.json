@@ -1,0 +1,22 @@
+{
+  "title": "Listening: an appointment",
+  "description": "Booking by phone, then the appointment itself. Times, symptoms and instructions.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A2",
+  "levelLabel": "A2",
+  "lang": "en",
+  "skill": "listening",
+  "minutes": 45,
+  "scene": "health",
+  "goals": "Catch times and instructions",
+  "tags": [
+    "listening",
+    "doctor",
+    "phone"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

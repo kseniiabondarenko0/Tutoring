@@ -124,7 +124,7 @@
     card.appendChild(el('p', 'ex-q', item.prompt));
     var form = el('form', 'ex-row'), input = el('input', 'ex-input');
     input.autocomplete = 'off'; input.spellcheck = false; input.setAttribute('autocapitalize', 'off');
-    input.setAttribute('aria-label', item.prompt); input.placeholder = item.placeholder || 'Write the verb';
+    input.setAttribute('aria-label', item.prompt); input.placeholder = item.placeholder || 'Your answer';
     input.value = state.drafts[item.id] || '';
     input.oninput = function () { state.drafts[item.id] = input.value; save(); };
     var check = el('button', 'ex-btn', 'Check'); check.type = 'submit';
@@ -181,7 +181,7 @@
     var buttons = words.map(function (w, i) {
       var b = button('ex-word', w, function () {
         if (card.classList.contains('done')) return;
-        if (span.indexOf(i) < 0) { b.classList.add('no'); fb.wrong('That part is fine. Think about which action came first.', '“' + wrongText + '” → “' + item.fix[0] + '”'); return; }
+        if (span.indexOf(i) < 0) { b.classList.add('no'); fb.wrong('That part is fine. The mistake is somewhere else.', '“' + wrongText + '” → “' + item.fix[0] + '”'); return; }
         span.forEach(function (k) { buttons[k].classList.add('pick'); });
         form.hidden = false; input.placeholder = 'Instead of “' + wrongText + '”'; input.focus();
       });
@@ -238,7 +238,7 @@
             if (!--left) { if (clean) fb.right(); else { card.classList.add('done'); fb.note(item.why); } }
           } else {
             if (clean) { clean = false; record(item, false); }
-            fb.note(item.hint || 'Those two do not fit. Which event explains the other?');
+            fb.note(item.hint || 'Those two do not fit. Try another pair.');
           }
         });
         col.appendChild(t);
@@ -267,6 +267,7 @@
         return;
       }
       bubble(s.who, s.say);
+      if (!s.replies.length) { step++; return turn(); } // closing line
       shuffle(s.replies).forEach(function (r) {
         var b = button('ex-opt', r.text, function () {
           if (r.ok) { bubble('You', r.text); fb.note(r.note); step++; turn(); }
@@ -285,7 +286,7 @@
     area.placeholder = item.placeholder || ''; area.value = state.drafts[item.id] || '';
     area.oninput = function () { state.drafts[item.id] = area.value; save(); };
     card.appendChild(area);
-    card.appendChild(el('p', 'ex-hintline', 'Tick what your story has. Your teacher checks whether it is correct.'));
+    card.appendChild(el('p', 'ex-hintline', 'Tick what your answer has. A teacher checks whether it is correct.'));
     item.checklist.forEach(function (text) {
       var label = el('label', 'ex-check'), box = el('input'); box.type = 'checkbox';
       label.appendChild(box); label.appendChild(el('span', null, text)); card.appendChild(label);

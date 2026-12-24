@@ -1,6 +1,6 @@
 {
-  "title": "Running Late — нюансы будущего + фразы для планов",
-  "description": "Нюансы will, going to и Present Continuous и 10 разговорных фраз: договориться, перенести, отменить. Упражнения, чат, speaking, Final Boss и ДЗ трёх уровней.",
+  "title": "Running Late: future nuances and phrases for plans",
+  "description": "The finer points of talking about the future, plus phrases for making plans.",
   "type": "lesson",
   "level": "B1",
   "lang": "en",
@@ -17,5 +17,7 @@
   "added": "2026-12-14",
   "order": 13,
   "entry": "index.html",
-  "series": "Future forms"
+  "series": "Future forms",
+  "skill": "grammar",
+  "scene": "time"
 }

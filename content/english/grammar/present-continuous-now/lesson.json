@@ -1,0 +1,22 @@
+{
+  "title": "Present Continuous: what's happening now?",
+  "description": "Describe the scene in front of you, and stop mixing it up with routines.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A1",
+  "levelLabel": "A1",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 45,
+  "scene": "city",
+  "goals": "Say what people are doing now; Contrast \"I work\" and \"I'm working\"",
+  "tags": [
+    "present continuous",
+    "now",
+    "-ing"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 20,
+  "added": "2026-12-24"
+}

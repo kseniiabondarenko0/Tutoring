@@ -1,0 +1,23 @@
+{
+  "title": "Word bank: food and the kitchen",
+  "description": "Food words, countable or not, and a menu to build and order from.",
+  "type": "reference",
+  "audience": "student",
+  "level": "A1",
+  "levelLabel": "A1",
+  "lang": "en",
+  "skill": "vocabulary",
+  "minutes": 45,
+  "scene": "food",
+  "goals": "Name common foods; Say what you like",
+  "tags": [
+    "food",
+    "cooking",
+    "countable uncountable",
+    "word bank"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

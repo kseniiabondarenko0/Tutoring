@@ -19,28 +19,31 @@
   };
   T.lessonSrc = function (l) { return l.url + 'index.html'; };
 
-  T.TYPE = { lesson: 'Урок', notes: 'Конспект', homework: 'Домашнее задание', reference: 'Справочник' };
+  T.TYPE = { lesson: 'Lesson', notes: 'Notes', homework: 'Homework', reference: 'Reference' };
   T.LANG = { en: 'English', ru: 'Русский', uk: 'Українська', pl: 'Polski', de: 'Deutsch' };
-  T.LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  T.LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  T.LEVEL_INFO = {
+    A0: ['Starter', 'The alphabet, numbers, greetings. First words and fixed phrases.'],
+    A1: ['Beginner', 'Says simple things about themselves, family and daily life.'],
+    A2: ['Elementary', 'Manages everyday situations: shops, travel, past events.'],
+    B1: ['Intermediate', 'Tells stories, gives opinions, copes with most travel.'],
+    B2: ['Upper-intermediate', 'Argues a point, follows films and longer texts.'],
+    C1: ['Advanced, C1+', 'Precise, flexible English for study and work.'],
+  };
+  T.SKILLS = { grammar: 'Grammar', vocabulary: 'Vocabulary', listening: 'Listening', reading: 'Reading', speaking: 'Speaking', writing: 'Writing' };
 
   // ───────── helpers ─────────
   T.esc = function (s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   };
-  T.plural = function (n, one, few, many) {
-    var m10 = n % 10, m100 = n % 100;
-    if (m10 === 1 && m100 !== 11) return one;
-    if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
-    return many;
-  };
-  T.count = function (n, one, few, many) { return n + ' ' + T.plural(n, one, few, many); };
+  T.count = function (n, one, many) { return n + ' ' + (n === 1 ? one : many || one + 's'); };
   T.fmtDate = function (iso) {
     var d = new Date(iso + 'T12:00:00');
-    return isNaN(d) ? iso : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
+    return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   };
   T.fmtMonth = function (iso) {
     var d = new Date(iso + 'T12:00:00');
-    var s = isNaN(d) ? iso : d.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+    var s = isNaN(d) ? iso : d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
     return s.charAt(0).toUpperCase() + s.slice(1);
   };
   T.isNew = function (l) {
@@ -137,6 +140,11 @@
     T.emit();
   };
 
+  T.teacher = {
+    get: function () { return !!T.store.get('teacher', false); },
+    toggle: function () { T.store.set('teacher', !T.teacher.get()); T.emit(); },
+  };
+
   // ───────── theme ─────────
   T.theme = {
     get: function () {
@@ -147,7 +155,7 @@
     apply: function () {
       document.documentElement.setAttribute('data-theme', T.theme.get());
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', T.theme.get() === 'dark' ? '#0f1219' : '#ffffff');
+      if (m) m.setAttribute('content', T.theme.get() === 'dark' ? '#121115' : '#FAF8F4');
     },
     toggle: function () { T.store.set('theme', T.theme.get() === 'dark' ? 'light' : 'dark'); T.theme.apply(); T.emit(); },
   };
@@ -211,7 +219,7 @@
     T.lessons.forEach(function (l) {
       var s = T.subject(l.subject), t = T.topic(l.subject, l.topic);
       var title = T.norm(l.title), desc = T.norm(l.description), tags = T.norm(l.tags.join(' ')),
-        cat = T.norm([s.title, t.title, T.TYPE[l.type] || '', l.level, l.levelLabel, l.series, T.LANG[l.lang] || ''].join(' ')),
+        cat = T.norm([s.title, t.title, T.TYPE[l.type] || '', T.SKILLS[l.skill] || '', l.level, l.levelLabel, l.series, T.LANG[l.lang] || ''].join(' ')),
         body = bodiesNorm ? bodiesNorm[l.id] || '' : '';
       var score = 0, ok = true, inBody = false;
       for (var i = 0; i < toks.length; i++) {

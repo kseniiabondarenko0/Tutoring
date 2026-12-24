@@ -1,6 +1,6 @@
 {
-  "title": "Crime and Punishment — лексика",
-  "description": "Преступники, полиция и суд: карточки, задания, детективные кейсы и суд над карманником. 60 минут.",
+  "title": "Crime and Punishment: vocabulary",
+  "description": "Words for talking about crime, police and courts.",
   "type": "lesson",
   "level": "B1",
   "levelLabel": "B1+",
@@ -12,5 +12,7 @@
     "punishment",
     "vocabulary",
     "speaking"
-  ]
+  ],
+  "skill": "vocabulary",
+  "scene": "news"
 }

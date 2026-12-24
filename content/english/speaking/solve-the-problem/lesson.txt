@@ -1,0 +1,27 @@
+@table Negotiation toolkit
+move | phrases
+propose | How about…? / What if we…?
+condition | I'd be willing to…, as long as… / Only if…
+resist | That might be difficult for me because…
+bridge | Could we meet halfway?
+close | So, to sum up, we've agreed that…
+@quiz Choose the move
+? You will accept, with a condition.
++ I'm happy to, provided that you do the bins.
+- I'm happy to, unless that you do the bins.
+- I happy if you will do bins.
+! provided that + present.
+? You want a middle position.
++ Could we meet halfway?
+- Could we meet in the half?
+- Do we half the meeting?
+! Fixed phrase.
+~ Put the words in order. :: I would be willing to cook if you cleaned :: would + past: a tentative offer.
+@roles Secret briefs
+Alex: You work nights and need silence until noon. You hate cleaning but love cooking.
+Bo: You practise the trumpet every morning. You would do anything to avoid cooking.
+Cam: You pay the biggest share of rent and want a guest to stay for a month.
+@speak The summit
+- Read only your own brief. Negotiate for eight minutes.
+- Finish with a written list of three agreements, each with a condition.
+- Reflect: who gave up the most, and was it worth it?

@@ -1,0 +1,20 @@
+@words Glue words
+and | adds | I cook and I eat.
+but | opposite | I like tea, but I don't like coffee.
+because | reason | I walk because it's healthy.
+then | next step | I shower, then I dress.
+after that | next step | After that, I leave.
+@model A good paragraph
+I get up at seven because my dog wakes me. First I drink water, then I take him to the park. After that, I have breakfast and check my messages. I work from home, but on Mondays I go to the office. In the evening I cook and watch a series. I go to bed at eleven.
+@quiz Join the ideas
+= I'm tired ___ I work at night. :: because :: It gives the reason.
+= She likes dogs, ___ she doesn't have one. :: but :: Contrast.
+= We have dinner, ___ we watch TV. :: then;and then :: One action follows another. :: Which word shows the next step?
+~ Put the words in order. :: first I check my phone :: "First" opens the sequence.
+^ I stay home *but* it is raining. :: because :: Rain is the reason, not a contrast.
+@write Your day
+Write about 60 words about a normal weekday.
+- Six or more verbs in the present simple
+- and, but, because
+- then or after that
+- Times: at seven, in the evening

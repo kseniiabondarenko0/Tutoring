@@ -1,0 +1,74 @@
+@warmup Start talking
+What do you do every morning? | Every morning I …
+What does your best friend do? | She / He …s …
+What do you never do? | I never …
+@rule The pattern
+Positive | I / you / we / they + verb · he / she / it + verb-s | I work.; She works. | go → goes, study → studies, have → has.
+Negative | don't / doesn't + verb | We don't smoke.; He doesn't drive. | After doesn't the -s disappears.
+Question | Do / Does + subject + verb? | Do you cook?; Does it rain a lot? | Short answer: Yes, I do. / No, she doesn't.
+@table How often?
+word | how often | example
+always | 100% | I always have breakfast.
+usually | 90% | She usually walks.
+often | 70% | We often eat out.
+sometimes | 40% | He sometimes forgets.
+never | 0% | They never watch TV.
+@quiz The third person
+= My sister ___ (work) in a bank. :: works :: My sister = she, so add -s.
+= Leo ___ (study) at night. :: studies :: Consonant + y → -ies.
+= The shop ___ (close) at six. :: closes :: It closes.
+= She ___ (have) two cats. :: has :: "Have" is irregular: has.
+= My parents ___ (live) in Porto. :: live :: Two people = they: no -s.
+= He ___ (go) to the gym on Fridays. :: goes :: go → goes.
+@quiz Questions and negatives
+? ___ your brother like football?
++ Does
+- Do | "Your brother" = he.
+- Is | With a normal verb we use do/does.
+! He / she / it → does.
+? She doesn't ___ meat.
++ eat
+- eats | "Doesn't" already has the -s.
+- eating
+! doesn't + base verb.
+? Do you work on Sundays? — No, I ___.
++ don't
+- am not
+- doesn't
+! Do → don't.
+~ Put the words in order. :: where does she live :: Question word + does + subject + verb.
+~ Put the words in order. :: I usually get up at seven :: Adverbs go before the main verb.
+^ He *don't* like coffee. :: doesn't :: He → doesn't.
+^ Does she *works* here? :: work :: After does, no -s.
+@listen Nadia's Tuesday
+Nadia: I work in a bakery, so I get up at four. I never take the bus, I ride my bike.
+Nadia: I start at five and I finish at one. In the afternoon I sleep a little.
+Nadia: My husband cooks dinner. I don't cook on weekdays. We go to bed at nine.
+@quiz About Nadia
+? When does Nadia get up?
++ at four
+- at five | That is when she starts work.
+- at nine
+! "I get up at four."
+? How does she go to work?
++ by bike
+- by bus
+- on foot
+! "I never take the bus, I ride my bike."
+? Who cooks dinner?
++ her husband
+- Nadia
+- nobody
+! "My husband cooks dinner."
+@speak Find someone who…
+- Ask: Do you get up before seven? Do you eat breakfast? Do you read at night?
+- Report three answers: "Ana gets up at six. She doesn't eat breakfast."
+- Describe a mystery job in five routine sentences. Your partner guesses.
+@timed
+@homework
+Write eight sentences about a day in your life and four about a friend's day.
+@links Read more
+British Council: present simple | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple
+Cambridge Grammar: present simple | https://dictionary.cambridge.org/us/grammar/british-grammar/present-simple
+@teacher
+Drill the sound of -s: works /s/, lives /z/, watches /iz/. Accept a slip in speaking; mark it in writing.

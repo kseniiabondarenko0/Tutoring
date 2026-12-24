@@ -1,0 +1,34 @@
+@rule Four paragraphs
+Introduction | present the issue, no opinion yet | It is often argued that… |
+For | two points with support | One major advantage is… |
+Against | two points with support | On the other hand,… |
+Conclusion | weigh and give your view | On balance,… |
+@table Linkers by job
+job | formal | informal (avoid)
+add | moreover, furthermore | plus
+contrast | however, nevertheless | but then again
+result | consequently, therefore | so anyway
+conclude | on balance, to sum up | all in all, yeah
+@model Sample: working from home
+It is increasingly common for employees to work from home. While many welcome the change, others question whether it benefits them in the long run.
+One clear advantage is the time saved on commuting, which can be spent resting or with family. Moreover, a quiet room may make concentration easier than an open-plan office.
+On the other hand, remote workers can feel isolated. Furthermore, the boundary between work and private life tends to blur when the laptop is on the kitchen table.
+On balance, working from home seems most successful when it is a choice and not a rule, and when teams still meet regularly.
+@quiz Linkers
+= Cars are convenient. ___, they pollute. (formal "but") :: However;Nevertheless :: A comma follows.
+= The fare rose; ___, fewer people travelled. :: consequently;therefore :: Result.
+? Which opens a balanced introduction?
++ It is often argued that…
+- I totally think that…
+- Everyone knows that…
+! Neutral, no opinion yet.
+^ *In the other hand*, it is expensive. :: On the other hand :: Fixed phrase.
+& Match the job. :: moreover=adding|nevertheless=contrasting|therefore=result|on balance=concluding :: One per paragraph is plenty.
+@write Your essay
+"School students should have a four-day week." Write about 180 words.
+- Neutral introduction
+- Two points for, two against
+- At least three formal linkers
+- A conclusion with your view
+@teacher
+Mark structure before grammar. A common failure is an opinion in paragraph one and a shrug in paragraph four.

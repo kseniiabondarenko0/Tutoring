@@ -1,0 +1,34 @@
+@rule Two tools
+Past of "be" | I / he / she / it was · you / we / they were | I was tired.; They were at home. | Negative: wasn't, weren't.
+Regular verbs | verb + ed, the same for everyone | walk → walked; study → studied; stop → stopped |
+Questions | Did + subject + base verb? | Did you work?; Did she call? | After did, no -ed.
+@table Three sounds of -ed
+/t/ | /d/ | /ɪd/
+worked | played | wanted
+watched | lived | needed
+cooked | called | visited
+@quiz Was or were
+? I ___ at school yesterday.
++ was
+- were
+- am | "Yesterday" needs the past.
+! I was.
+? ___ you at the party?
++ Were
+- Was
+- Did | "Be" does not use did.
+! You were → Were you?
+? The shops ___ closed.
++ were
+- was
+- are being
+! Plural → were.
+@quiz Regular past
+= We ___ (watch) a film last night. :: watched :: Add -ed.
+= She ___ (stop) the car. :: stopped :: One vowel + one consonant: double it.
+= I ___ (try) to call you. :: tried :: y → ied.
+^ Did you *visited* your aunt? :: visit :: After did, base form.
+% Which sound? :: t / d / id :: helped>1|cleaned>2|started>3|laughed>1|opened>2|decided>3 :: After t or d the ending is a full syllable.
+@speak Alibi game
+- Something disappeared last night at eight. Where were you?
+- Two suspects prepare one story. Question them separately and find the differences.

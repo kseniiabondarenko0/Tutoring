@@ -1,0 +1,23 @@
+{
+  "title": "Have you ever…?",
+  "description": "Life experiences with ever and never, and the moment you switch to the past simple for details.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A2",
+  "levelLabel": "A2",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 60,
+  "scene": "travel",
+  "goals": "Ask about experiences; Follow up with details",
+  "tags": [
+    "present perfect",
+    "ever",
+    "never",
+    "experiences"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 50,
+  "added": "2026-12-24"
+}

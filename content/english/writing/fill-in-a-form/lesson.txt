@@ -1,0 +1,34 @@
+@words Words on forms
+first name | your own name | First name: Lina
+surname | your family name | Surname: Haddad
+date of birth | when you were born | Date of birth: 3 May
+nationality | your country group | Nationality: French
+address | where you live | 12 Park Street
+phone number | your number | Phone number: 0700 900123
+signature | your name written by you | Sign here.
+@model A finished form
+First name: Lina
+Surname: Haddad
+Nationality: Lebanese
+City: Lyon
+Job: photographer
+About me: My name is Lina. I am from Beirut. I like the sea.
+@quiz Which box?
+? "Haddad" goes in …
++ Surname
+- First name | Haddad is the family name.
+- Nationality
+! Surname = family name.
+? "Lebanese" is a …
++ nationality
+- city
+- job
+! Lebanese is from Lebanon.
+^ Nationality: *Poland*. :: Polish :: A nationality is an adjective: Polish.
+^ my name is *lina*. :: Lina :: Names start with a capital letter.
+= Capital letters: countries, names and ___ (Mon…, Tues…). :: days :: Days start with a capital too.
+@write Your form
+Write: first name, surname, nationality, city, and two sentences about you.
+- Capital letters for names and places
+- A full stop after each sentence
+- "I am" or "My name is"

@@ -1,0 +1,51 @@
+@warmup Who are you?
+Say your name. | I am … / My name is …
+Where are you from? | I am from …
+How are you today? | I am fine / happy / tired.
+@rule Three forms, that is all
+I | I am (I'm) | I am Nina.; I'm ready. | Only "I" takes am.
+he, she, it | she is (she's) | He is a cook.; It is cold. | One person or thing.
+you, we, they | you are (you're) | You are my friend.; They are at home. | "You" always takes are, even for one person.
+@quiz Choose am, is or are
+? I ___ a student.
++ am
+- is | "Is" goes with he, she and it.
+- are
+! I + am.
+? Tom ___ from Spain.
++ is
+- am | Only "I" takes am.
+- are
+! Tom is one person: he is.
+? We ___ in class.
++ are
+- is
+- am
+! We + are.
+? My shoes ___ new.
++ are
+- is | "Shoes" is more than one.
+- am
+! Plural things take are.
+= Anna and I ___ friends. :: are :: Anna and I = we. :: Think: who is "Anna and I"?
+= It ___ Monday today. :: is;'s :: "It" takes is.
+@quiz Make it negative or a question
+~ Ask someone's age politely. :: how old are you? :: In questions, "are" comes before "you".
+~ Put the words in order. :: she is not a doctor :: "Not" goes after the verb.
+^ He *are* my brother. :: is :: He, she, it take is.
+^ Where *is* you from? :: are :: "You" takes are.
+@dialogue Meeting at the door
+Mia: Hello! Are you the new neighbour?
+Sam: Yes, I am. My name is Sam.
+Mia: I'm Mia. Where are you from?
+Sam: I'm from Canada. Is this your dog?
+Mia: No, it isn't. It's my friend's dog!
+@speak Your turn
+- Introduce yourself in three sentences: name, country, one feeling.
+- Introduce a famous person. Do not say the name: your partner guesses.
+- Ask five "Are you…?" questions. Your partner may only answer "Yes, I am" or "No, I'm not".
+@homework
+Write five sentences about your family with is and are.
+Learn: I'm, you're, he's, she's, it's, we're, they're.
+@teacher
+Typical errors: a dropped verb ("I happy") and "he are". Gesture for each pronoun before drilling.

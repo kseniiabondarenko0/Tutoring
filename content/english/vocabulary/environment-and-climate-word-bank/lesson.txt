@@ -1,0 +1,41 @@
+@words Precise terms
+emissions | gases sent into the air | cut carbon emissions
+renewable | naturally replaced | renewable energy
+drought | long time without rain | a severe drought
+flooding | water covering dry land | coastal flooding
+biodiversity | variety of living things | loss of biodiversity
+habitat | natural home | destroy a habitat
+landfill | place where waste is buried | rubbish sent to landfill
+single-use | used once and thrown away | single-use plastic
+carbon footprint | your total emissions | reduce your carbon footprint
+sustainable | able to continue without harm | sustainable farming
+deforestation | cutting down forests | halt deforestation
+subsidy | government money to support | subsidies for solar panels
+@table Cause and effect
+cause → effect | effect ← cause
+leads to | results from
+gives rise to | stems from
+contributes to | is due to
+@quiz Use them
+= Burning coal ___ to air pollution. (verb that goes with "to") :: contributes;leads;gives rise :: contribute to / lead to. :: A verb that works with "to".
+= The floods were ___ to weeks of rain. :: due :: be due to.
+? Which is renewable?
++ wind
+- natural gas
+- coal
+! It does not run out.
+? Rubbish that is not recycled often goes to …
++ landfill
+- habitat
+- drought
+! Buried waste.
+^ The problem results *to* deforestation. It is the cause: change the preposition. :: in :: results in (effect) · results from (cause).
+~ Put the words in order. :: the drought stems from a lack of winter snow :: stem from + cause.
+& Match. :: drought=no rain|habitat=natural home|emissions=released gases|subsidy=state support :: Short definitions.
+@speak City council
+- You have a limited budget: trams, solar roofs, trees or flood walls. Choose two and argue.
+@write Cause and effect paragraph
+Explain one local environmental problem in 100 to 130 words.
+- Two cause phrases
+- One effect phrase
+- Five words from the bank

@@ -1,6 +1,6 @@
 {
-  "title": "Too Late! — Past Perfect, практика",
-  "description": "Past Perfect после знакомства с темой: что случилось раньше, had + V3, сравнение с Past Simple и Present Perfect. Wordwall, AgendaWeb, история, speaking, Final Boss и ДЗ трёх уровней.",
+  "title": "Too Late! Past Perfect practice",
+  "description": "Past Perfect practice: missed trains, lost keys and a story to tell. 60 self-checking tasks.",
   "type": "lesson",
   "level": "B1",
   "lang": "en",
@@ -17,5 +17,7 @@
   "exercises": true,
   "added": "2026-12-22",
   "order": 15,
-  "entry": "index.html"
+  "entry": "index.html",
+  "skill": "grammar",
+  "scene": "travel"
 }

@@ -1,0 +1,29 @@
+@table Who takes what
++ -ing | + to + verb | either, meaning changes
+enjoy, avoid, finish, mind | want, hope, decide, learn | stop, remember, forget, try
+suggest, keep, miss, practise | promise, afford, agree, refuse |
+@rule Meaning changers
+stop doing / stop to do | quit / pause in order to | I stopped smoking.; I stopped to smoke. |
+remember doing / to do | memory / not forget | I remember locking it.; Remember to lock it. |
+try doing / to do | experiment / make an effort | Try restarting it.; I tried to lift it. |
+@quiz Complete
+= I enjoy ___ (cook) for friends. :: cooking :: enjoy + -ing.
+= We decided ___ (walk). :: to walk :: decide + to.
+= Would you mind ___ (wait)? :: waiting :: mind + -ing.
+= I can't afford ___ (buy) it. :: to buy :: afford + to.
+= She suggested ___ (go) by train. :: going :: suggest + -ing, never "suggest to go".
+? I'll never forget ___ the sea for the first time.
++ seeing
+- to see | That would be a task you might forget.
+- see
+! A memory: -ing.
+? We drove for hours and then stopped ___ something.
++ to eat
+- eating | That would mean we quit eating.
+- eat
+! Purpose: to.
+^ He refused *helping* us. :: to help :: refuse + to.
+% Which pattern? :: -ing / to :: avoid>1|hope>2|finish>1|promise>2|keep>1|learn>2 :: Make your own example for each.
+@speak Speed talking
+- One minute: things you enjoy, avoid, hope and refuse to do.
+- Tell a story with "I'll never forget…".

@@ -1,0 +1,22 @@
+@rule Three targets
+Present | wish + past | I wish I knew.; If only it were Friday. |
+Past | wish + had + participle | I wish I hadn't said that. |
+Annoyance / change | wish + would + verb | I wish you would listen. | Not about yourself: not "I wish I would".
+@quiz Make the wish
+= I don't have a garden. → I wish I ___ a garden. :: had :: Present: step back to the past.
+= I ate all of it. → I wish I ___ all of it. :: hadn't eaten;had not eaten :: Past regret: had + participle.
+= My neighbour drums at night. → I wish he ___ stop. :: would :: Annoying habit: would.
+= I can't swim. → If only I ___ swim. :: could :: can → could.
+? I wish it ___ raining.
++ would stop
+- will stop
+- stops
+! A change we want: would.
+^ I wish I *would be* taller. :: were;was :: Not "would" about yourself.
+^ I wish I *studied* harder last year. :: had studied :: Past time needs the past perfect.
+~ Put the words in order. :: if only we had left earlier :: If only + had + participle.
+@speak Complaint choir
+- Ninety seconds of harmless complaints: three present, two past, two about other people.
+- Turn each into a plan: "I wish I knew Italian" → "So I'm going to…".
+@links Practice
+British Council: wishes | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/wishes-wish-if-only

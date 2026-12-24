@@ -1,0 +1,22 @@
+{
+  "title": "Listening: the interview",
+  "description": "A job interview with one strong answer and one wobbly one. Then it's your turn in the chair.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "B1",
+  "levelLabel": "B1",
+  "lang": "en",
+  "skill": "listening",
+  "minutes": 55,
+  "scene": "work",
+  "goals": "Follow an interview; Answer common questions with examples",
+  "tags": [
+    "listening",
+    "job interview",
+    "work"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

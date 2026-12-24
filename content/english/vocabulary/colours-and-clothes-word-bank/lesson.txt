@@ -1,0 +1,32 @@
+@words Colours and clothes
+red | the colour of a tomato | a red hat
+blue | the colour of the sky on a clear day | blue jeans
+green | the colour of grass | a green bag
+black | the darkest colour | black shoes
+white | the colour of snow | a white shirt
+yellow | the colour of a lemon | a yellow coat
+shirt | top with buttons | He has a white shirt.
+trousers | clothing for both legs | These trousers are long.
+dress | one piece for body and legs | She wears a green dress.
+shoes | you wear them on your feet | My shoes are old.
+coat | warm, worn outside | Take your coat.
+hat | you wear it on your head | Nice hat!
+@rule Colour goes first
+Adjective + noun | a red coat | two blue hats; black shoes | The colour never gets an -s: not "blues hats".
+@quiz Say it right
+~ Put the words in order. :: a green dress :: Colour before the thing.
+~ Put the words in order. :: my shoes are black :: After "are" the colour can come last.
+^ I have two *reds* bags. :: red :: Colours do not change in the plural.
+^ She has a *coat yellow*. :: yellow coat :: Colour first.
+? You wear it on your head.
++ hat
+- shoes | Shoes are for feet.
+- shirt
+! A hat is for your head.
+% Sort the words. :: colour / clothes :: yellow>1|coat>2|white>1|dress>2|shirt>2|green>1 :: Colours describe; clothes are things.
+@speak Who is it?
+- Describe one person in the room or in a photo. Do not say the name.
+- Your partner guesses in three tries.
+- Say what you are wearing today.
+@homework
+Look in your wardrobe and write five items with colours.

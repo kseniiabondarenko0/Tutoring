@@ -1,0 +1,51 @@
+@table Who goes with what
+ | countable (eggs) | uncountable (milk)
+question | How many? | How much?
+positive | some, a lot of, a few | some, a lot of, a little
+negative | not any, not many | not any, not much
+@quiz Choose
+? How ___ eggs do we need?
++ many
+- much | Eggs can be counted.
+- some
+! many + plural.
+? There isn't ___ sugar left.
++ much
+- many | Sugar is uncountable.
+- a few
+! much + uncountable.
+? I have ___ friends in Berlin, three or four.
++ a few
+- a little | "A little" goes with uncountable nouns.
+- much
+! a few + plural.
+? Would you like ___ tea?
++ some
+- any | In offers we use "some".
+- many
+! Offers and requests: some.
+? Do you have ___ questions?
++ any
+- much
+- a little
+! General questions: any.
+^ I need *an information*. :: some information;information :: "Information" is uncountable.
+^ How *many* money have you got? :: much :: Money is uncountable.
+= We've got a ___ milk, enough for one coffee. :: little :: A small amount of an uncountable thing. :: a few or a little?
+@scenario The empty fridge
+setup: You and your flatmate are making a shopping list.
+Flatmate: I'm going to the shop. What do we need?
++ We haven't got any milk. | Negative + any.
+- We haven't got some milk. | Negative takes "any".
+- We haven't got many milk. | Milk is uncountable.
+Flatmate: OK. And eggs? Have we got any?
++ Only a few. Get six more. | Countable: a few.
+- Only a little. Get six more. | Eggs are countable.
+- Yes, we have much. | "Much" does not work here.
+Flatmate: Anything else?
++ Some bread, please. | Request: some.
+- A bread. | Bread is uncountable.
+- Many bread. | Uncountable.
+! Count it: many / a few. Cannot count it: much / a little.
+@speak Desert island
+- Your island has a little water, a few bananas and no matches. Ask for and list what you need.

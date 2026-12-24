@@ -1,0 +1,40 @@
+@words Things on the table
+book | something you read | This is my book.
+pen | you write with it | That is your pen.
+key | it opens a door | These are my keys.
+phone | you call people with it | Is this your phone?
+bag | you carry things in it | Those bags are heavy.
+glasses | you wear them to see | Where are my glasses?
+cup | you drink from it | This cup is hot.
+chair | you sit on it | That chair is free.
+@table Near or far, one or many
+ | one | two or more
+here (near) | this | these
+there (far) | that | those
+@quiz Point at the right word
+? The book is in your hand. ___ is my book.
++ This
+- That | The book is near, not far.
+- These | There is only one book.
+! Near + one = this.
+? You see two birds far away. ___ are birds.
++ Those
+- These | They are far away.
+- That | There are two birds.
+! Far + many = those.
+? Three keys in your pocket: ___ are my keys.
++ These
+- This
+- Those
+! Near + many = these.
+% Where does it go? :: one / many :: this>1|these>2|that>1|those>2 :: This and that are singular.
+= ___ is a chair over there. :: That :: Over there means far; one chair. :: Far or near? One or many?
+@quiz Fix it
+^ *This* are my glasses. :: These :: "Are" shows it is plural.
+^ What is *those*, the thing in your hand? :: this :: It is in your hand and it is one thing.
+@speak Room tour
+- Touch five things and say "This is a …".
+- Point at five things far away: "That is a …".
+- Ask your partner "What's this?" about three things in your bag.
+@homework
+Photograph four things at home. Label each with this, that, these or those.

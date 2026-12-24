@@ -1,0 +1,41 @@
+@table The trap: -teen or -ty
+-teen (stress at the end) | -ty (stress at the start)
+thirteen 13 | thirty 30
+fourteen 14 | forty 40
+fifteen 15 | fifty 50
+sixteen 16 | sixty 60
+@listen At the market
+Seller: Good morning! Apples, fresh apples!
+Buyer: How much are the apples?
+Seller: One pound fifty a kilo.
+Buyer: And the flowers?
+Seller: Thirteen pounds.
+Buyer: Thirty pounds? That's expensive!
+Seller: No, no. Thirteen. One, three.
+Buyer: Oh, good. Two kilos of apples, please.
+Seller: That's three pounds.
+@quiz Prices
+? How much is a kilo of apples?
++ £1.50
+- £1.15 | You heard "fifty", not "fifteen".
+- £15
+! "One pound fifty."
+? How much are the flowers?
++ £13
+- £30 | The seller says "one, three".
+- £3
+! Thirteen, not thirty.
+? How much does the buyer pay for the apples?
++ £3
+- £1.50 | That is one kilo. The buyer takes two.
+- £13
+! 2 × £1.50 = £3.
+& Match numbers and words. :: 12=twelve|20=twenty|15=fifteen|50=fifty|100=a hundred :: Say each one aloud.
+= How ___ is the bag? :: much :: We ask about price with "How much".
+@speak Stall
+- Put prices on five things near you. Your partner asks "How much is…?"
+- Say a number with -teen or -ty. Your partner writes it.
+@homework
+Read ten prices from a shop website aloud.
+@links More listening
+British Council: A1 listening | https://learnenglish.britishcouncil.org/free-resources/listening/a1

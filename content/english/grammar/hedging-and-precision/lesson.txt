@@ -1,0 +1,39 @@
+@table The dial
+strength | example
+certain | Screens cause poor sleep.
+strong | Screens are likely to disrupt sleep.
+moderate | Screen use appears to be associated with poorer sleep.
+weak | It is possible that screens play some role.
+@rule Tools
+Verbs | seem, appear, tend, suggest, indicate | |
+Modals | may, might, could | |
+Adverbs | arguably, largely, somewhat, typically | |
+Nouns | a tendency, a possibility | | Stack two at most: "may possibly perhaps" says nothing.
+@quiz Calibrate
+? Which best fits one small study?
++ The results suggest a possible link.
+- The results prove the link.
+- There is no doubt about the link.
+! One study cannot prove.
+? Which is over-hedged?
++ It could perhaps possibly seem that this may matter.
+- This may matter.
+- This appears to matter.
+! Four hedges cancel the claim.
+= Older users tend ___ read more slowly. :: to :: tend to.
+= The data ___ to show a decline. (starts with a) :: appear :: appear to. :: A synonym of seem.
+% Sort by strength. :: cautious / bold :: This suggests>1|This proves>2|may contribute>1|invariably leads>2|in some cases>1|without exception>2 :: Bold claims need strong evidence.
+^ The findings *prove* that coffee may help. Choose a verb that matches "may". :: suggest :: Proof and "may" contradict each other.
+@reading Two versions
+Version one: Remote work makes people lazy. Everyone knows productivity collapses at home.
+Version two: Some managers report concerns about remote productivity, although the evidence appears mixed and probably depends on the type of task.
+@quiz Compare
+? Why is version two more persuasive to a critical reader?
++ Its claim can survive a counter-example.
+- It is longer.
+- It uses no verbs.
+! One exception destroys "everyone".
+@speak Stress test
+- Partner makes a sweeping claim. You restate it at three strengths and choose the defensible one.
+@links Reference
+Cambridge Grammar: hedges | https://dictionary.cambridge.org/us/grammar/british-grammar/hedges-just

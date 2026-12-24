@@ -1,6 +1,6 @@
 {
   "title": "Homework: will, going to, Present Continuous",
-  "description": "Теория на русском (все случаи will, чем will отличается от going to) и пять упражнений.",
+  "description": "Homework: will, going to and the Present Continuous for the future.",
   "type": "homework",
   "level": "B1",
   "lang": "ru",
@@ -14,5 +14,7 @@
   "exercises": true,
   "added": "2026-12-12",
   "order": 12,
-  "entry": "content.md"
+  "entry": "content.md",
+  "skill": "grammar",
+  "scene": "time"
 }

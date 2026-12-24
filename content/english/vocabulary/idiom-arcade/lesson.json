@@ -1,6 +1,6 @@
 {
   "title": "Idiom Arcade · Grade 7 · 60 min",
-  "description": "Идиомы как figurative language для ELA: 16 идиом, поиск в диалоге, три разговорные игры (Taboo, Story chain, Real or fake) и escape room. Без письма. 60 минут.",
+  "description": "A 60-minute game lesson on idioms.",
   "type": "lesson",
   "level": "C1",
   "levelLabel": "C1+ · Grade 7",
@@ -16,5 +16,7 @@
   ],
   "series": "Idiom Arcade",
   "order": 10,
-  "entry": "index.html"
+  "entry": "index.html",
+  "skill": "vocabulary",
+  "scene": "music"
 }

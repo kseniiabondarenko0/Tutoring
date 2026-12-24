@@ -1,6 +1,6 @@
 {
   "title": "Dopełniacz po polsku",
-  "description": "Третий урок цикла падежей: Dopełniacz после отрицания, числительных и предлогов bez/dla/do/od/z/u; окончания ед. и мн. числа, ловушки для RU/UA.",
+  "description": "The Polish genitive case: forms, uses and practice.",
   "type": "lesson",
   "level": "A2",
   "lang": "pl",
@@ -12,5 +12,7 @@
   ],
   "series": "Cykl przypadków",
   "order": 20,
-  "entry": "index.html"
+  "entry": "index.html",
+  "skill": "grammar",
+  "scene": "letter"
 }

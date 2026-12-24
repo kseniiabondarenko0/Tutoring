@@ -1,0 +1,36 @@
+@dialogue A first conversation
+Kai: Hi, I'm Kai. What's your name?
+Rosa: Hello, I'm Rosa. Nice to meet you.
+Kai: Nice to meet you too. Where are you from?
+Rosa: I'm from Brazil. And you?
+Kai: I'm from Japan. Are you a student?
+Rosa: No, I'm an engineer.
+Kai: Great. See you later!
+Rosa: Bye!
+@quiz What do you say?
+? Someone says "Nice to meet you." You answer:
++ Nice to meet you too.
+- Yes, you are.
+- I am nice.
+! Add "too".
+? "How are you?"
++ Fine, thanks. And you?
+- I am twenty.
+- From Italy.
+! Answer, then ask back.
+? Before lunch you can say:
++ Good morning
+- Good night | "Good night" is for going to bed.
+- Good evening
+! Morning until noon.
+~ Ask where someone is from. :: where are you from? :: "From" stays at the end.
+@roles Role cards
+Card 1: You are Alex from Egypt. You are a doctor. You like football.
+Card 2: You are Sasha from Canada. You are a student. You like cats.
+Card 3: You are Mo from India. You are a chef. You like music.
+@speak Mingle
+- Use a role card and meet your partner.
+- Change cards and do it again, without looking at the dialogue.
+- Do it as yourself. Ask one extra question.
+@homework
+Record yourself saying four lines about you.

@@ -1,0 +1,33 @@
+@rule be + verb-ing
+Positive | am / is / are + -ing | I'm cooking.; They're running. | make → making, sit → sitting.
+Negative | be + not + -ing | She isn't sleeping. |
+Question | Am / Is / Are + subject + -ing? | Are you listening?; What is he doing? |
+@reading A window on the square
+It is eight in the morning. A man is opening his flower shop. Two students are running for the bus. A woman is drinking coffee on a bench and reading her phone. A dog is sleeping under the bench. It isn't raining, but the street is still wet.
+@quiz Look out of the window
+? What is the man doing?
++ opening his shop
+- running for the bus
+- drinking coffee
+! "A man is opening his flower shop."
+? Who is running?
++ two students
+- the dog
+- a woman
+! "Two students are running."
+? Is it raining?
++ No, it isn't.
+- Yes, it is. | The street is wet, but the rain stopped.
+- Yes, it does.
+! "It isn't raining."
+@quiz Now or every day?
+% Choose the tense for each sentence. :: every day / right now :: I drink tea in the morning>1|Shh! The baby is sleeping>2|He works in a hospital>1|Look, it is snowing>2|We are waiting for you>2|She plays tennis on Sundays>1 :: Routines take the simple; things in progress take -ing.
+= Look! That cat ___ (climb) the tree. :: is climbing :: "Look!" means now.
+= We ___ (not / watch) TV at the moment. :: aren't watching;are not watching :: at the moment → continuous.
+= What ___ you ___ (do)? Write the two missing words. :: are doing;are, doing;are … doing :: be + subject + -ing. :: Two words: the form of be and the -ing verb.
+^ She *is cook* dinner now. :: is cooking :: be + verb-ing.
+^ I *am work* every day. :: work :: "Every day" is a routine: present simple.
+@speak Picture dictation
+- Look at a photo. Describe six actions. Your partner draws them.
+- Mime an action. Partner asks "Are you …ing?" until they get it.
+- Phone call: "Sorry, I can't talk, I'm …". Invent the best excuse.

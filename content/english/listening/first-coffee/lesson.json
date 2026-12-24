@@ -1,0 +1,22 @@
+{
+  "title": "My first coffee order",
+  "description": "A very short café conversation, slowly, then again at normal speed. Ends with a role play.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A0",
+  "levelLabel": "A0",
+  "lang": "en",
+  "skill": "listening",
+  "minutes": 30,
+  "scene": "cafe",
+  "goals": "Order a drink and pay",
+  "tags": [
+    "cafe",
+    "ordering",
+    "polite"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 20,
+  "added": "2026-12-24"
+}

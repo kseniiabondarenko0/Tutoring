@@ -1,12 +1,20 @@
 {
   "title": "Grammar for Task 1: Tenses and Data Language — IELTS C1",
-  "description": "Грамматика IELTS Writing Task 1: выбор времени для прошлых данных, процессов и прогнозов, the number / a number of, предлоги с данными, исправление ошибок, Final Boss, ДЗ и ключ.",
+  "description": "IELTS Writing Task 1: choosing tenses and describing data.",
   "type": "lesson",
   "level": "C1",
   "lang": "en",
   "exercises": true,
   "added": "2026-12-19",
-  "tags": ["IELTS writing", "task 1", "tenses", "grammar", "prepositions"],
+  "tags": [
+    "IELTS writing",
+    "task 1",
+    "tenses",
+    "grammar",
+    "prepositions"
+  ],
   "order": 12,
-  "entry": "index.html"
+  "entry": "index.html",
+  "skill": "writing",
+  "scene": "work"
 }

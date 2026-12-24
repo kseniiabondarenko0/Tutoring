@@ -1,0 +1,43 @@
+@words Letters that sound like each other
+A | say "ay" | A for apple
+E | say "ee" | E for egg
+I | say "eye" | I for ice
+G | say "jee" | G for green
+J | say "jay" | J for juice
+B | say "bee" | B for bus
+V | say "vee" | V for van
+Y | say "why" | Y for yellow
+W | say "double-you" | W for water
+R | say "ar" | R for red
+@listen Listen and write the names
+Receptionist: Good morning. What's your surname?
+Guest: It's Jaeger. J, A, E, G, E, R.
+Receptionist: And your first name?
+Guest: Yvonne. Y, V, O, double N, E.
+Receptionist: Thank you. Your email?
+Guest: yvonne dot j at mail dot com.
+@quiz What did you hear?
+? What is the guest's surname?
++ Jaeger
+- Geiger | Listen to the first letter: J, not G.
+- Yeager | The first letter is J.
+! J, A, E, G, E, R.
+? How many Ns are in the first name?
++ two
+- one | You heard "double N".
+- three
+! "Double N" means NN.
+? How do you say the dot in an email address?
++ dot
+- point
+- stop
+! In addresses we say "dot".
+& Match the letter and its name. :: G=jee|J=jay|I=eye|E=ee|A=ay :: These five are the usual traps.
+@speak Spell it
+- Spell your first name and surname.
+- Spell your street. Your partner writes it down.
+- Think of an animal. Spell it slowly. Partner says the word as soon as they know it.
+@homework
+Spell ten things in your room aloud. Record yourself and check G, J, E, I and A.
+@teacher
+Dictate surnames in both directions. Learners with Latin alphabets still swap E/I and G/J for weeks.

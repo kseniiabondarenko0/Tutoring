@@ -1,0 +1,33 @@
+@table Blunt to diplomatic
+blunt | diplomatic
+That's too low. | I was hoping we'd be somewhat closer to…
+No. | I'm not sure that would work on our side.
+You're wrong. | I'd see that slightly differently.
+Give me Friday off. | Would there be any flexibility around Fridays?
+Take it or leave it. | This is about as far as I'm able to go.
+@rule Moves
+Anchor | name your figure first, calmly | |
+Trade | If you could…, I'd be able to… | | Never concede for free.
+Pause | silence after their offer | | Count to five.
+Test | Suppose we were to… | | Hypothetical, so nobody is committed.
+@quiz Tone
+? Which refuses without closing the door?
++ I'm afraid that's not something we can do as it stands.
+- Impossible.
+- Why would we ever?
+! "As it stands" invites a new offer.
+? Which trades a concession?
++ If you could extend the deadline, we'd be prepared to lower the fee.
+- We lower the fee, fine.
+- Extend the deadline now.
+! Condition and offer together.
+~ Put the words in order. :: would there be any flexibility on the start date :: Soft question form.
+= Suppose we ___ to split the cost? (hypothetical "be") :: were :: Suppose we were to…
+@roles Briefs
+Candidate: You want 12 percent more and one remote day. You have another offer at 6 percent more (they do not know the figure). You want this job.
+Manager: Budget allows 5 percent. You can offer training money, remote days and a review in six months. Losing this candidate would hurt.
+@speak Negotiate
+- Ten minutes, no showing briefs. Then each names the moment the deal turned.
+- Replay it with one rule: nobody may say "no".
+@homework
+Rewrite five blunt messages you have actually wanted to send.

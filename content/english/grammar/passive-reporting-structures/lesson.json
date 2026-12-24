@@ -1,0 +1,23 @@
+{
+  "title": "It is said to be: advanced passives",
+  "description": "Impersonal reporting, passive infinitives and \"have something done\", as news and academic writing use them.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "C1",
+  "levelLabel": "C1+",
+  "lang": "en",
+  "skill": "grammar",
+  "minutes": 55,
+  "scene": "news",
+  "goals": "Report claims without committing to them; Use causative have",
+  "tags": [
+    "passive",
+    "reporting verbs",
+    "academic",
+    "causative"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 30,
+  "added": "2026-12-24"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "My day in 60 words",
+  "description": "From a list of verbs to a linked paragraph with and, but, because and then.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A1",
+  "levelLabel": "A1",
+  "lang": "en",
+  "skill": "writing",
+  "minutes": 45,
+  "scene": "letter",
+  "goals": "Write a short connected paragraph",
+  "tags": [
+    "paragraph",
+    "linking words",
+    "routines"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

@@ -1,0 +1,36 @@
+@words Shop talk
+size | how big | What size are you?
+try on | wear to check | Can I try it on?
+fitting room | where you try clothes | The fitting room is there.
+receipt | paper that shows you paid | Keep your receipt.
+refund | your money back | I'd like a refund.
+on sale | cheaper now | These are on sale.
+@dialogue In the shop
+Assistant: Hi, can I help you?
+Customer: Yes, I'm looking for a jacket.
+Assistant: What size are you?
+Customer: Medium. Can I try this one on?
+Assistant: Of course. The fitting room is over there.
+Customer: It's a bit small. Have you got a large?
+Assistant: Here you are.
+Customer: Perfect. I'll take it.
+@scenario Taking it back
+setup: The jacket has a broken zip. You want your money back.
+Assistant: Hello, how can I help?
++ Hi. I'd like to return this jacket. The zip is broken. | Problem and wish in two sentences.
+- This jacket is bad. Money now. | Too aggressive.
+- Hello. I want buy this jacket. | You already bought it.
+Assistant: I'm sorry. Have you got the receipt?
++ Yes, here you are. | Natural.
+- Yes, I got. Take. | Say "Here you are".
+- No, it is medium. | The question is about the receipt.
+Assistant: Would you like another one or a refund?
++ A refund, please. | Clear and polite.
+- Yes. | Choose one.
+- Refund me you. | Say "A refund, please."
+! "I'd like…" is polite and always works.
+@roles Role cards
+Shop assistant: You have only small and extra large. Offer another colour.
+Customer: You need a medium, black, for tonight. You have 30 euros.
+@speak Market day
+- Buy three things from your partner and pay less than the first price.

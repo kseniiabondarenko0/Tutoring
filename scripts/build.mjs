@@ -11,6 +11,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { markdownToDoc, esc } from './lib/markdown.mjs';
 import { checkBank, bankText } from './lib/exercises.mjs';
+import { parseLesson } from './lib/lesson-format.mjs';
+import { lessonPage, SKILLS } from './lib/lesson-page.mjs';
+import { SCENES } from './lib/scenes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -22,7 +25,7 @@ const SRC = path.join(ROOT, 'src');
 
 const TYPES = ['lesson', 'notes', 'homework', 'reference'];
 const AUDIENCES = ['student', 'teacher'];
-const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const LEVEL_ORDER = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 
 const errors = [];
@@ -86,7 +89,7 @@ for (const sid of dirs(CONTENT)) {
       if (seen.has(lid)) err(`${rel(ldir)}: duplicate lesson id "${lid}" (also in ${seen.get(lid)})`);
       seen.set(lid, rel(ldir));
       for (const k of ['title', 'description']) if (!m[k] || typeof m[k] !== 'string') err(`${rel(file)}: "${k}" is required`);
-      const entry = m.entry || (fs.existsSync(path.join(ldir, 'content.md')) ? 'content.md' : 'index.html');
+      const entry = m.entry || ['content.md', 'lesson.txt'].find((f) => fs.existsSync(path.join(ldir, f))) || 'index.html';
       if (!fs.existsSync(path.join(ldir, entry))) err(`${rel(ldir)}: entry file "${entry}" not found`);
       const type = m.type || 'lesson';
       if (!TYPES.includes(type)) err(`${rel(file)}: "type" must be one of ${TYPES.join(', ')}`);
@@ -96,8 +99,12 @@ for (const sid of dirs(CONTENT)) {
       if (!added) { added = fs.statSync(file).mtime.toISOString().slice(0, 10); warn(`${rel(file)}: no "added" date, using ${added} (set it explicitly to keep it stable)`); }
       if (!/^\d{4}-\d{2}-\d{2}$/.test(added)) err(`${rel(file)}: "added" must be YYYY-MM-DD`);
       const level = m.level || '';
-      if (level && !LEVEL_ORDER.includes(level) && !m.levelLabel) warn(`${rel(file)}: level "${level}" is not a CEFR code (A1–C2)`);
+      if (level && !LEVEL_ORDER.includes(level) && !m.levelLabel) warn(`${rel(file)}: level "${level}" is not a CEFR code (A0–C2)`);
+      const skill = m.skill || '';
+      if (skill && !SKILLS[skill]) err(`${rel(file)}: "skill" must be one of ${Object.keys(SKILLS).join(', ')}`);
+      if (m.scene && !SCENES[m.scene]) err(`${rel(file)}: unknown "scene" (${Object.keys(SCENES).join(', ')})`);
       lessons.push({
+        skill, minutes: m.minutes || 0, scene: m.scene || '', goals: m.goals || '',
         id: lid, subject: sid, topic: tid, dir: ldir, entry,
         title: m.title, description: m.description, type, audience, level, levelLabel: m.levelLabel || level,
         lang: m.lang || '', tags: Array.isArray(m.tags) ? m.tags : [], series: m.series || '',
@@ -110,11 +117,12 @@ for (const sid of dirs(CONTENT)) {
 }
 subjects.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 
-// stable ordering used for prev/next: subject → topic → order → title
+// stable ordering used for prev/next: subject → topic → level → order → title
 const sIdx = Object.fromEntries(subjects.map((s, i) => [s.id, i]));
 const tIdx = {};
 subjects.forEach((s) => s.topics.forEach((t, i) => (tIdx[s.id + '/' + t.id] = i)));
-lessons.sort((a, b) => sIdx[a.subject] - sIdx[b.subject] || tIdx[a.subject + '/' + a.topic] - tIdx[b.subject + '/' + b.topic] || a.order - b.order || a.title.localeCompare(b.title));
+const rank = (l) => (LEVEL_ORDER.includes(l.level) ? LEVEL_ORDER.indexOf(l.level) : 99);
+lessons.sort((a, b) => sIdx[a.subject] - sIdx[b.subject] || tIdx[a.subject + '/' + a.topic] - tIdx[b.subject + '/' + b.topic] || rank(a) - rank(b) || a.order - b.order || a.title.localeCompare(b.title));
 lessons.forEach((l, i) => {
   const prev = lessons[i - 1], next = lessons[i + 1];
   l.prev = prev && prev.subject === l.subject ? prev.id : null;
@@ -124,7 +132,21 @@ lessons.forEach((l, i) => {
 // ───────────────────────────── render ─────────────────────────────
 // exercise banks: exercises.json next to a lesson, checked here and shipped as exercises.js
 const banks = new Map();
+const parsed = new Map(); // id → parsed lesson.txt
+const wordBanks = [];
 for (const l of lessons) {
+  if (!l.entry.endsWith('.txt') || !fs.existsSync(path.join(l.dir, l.entry))) continue;
+  const p = parseLesson(fs.readFileSync(path.join(l.dir, l.entry), 'utf8'), l.id);
+  const file = rel(path.join(l.dir, l.entry));
+  p.errors.forEach((m) => err(`${file}: ${m}`));
+  if (!p.blocks.length) err(`${file}: no @blocks found`);
+  checkBank(p.bank, l.id).forEach((m) => err(`${file}: ${m}`));
+  parsed.set(l.id, p);
+  if (Object.values(p.bank.sets).some((x) => x.items.length)) { banks.set(l.id, p.bank); l.exercises = true; }
+  if (p.words.length) wordBanks.push({ id: l.id, words: p.words });
+}
+for (const l of lessons) {
+  if (parsed.has(l.id)) continue;
   const file = path.join(l.dir, 'exercises.json');
   const bank = readJson(file);
   if (!bank) continue;
@@ -141,10 +163,14 @@ for (const l of lessons) {
   const raw = fs.readFileSync(entryPath, 'utf8');
   const subj = subjects.find((s) => s.id === l.subject);
   const topic = subj.topics.find((t) => t.id === l.topic);
-  if (l.entry.endsWith('.md')) {
+  if (parsed.has(l.id)) {
+    const html = lessonPage(l, parsed.get(l.id));
+    rendered.set(l.id, html);
+    searchIndex[l.id] = stripHtml(html.replace(/<section class="worksheet">[\s\S]*?<\/section>\n/, '').replace(/<title>[\s\S]*?<\/title>/, ''));
+  } else if (l.entry.endsWith('.md')) {
     const doc = markdownToDoc(raw);
     const tocHtml = doc.toc.length >= 4
-      ? `<details class="toc"><summary>Содержание</summary><ol>${doc.toc.map((t) => `<li><a href="#${t.id}">${esc(t.title)}</a></li>`).join('')}</ol></details>`
+      ? `<details class="toc"><summary>Contents</summary><ol>${doc.toc.map((t) => `<li><a href="#${t.id}">${esc(t.title)}</a></li>`).join('')}</ol></details>`
       : '';
     const metaBits = [subj.title, topic.title, l.levelLabel].filter(Boolean).map(esc).join(' · ');
     rendered.set(l.id, `<!doctype html>
@@ -154,6 +180,9 @@ for (const l of lessons) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(l.title)}</title>
 <script>(function(){try{var t=JSON.parse(localStorage.getItem('tutoring:v1:theme'));if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/lesson-doc.css">
 </head>
 <body class="doc">
@@ -195,13 +224,16 @@ fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'lessons'), { recursive: true });
 
 const BRIDGE_TAG = '<script src="../../assets/lesson-bridge.js"></script>';
+// shared palette and type for hand-made lessons, added to the built copy only
+const RESTYLE_TAGS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="../../assets/restyle.css">';
 for (const l of lessons) {
   const out = path.join(OUT, 'lessons', l.id);
   if (rendered.has(l.id)) {
     fs.mkdirSync(out, { recursive: true });
     fs.writeFileSync(path.join(out, 'index.html'), rendered.get(l.id));
     // copy any assets that sit next to the markdown (images etc.)
-    copyDir(l.dir, out, (a) => !/(lesson\.json|content\.md)$/.test(a));
+    copyDir(l.dir, out, (a) => !/(lesson\.json|content\.md|lesson\.txt)$/.test(a));
+    if (parsed.has(l.id) && banks.has(l.id)) fs.writeFileSync(path.join(out, 'exercises.js'), `window.TUTORING_EXERCISES=${JSON.stringify(banks.get(l.id)).replace(/</g, '\\u003c')};\n`);
   } else {
     copyDir(l.dir, out, (a) => !/(lesson|exercises)\.json$/.test(a));
     if (banks.has(l.id)) fs.writeFileSync(path.join(out, 'exercises.js'), `window.TUTORING_EXERCISES=${JSON.stringify(banks.get(l.id))};\n`);
@@ -211,6 +243,8 @@ for (const l of lessons) {
       // Inject the tiny bridge (print/theme messages from the shell) into the *built copy* only.
       // Lesson depth is fixed (lessons/<id>/…), so the relative path is stable for the entry file.
       const tag = l.entry.includes('/') ? BRIDGE_TAG.replace('../../', '../'.repeat(l.entry.split('/').length + 1)) : BRIDGE_TAG;
+      html = html.replace(/<\/head>/i, RESTYLE_TAGS + '</head>');
+      if (l.level) html = html.replace(/<html(?![^>]*data-level)/i, `<html data-level="${l.level}"`);
       html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, tag + '</body>') : html + tag;
       fs.writeFileSync(target, html);
     }
@@ -224,12 +258,14 @@ const registry = {
   lessons: lessons.map((l) => ({
     id: l.id, title: l.title, description: l.description, subject: l.subject, topic: l.topic,
     type: l.type, audience: l.audience, level: l.level, levelLabel: l.levelLabel, lang: l.lang, tags: l.tags,
-    series: l.series, exercises: l.exercises, added: l.added, url: `lessons/${l.id}/`, prev: l.prev, next: l.next,
+    series: l.series, skill: l.skill, minutes: l.minutes, scene: l.scene, exercises: l.exercises, added: l.added, url: `lessons/${l.id}/`, prev: l.prev, next: l.next,
   })),
 };
 fs.writeFileSync(path.join(OUT, 'data', 'registry.js'), `window.TUTORING_REGISTRY=${JSON.stringify(registry)};\n`);
 fs.writeFileSync(path.join(OUT, 'data', 'registry.json'), JSON.stringify(registry, null, 2));
 fs.writeFileSync(path.join(OUT, 'data', 'search-index.js'), `window.TUTORING_SEARCH=${JSON.stringify(searchIndex)};\n`);
+fs.writeFileSync(path.join(OUT, 'data', 'words.js'), `window.TUTORING_WORDS=${JSON.stringify(wordBanks)};\n`);
+fs.writeFileSync(path.join(OUT, 'data', 'scenes.js'), `window.TUTORING_SCENES=${JSON.stringify(SCENES)};\n`);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
 console.log(`Built ${lessons.length} lessons into ${path.relative(ROOT, OUT) || '.'}/  (${summary})`);

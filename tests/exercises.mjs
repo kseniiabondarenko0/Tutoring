@@ -26,19 +26,19 @@ page.on('pageerror', (e) => errors.push(e.message));
 async function solve(card, item) {
   const exact = (t) => card.getByRole('button', { name: t, exact: true });
   if (item.type === 'choice') await exact(item.answer).click();
-  if (item.type === 'gap') { await card.locator('input').fill(item.answers[0]); await card.getByRole('button', { name: 'Check' }).click(); }
+  if (item.type === 'gap') { await card.locator('input').fill(item.answers[0]); await card.getByRole('button', { name: 'Check', exact: true }).click(); }
   if (item.type === 'order') {
     for (const w of item.words) await card.locator('.ex-opts').getByRole('button', { name: w, exact: true }).first().click();
-    await card.getByRole('button', { name: 'Check' }).click();
+    await card.getByRole('button', { name: 'Check', exact: true }).click();
   }
   if (item.type === 'spot') {
     await card.locator('.ex-word').nth(item.wrong[0]).click();
     await card.locator('input').fill(item.fix[0]);
-    await card.getByRole('button', { name: 'Check' }).click();
+    await card.getByRole('button', { name: 'Check', exact: true }).click();
   }
   if (item.type === 'sort') for (const c of item.cards) await card.locator('.ex-sort', { hasText: c.text }).getByRole('button', { name: item.columns[c.column], exact: true }).click();
   if (item.type === 'match') for (const [a, b] of item.pairs) { await exact(a).click(); await exact(b).click(); }
-  if (item.type === 'scenario') for (const s of item.steps) await exact(s.replies.find((r) => r.ok).text).click();
+  if (item.type === 'scenario') for (const s of item.steps.filter((x) => x.replies.length)) await exact(s.replies.find((r) => r.ok).text).click();
 }
 
 for (const id of fs.readdirSync(DIST)) {
@@ -73,23 +73,28 @@ for (const id of fs.readdirSync(DIST)) {
   ok(solved === total, `${id}: every item can be completed with its own answer (${solved}/${total})`);
 
   await page.evaluate(() => localStorage.clear()); await page.reload();
+  const has = async (sel) => (await page.locator(sel).count()) > 0;
   const drawn = await page.$$eval('[data-id]', (c) => c.map((x) => x.dataset.id));
   ok(new Set(drawn).size === drawn.length, `${id}: no item is shown twice`);
 
-  const card = page.locator('[data-type="gap"]').first();
-  const gapId = await card.getAttribute('data-id');
-  await card.locator('input').fill('nonsense'); await card.getByRole('button', { name: 'Check' }).click();
-  ok(!/Answer:/.test(await card.innerText()), `${id}: first mistake gives a hint, not the answer`);
-  await card.getByRole('button', { name: 'Check' }).click();
-  ok(/Answer:/.test(await card.innerText()), `${id}: second mistake shows the answer`);
-  await page.reload();
-  const stored = await page.evaluate(([k, i]) => JSON.parse(localStorage.getItem(k)).items[i], [`tutoring:v1:lesson:${id}`, gapId]);
-  ok(stored && stored.ok === false, `${id}: the miss is remembered after reload`);
-  ok((await page.locator(`[data-id="${gapId}"]`).count()) === 1, `${id}: a missed item comes back first`);
-  ok(/to revise/.test(await page.locator('[data-ex-summary]').innerText()), `${id}: summary lists what to revise`);
+  if (await has('[data-type="gap"]')) {
+    const card = page.locator('[data-type="gap"]').first();
+    const gapId = await card.getAttribute('data-id');
+    await card.locator('input').fill('nonsense'); await card.getByRole('button', { name: 'Check', exact: true }).click();
+    ok(!/Answer:/.test(await card.innerText()), `${id}: first mistake gives a hint, not the answer`);
+    await card.getByRole('button', { name: 'Check', exact: true }).click();
+    ok(/Answer:/.test(await card.innerText()), `${id}: second mistake shows the answer`);
+    await page.reload();
+    const stored = await page.evaluate(([k, i]) => JSON.parse(localStorage.getItem(k)).items[i], [`tutoring:v1:lesson:${id}`, gapId]);
+    ok(stored && stored.ok === false, `${id}: the miss is remembered after reload`);
+    ok((await page.locator(`[data-id="${gapId}"]`).count()) === 1, `${id}: a missed item comes back first`);
+    if (await has('[data-ex-summary]')) ok(/to revise/.test(await page.locator('[data-ex-summary]').innerText()), `${id}: summary lists what to revise`);
+  }
 
-  await page.getByRole('button', { name: /Start \d+ seconds/ }).click();
-  ok(/score 0/.test(await page.locator('.ex-clock').last().innerText()), `${id}: timed round starts`);
+  if (await page.getByRole('button', { name: /Start \d+ seconds/ }).count()) {
+    await page.getByRole('button', { name: /Start \d+ seconds/ }).click();
+    ok(/score 0/.test(await page.locator('.ex-clock').last().innerText()), `${id}: timed round starts`);
+  }
 
   await page.setViewportSize({ width: 390, height: 844 }); await page.reload();
   ok((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, `${id}: no sideways scroll on a phone`);

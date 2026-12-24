@@ -1,6 +1,6 @@
 {
   "title": "The Notebook — Love, Rules & Choices",
-  "description": "Урок по фильму The Notebook: лексика из фильма, пересказ сюжета и модальные глаголы can, must, have to, should, may, might. Практика, «Dear Allie», Final Boss и ключ к ДЗ.",
+  "description": "Love, rules and choices: modal verbs through scenes inspired by The Notebook.",
   "type": "lesson",
   "level": "A1",
   "levelLabel": "A1+",
@@ -13,5 +13,7 @@
     "speaking"
   ],
   "order": 10,
-  "entry": "index.html"
+  "entry": "index.html",
+  "skill": "grammar",
+  "scene": "letter"
 }

@@ -1,0 +1,27 @@
+@table Two ways to report a claim
+active | impersonal it | raised subject
+People say he is rich. | It is said that he is rich. | He is said to be rich.
+They believe she left. | It is believed that she left. | She is believed to have left.
+Experts expect prices to fall. | It is expected that prices will fall. | Prices are expected to fall.
+@rule Causative
+have / get + object + participle | someone does it for you | I had my bike repaired.; We're getting the flat painted. | Also for bad luck: I had my wallet stolen.
+@quiz Transform
+= People think the vase is Roman. → The vase is thought ___ Roman. :: to be :: Raised subject + to-infinitive.
+= They say he fled the country. → He is said ___ the country. :: to have fled :: Earlier action: perfect infinitive.
+= It ___ that the talks will resume. (expect) :: is expected :: Impersonal passive.
+= I need to get my eyes ___. (test) :: tested :: get + object + participle.
+? "She had her portrait painted" means …
++ someone painted it for her
+- she painted it herself
+- she had already painted
+! Causative.
+^ He is reported *to leaving* last night. :: to have left :: Past event: to have + participle.
+^ We had *repaired the roof* last week. Meaning "a builder did it": fix the order. :: the roof repaired :: have + object + participle.
+~ Put the words in order. :: the painting is believed to have been stolen :: Perfect passive infinitive.
+@write Rumour control
+Write a 120-word news brief about an invented mystery. Commit to nothing.
+- Three different reporting verbs
+- One "is said to have"
+- One causative
+@speak Gossip, professionally
+- Turn five pieces of gossip into cautious news English.

@@ -1,0 +1,42 @@
+@warmup Before you listen
+How do you feel after five hours of sleep? | Honestly, I …
+Is it possible to catch up at the weekend? | I'd say …
+@listen The episode
+Host: Today's question: can you repay a sleep debt at the weekend? Dr Amara Osei studies this. Doctor?
+Doctor: The short answer is: partly. After a few short nights, a long lie-in does improve how sleepy you feel.
+Host: But?
+Doctor: But feeling better isn't the same as performing better. In several laboratory studies, attention was still below normal after recovery sleep.
+Host: So my Saturday mornings are useless.
+Doctor: I wouldn't go that far. They're better than nothing. What they don't seem to do is cancel out a habit of five-hour nights.
+Host: What actually helps?
+Doctor: Boring things. A regular wake-up time, daylight in the morning, and not treating bedtime as optional.
+@quiz The argument
+? The doctor's answer to the main question is …
++ partly
+- yes, completely
+- no, not at all
+! "The short answer is: partly."
+? What remained below normal after recovery sleep?
++ attention
+- mood
+- appetite
+! "Attention was still below normal."
+? Which is NOT recommended?
++ sleeping very late on Sunday
+- a regular wake-up time
+- morning daylight
+! Only the other two are mentioned.
+? "I wouldn't go that far" means …
++ that is too strong a conclusion
+- I cannot travel
+- I completely agree
+! A polite correction.
+@quiz Hedge or claim?
+% Sort. :: cautious / direct :: They don't seem to cancel it out>1|The short answer is partly>2|I wouldn't go that far>1|Attention was below normal>2|It tends to help a little>1 :: Researchers hedge for a reason.
+@speak Your own episode
+- Three minutes, two roles: a sceptical host and an expert on a topic you know. Use two hedges and one signpost ("The short answer is…").
+@links Related
+British Council listening | https://learnenglish.britishcouncil.org/free-resources/listening
+Cambridge Grammar: hedges | https://dictionary.cambridge.org/us/grammar/british-grammar/hedges-just
+@teacher
+The claims are deliberately modest. Ask which sentence a headline writer would distort, and how.

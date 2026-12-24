@@ -1,0 +1,22 @@
+/* Added by the build to hand-made HTML lessons: same palette and type as the rest of the site.
+   Colours change only when both the system and the site are light; a lesson's own dark theme stays as it was written.
+   No tokens.css here on purpose: several lessons reuse names like --bg and --accent. */
+html:root{
+  --lv:#D9431E;
+  --sans:Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--font-body:Inter,system-ui,sans-serif;--fb:Inter,system-ui,sans-serif;
+  --serif:Fraunces,Georgia,serif;--display:Fraunces,Georgia,serif;--font-display:Fraunces,Georgia,serif;--fd:Fraunces,Georgia,serif}
+html:root[data-level=A0]{--lv:#7A4FE0}html:root[data-level=A1]{--lv:#0B7F76}html:root[data-level=A2]{--lv:#2367C9}
+html:root[data-level=B1]{--lv:#3B7D2F}html:root[data-level=B2]{--lv:#A85F00}html:root[data-level=C1]{--lv:#BE2D62}
+@media not all and (prefers-color-scheme:dark){
+html:root:not([data-theme=dark]){
+  --paper:#FAF8F4;--paper-alt:#F1EEE7;--card:#FFFFFF;--bg:#FAF8F4;--surface:#FFFFFF;--surface-2:#F1EEE7;
+  --ink:#19171C;--fg:#19171C;--navy:#19171C;--sepia:#19171C;--ink-soft:#4A4650;--ink-faint:#8A8690;
+  --soft:#625E68;--muted:#625E68;--mute:#625E68;--line:#E4E0D7;
+  --accent:var(--lv);--lake:var(--lv);--teal:var(--lv);--rose:#C23A18;--accent-ink:#FFFFFF;--on-accent:#FFFFFF;
+  --accent-soft:color-mix(in srgb,var(--lv) 11%,#fff);--teal-soft:color-mix(in srgb,var(--lv) 11%,#fff);--teal-line:color-mix(in srgb,var(--lv) 35%,#fff)}
+}
+html:root body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;border-top:4px solid var(--lv)}
+html:root body h1,html:root body h2{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+@media print{html:root body{border-top:0}}
+/* hand-made grammar lessons: hero and sections had no side padding on narrow screens */
+html:root body header.hero.wrap,html:root body section.s.wrap{padding-left:20px;padding-right:20px}

@@ -1,0 +1,37 @@
+@rule Anatomy
+Title and purpose | The aim of this report is to… | |
+Findings | facts grouped under headings | |
+Conclusion | what the findings mean | |
+Recommendations | It is recommended that… + base verb | It is recommended that the library extend its hours. |
+@table Verb to noun
+conversational | report style
+People complained a lot. | There were numerous complaints.
+We looked at the data. | An analysis of the data was carried out.
+Costs went up quickly. | There was a sharp rise in costs.
+@model Sample: the staff canteen
+Purpose
+The aim of this report is to assess staff satisfaction with the canteen and to propose improvements.
+Findings
+Most respondents rated food quality as good. However, there were numerous complaints about queuing times between 12.30 and 13.00, and vegetarian options were considered limited.
+Conclusion
+Dissatisfaction appears to stem from capacity and choice rather than from quality.
+Recommendations
+It is recommended that lunch breaks be staggered and that at least two vegetarian dishes be offered daily.
+@quiz Register
+= It is recommended that the manager ___ (review) the policy. :: review;should review :: Subjunctive: base form after "recommend that".
+= There was a sharp ___ (rise) in absences: give the noun. :: rise;increase :: Nominalisation.
+? Which belongs in a report?
++ Attendance declined considerably.
+- Loads of people stopped turning up.
+- You won't believe the attendance.
+! Neutral and precise.
+^ It is suggested that he *attends* training. :: attend;should attend :: Base form after "suggest that".
+~ Put the words in order. :: the aim of this report is to evaluate the scheme :: The standard opening.
+@write Your report
+Your school or office wants to cut energy use. Write about 220 words.
+- Four headings
+- Three nominalisations
+- One hedge ("appears to")
+- Two recommendations with "that … (should)"
+@teacher
+The test of a recommendation: could someone do it on Monday? "Improve communication" fails.

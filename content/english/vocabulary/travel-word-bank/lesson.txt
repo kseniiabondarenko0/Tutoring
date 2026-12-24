@@ -1,0 +1,50 @@
+@words Getting there
+boarding pass | card to get on the plane | Show your boarding pass.
+gate | door to your plane | Go to gate 12.
+delay | something is late | a two-hour delay
+departure | leaving | Check the departures board.
+arrival | getting there | Meet me at arrivals.
+luggage | bags for a trip | too much luggage
+platform | where you get on a train | platform 4
+return ticket | there and back | A return to York, please.
+change | get off and take another train | Change at Leeds.
+queue | a line of people | a long queue
+miss | be too late for | I missed my flight.
+book | reserve | Book online.
+@listen Announcements
+Voice: Attention please. Flight BA 482 to Madrid is delayed by forty minutes. It will now board at gate 17, not gate 7.
+Voice: The next train from platform 2 is the 10.15 to Oxford. Change at Reading for Bristol.
+@quiz What did you hear?
+? How long is the delay?
++ forty minutes
+- fourteen minutes | Stress: FOR-ty.
+- two hours
+! "Delayed by forty minutes."
+? Which gate now?
++ 17
+- 7 | That was the old gate.
+- 70
+! "Gate 17, not gate 7."
+? For Bristol you must …
++ change at Reading
+- stay on the train
+- go to platform 10
+! "Change at Reading for Bristol."
+@quiz Words
+& Match. :: luggage=bags|queue=line of people|platform=place for trains|delay=lateness|book=reserve :: Short synonyms help memory.
+^ How many *luggages* do you have? :: bags;pieces of luggage :: "Luggage" is uncountable.
+^ I *lost* the train by two minutes. :: missed :: You miss a train; you lose your keys.
+@scenario Missed connection
+setup: Your train was late and you missed the next one.
+Clerk: Hello. How can I help?
++ I've missed my connection to Bristol. When is the next train? | Problem, then question.
+- I lost my train. | You miss a train.
+- Where Bristol? | Too little to help you.
+Clerk: There's one at 11.40 from platform 5.
++ Can I use the same ticket? | Good question to ask.
+- Can I to use same ticket? | No "to" after can.
+- I use this ticket, yes? | Ask a proper question.
+Clerk: Yes, no problem.
+! Say what happened, then ask what you can do.
+@speak Trip planner
+- Plan a journey to your dream city: three kinds of transport, one problem, one solution.

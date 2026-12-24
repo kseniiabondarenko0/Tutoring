@@ -1,0 +1,22 @@
+{
+  "title": "Excuse me, this isn't what I ordered",
+  "description": "Order a meal, then politely complain when it all goes wrong.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A2",
+  "levelLabel": "A2",
+  "lang": "en",
+  "skill": "speaking",
+  "minutes": 45,
+  "scene": "food",
+  "goals": "Order a meal; Complain without starting a war",
+  "tags": [
+    "restaurant",
+    "role play",
+    "polite requests"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

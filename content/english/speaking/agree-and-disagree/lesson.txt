@@ -1,0 +1,31 @@
+@table Turn the volume up or down
+strength | agree | disagree
+strong | Absolutely. / Couldn't agree more. | I completely disagree.
+medium | I think you're right. | I'm not sure about that.
+soft | I see what you mean. | I see your point, but…
+@rule Keep it going
+Ask back | What makes you say that? | |
+Give a reason | …, because… / For one thing… | |
+Concede | That's true, but… | |
+@quiz Choose the polite one
+? "Cats are better than dogs." You disagree, politely.
++ I see your point, but dogs are more loyal.
+- That's stupid.
+- No. Wrong.
+! Concede, then disagree.
+? "Homework should be banned." You strongly agree.
++ I couldn't agree more.
+- I could agree more.
+- I am agree.
+! "Couldn't agree more" = completely.
+^ I *am agree* with you. :: agree :: "Agree" is a verb, not an adjective.
+~ Put the words in order. :: what makes you say that :: Ask for the reason.
+@roles Positions
+Speaker A: Breakfast is the most important meal. Defend it with three reasons.
+Speaker B: Breakfast is a marketing invention. Attack, politely.
+Judge: Count the reasons and the polite phrases. Declare a winner and explain.
+@speak Quick-fire motions
+- Pineapple belongs on pizza.
+- Everyone should work from home.
+- Films were better before.
+- Round two: swap sides.

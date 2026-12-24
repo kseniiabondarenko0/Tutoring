@@ -1,0 +1,53 @@
+@rule One or more
+There is | + singular or uncountable | There is a sofa.; There is some milk. | Short: There's.
+There are | + plural | There are two windows. | Questions: Are there any…?
+@words Where exactly?
+in | inside | The keys are in the bag.
+on | touching the top | The book is on the table.
+under | lower than | The cat is under the bed.
+next to | beside | The lamp is next to the sofa.
+between | in the middle of two | The chair is between the desk and the door.
+behind | at the back of | The bike is behind the house.
+in front of | before the face of | There is a tree in front of the window.
+@quiz Is or are?
+? There ___ a big window in my room.
++ is
+- are
+- have
+! One window.
+? There ___ three chairs.
++ are
+- is
+- be
+! Three → are.
+? ___ there any shops near here?
++ Are
+- Is | "Shops" is plural.
+- Do
+! Are there any + plural?
+? There isn't ___ milk.
++ any
+- a | Milk is uncountable.
+- some | In negatives use "any".
+! Negative: any.
+^ There *is* two cats on the sofa. :: are :: Two → are.
+^ *Have* there a bank here? :: Is :: We ask "Is there…?"
+~ Put the words in order. :: there is a lamp next to the bed :: There is + thing + place.
+= The picture is ___ the wall. :: on :: It touches the surface.
+@scenario Renting a room
+setup: You phone about a room. Find out what is in it.
+Owner: Hello, you're calling about the room?
++ Yes. Is there a desk in the room? | A good first question.
+- Yes. Has the room a desk there is? | Say "Is there a desk?"
+- Yes. There are desk? | One desk: "Is there".
+Owner: Yes, there's a desk and a big wardrobe.
++ Great. Are there any shops near the house? | "Any" in the question.
+- Great. Is there shops near? | Plural needs "are there".
+- Great. There is any shops? | Question: put "Are" first.
+Owner: There are two, just round the corner.
+! Is there a…? Are there any…?
+@speak Spot the difference
+- Each student draws a room. Do not show it.
+- Ask "Is there a…? Where is it?" until you can draw your partner's room.
+@homework
+Describe your dream flat in eight sentences with there is / there are.

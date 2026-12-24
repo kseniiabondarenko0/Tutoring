@@ -1,0 +1,23 @@
+{
+  "title": "Word bank: climate and environment",
+  "description": "Precise words for a conversation that usually runs on three vague ones, plus cause and effect language.",
+  "type": "reference",
+  "audience": "student",
+  "level": "B2",
+  "levelLabel": "B2",
+  "lang": "en",
+  "skill": "vocabulary",
+  "minutes": 55,
+  "scene": "nature",
+  "goals": "Discuss environmental issues precisely",
+  "tags": [
+    "environment",
+    "climate",
+    "word bank",
+    "cause and effect"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 20,
+  "added": "2026-12-24"
+}

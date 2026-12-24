@@ -1,0 +1,21 @@
+{
+  "title": "My first form",
+  "description": "First name, surname, date of birth: the words on every form, then filling one in.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A0",
+  "levelLabel": "A0",
+  "lang": "en",
+  "skill": "writing",
+  "minutes": 30,
+  "scene": "letter",
+  "goals": "Fill in a simple form; Write three sentences about yourself",
+  "tags": [
+    "forms",
+    "personal information"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

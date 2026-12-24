@@ -1,0 +1,23 @@
+{
+  "title": "A story in 120 words",
+  "description": "Narrative tenses, time linkers and an ending that earns its place.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "B1",
+  "levelLabel": "B1",
+  "lang": "en",
+  "skill": "writing",
+  "minutes": 55,
+  "scene": "letter",
+  "goals": "Write a short story with a clear shape",
+  "tags": [
+    "story",
+    "narrative",
+    "past tenses",
+    "linkers"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

@@ -1,0 +1,46 @@
+@words Verb + noun
+make a decision | decide | We need to make a decision today.
+make an effort | try hard | She made an effort to be polite.
+do research | investigate | I'm doing research on sleep.
+do damage | harm | The storm did serious damage.
+take a risk | risk something | You have to take a risk.
+take responsibility | accept blame or a duty | He took responsibility.
+pay attention | concentrate | Pay attention to the details.
+keep a promise | do what you said | I always keep my promises.
+catch a cold | become ill | Don't catch a cold.
+reach an agreement | agree finally | They reached an agreement.
+heavy traffic | a lot of cars | stuck in heavy traffic
+strong coffee | with much caffeine | a cup of strong coffee
+deeply disappointed | very disappointed | I was deeply disappointed.
+highly unlikely | very improbable | It's highly unlikely.
+@quiz Choose the partner
+% Which verb? :: make / do / take :: a mistake>1|your best>2|a photo>3|progress>1|the housework>2|a break>3|an exception>1|business>2 :: Learn the whole phrase, not the verb.
+? It's raining ___.
++ heavily
+- strongly
+- hardly | "Hardly" means almost not.
+! heavy rain, rain heavily.
+? They finally ___ an agreement.
++ reached
+- arrived
+- achieved to
+! reach an agreement.
+^ I *did* a mistake in line two. :: made :: make a mistake.
+^ You should *give* attention to this. :: pay :: pay attention.
+= She was ___ disappointed by the result. (starts with d) :: deeply :: deeply disappointed. :: An adverb of depth.
+& Match. :: bitterly=cold|fully=booked|wide=awake|fast=asleep :: Fixed intensifiers.
+@scenario Project meeting
+setup: Your team missed a deadline. Your manager wants a plan.
+Manager: So. What happened?
++ We underestimated the testing, and I take responsibility for that. | Natural collocation, clear ownership.
+- We did a mistake and I make the responsibility. | make a mistake, take responsibility.
+- The mistake was happened to us. | "Happen" is not passive.
+Manager: What are you doing about it?
++ We've made a new plan and everyone's making an extra effort this week. | make a plan, make an effort.
+- We've done a new plan and do an effort. | Both take "make".
+- We are taking a new effort plan. | Not an English combination.
+! Fluency is mostly knowing which words travel together.
+@speak Collocation chain
+- Partner says a verb. You give three nouns in ten seconds each.
+@homework
+Start a notebook page for make, do, take, have and get. Add five phrases a week.

@@ -1,0 +1,33 @@
+@rule Polite ladder
+Order | I'll have… · Could I have…? | I'll have the soup. | "I want" sounds abrupt.
+Complain | I'm sorry, but… | I'm sorry, but this soup is cold. | Apologise first, then the fact.
+Ask for action | Could you…? · Would you mind -ing? | Could you bring another one? |
+@quiz Best phrase
+? You are ready to order.
++ Could I have the fish, please?
+- Give me the fish.
+- I want fish now.
+! Could I have…?
+? Your steak is wrong.
++ Excuse me, I asked for it well done.
+- You are wrong.
+- This is not my problem.
+! State what you asked for.
+? You want to pay.
++ Could we have the bill, please?
+- Where is my money?
+- Count me.
+! "The bill" (British) / "the check" (American).
+~ Put the words in order. :: would you mind changing it :: Would you mind + -ing.
+@dialogue Table six
+Waiter: Are you ready to order?
+Guest: Yes, I'll have the mushroom risotto, please.
+Waiter: Here you are.
+Guest: I'm sorry, but there's chicken in this. I'm vegetarian.
+Waiter: Oh, I do apologise. I'll change it straight away.
+@roles Role cards
+Waiter: The kitchen has no mushrooms left. Offer two alternatives and a free dessert.
+Guest 1: You are very hungry and allergic to nuts.
+Guest 2: Your drink never arrived, and you have a train in thirty minutes.
+@speak Run the restaurant
+- Act it out with the role cards, then swap.

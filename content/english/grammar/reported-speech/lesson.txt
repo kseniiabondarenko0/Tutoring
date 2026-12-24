@@ -1,0 +1,42 @@
+@table One step back in time
+direct | reported
+"I'm tired." | She said she was tired.
+"I've finished." | He said he had finished.
+"We'll call." | They said they would call.
+"I can't swim." | She said she couldn't swim.
+"Sit down." | He told us to sit down.
+"Where do you live?" | She asked where I lived.
+"Are you OK?" | He asked if I was OK.
+@quiz Report it
+= "I love this song." → She said she ___ that song. :: loved :: present → past.
+= "I'll pay." → He said he ___ pay. :: would;'d :: will → would.
+= "Don't touch it!" → She told me ___ touch it. :: not to :: told + person + not to.
+? "Where is the station?" → He asked where ___.
++ the station was
+- was the station | Reported questions use statement order.
+- is the station
+! Subject before verb.
+? "Do you eat meat?" → She asked ___ I ate meat.
++ if
+- that
+- do
+! Yes/no questions: if or whether.
+? Which is correct?
++ He told me the truth.
+- He said me the truth.
+- He told to me the truth.
+! tell + person; say (to someone).
+^ She *said me* she was busy. :: told me :: said + that; told + person.
+^ He asked me what *was my name*. :: my name was :: Statement word order.
+~ Put the words in order. :: she asked me to open the window :: asked + person + to.
+@reading The voicemail
+"Hi, it's Dr Novak's office. We have to move your appointment. The doctor can't see you on Friday, but she'll be free on Monday morning. Are you able to come at nine? Please don't come on Friday, and call us back today."
+@write Pass it on
+Your flatmate missed the call above. Write them a message.
+- At least three reported statements
+- One reported question
+- One reported instruction
+@speak Chinese whispers, upgraded
+- Student A says three things. B reports them to C. C reports them back to A. Count the changes.
+@links Practice
+British Council: reported questions | https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/reported-speech-questions

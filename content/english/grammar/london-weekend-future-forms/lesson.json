@@ -1,6 +1,6 @@
 {
   "title": "London Weekend — will, going to, Present Continuous",
-  "description": "Планы и договорённости: Present Continuous, going to и will. Ситуации, групповой чат, игра с календарями, Final Boss, ДЗ трёх уровней и ключ.",
+  "description": "Plan a weekend in London with will, going to and the Present Continuous.",
   "type": "lesson",
   "level": "B1",
   "lang": "en",
@@ -16,5 +16,7 @@
   "added": "2026-12-12",
   "order": 11,
   "entry": "index.html",
-  "series": "Future forms"
+  "series": "Future forms",
+  "skill": "grammar",
+  "scene": "city"
 }

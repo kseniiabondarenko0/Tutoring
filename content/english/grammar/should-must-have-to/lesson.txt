@@ -1,0 +1,29 @@
+@rule Strength
+should | good idea | You should sleep more. | shouldn't = bad idea
+have to / must | necessary | I have to wear a uniform.; You must show ID. | have to: outside rule · must: speaker or written rule
+mustn't | forbidden | You mustn't park here. |
+don't have to | not necessary, your choice | You don't have to pay. |
+@quiz The crucial difference
+? Entry is free. You ___ pay.
++ don't have to
+- mustn't | "Mustn't" would mean paying is forbidden.
+- shouldn't
+! No need = don't have to.
+? This is a hospital. You ___ smoke.
++ mustn't
+- don't have to | That would make smoking optional.
+- haven't to
+! Forbidden = mustn't.
+? You look exhausted. You ___ go home.
++ should
+- mustn't
+- don't have to
+! Advice: should.
+= My sister ___ to start work at six. :: has :: She has to.
+^ You should *to* see a doctor. Tap the extra word, then write the verb that stays. :: see :: Modal + base verb, no "to".
+^ He *musts* wear a helmet. :: must :: Modals never take -s.
+~ Put the words in order. :: do we have to bring food :: Question with do + subject + have to.
+% Rule or advice? :: rule / advice :: Passengers must fasten seat belts>1|You should try the soup>2|Visitors must sign in>1|You should call your grandma>2 :: Official "must" is a rule; "should" is a suggestion.
+@speak Problem clinic
+- Partner describes a problem: can't sleep, no money, noisy neighbours. Give three pieces of advice.
+- Write five rules for a very strange hotel.

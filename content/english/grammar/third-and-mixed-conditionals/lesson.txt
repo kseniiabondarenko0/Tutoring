@@ -1,0 +1,44 @@
+@table Which time, which result
+type | if clause | result | meaning
+third | had + participle | would have + participle | past → past
+mixed 1 | had + participle | would + verb | past → present
+mixed 2 | past simple | would have + participle | general trait → past
+@rule Sound natural
+Contractions | if I'd known, I would've come | | Never write "would of": it is the sound of would've.
+Softer results | might have / could have | If we'd left earlier, we might have made it. |
+Formal inversion | Had I known, … | | Drop "if".
+@quiz Build them
+= If you ___ (tell) me, I would have helped. :: had told;'d told :: Unreal past: had + participle.
+= If we'd taken a map, we ___ (not / get) lost. :: wouldn't have got;would not have got;wouldn't have gotten :: would have + participle.
+= If I had studied medicine, I ___ (be) a doctor now. :: would be;'d be :: "Now": present result. :: Look at the time word.
+= If she weren't so shy, she ___ (speak) at yesterday's meeting. :: would have spoken;might have spoken;would've spoken :: A permanent trait, a past result.
+? ___ I seen the email, I would have replied.
++ Had
+- Have
+- If
+! Inversion replaces "if".
+^ If I *would have known*, I would have called. :: had known :: No "would" in the if clause.
+^ I would *of* come. :: have :: "Would've", never "would of".
+@reading The missed ferry
+In 1998 my father missed the last ferry to an island because a shop assistant took ten minutes to wrap a present. He slept in the harbour café. The woman running it gave him soup and argued with him about football until three in the morning. If the assistant had been quicker, he would have caught the boat. If he had caught the boat, I would not be here to complain about his football opinions, which I inherited.
+@quiz Follow the chain
+? Why did he miss the ferry?
++ A present took too long to wrap.
+- He was watching football.
+- The café was closed.
+! "Ten minutes to wrap."
+? Who was the woman at the café, most likely?
++ the writer's mother
+- the shop assistant
+- a ferry captain
+! "I would not be here."
+@write Your sliding door
+Describe a small event that changed something. 90 to 120 words.
+- Two third conditionals
+- One mixed conditional
+- One "might have"
+@speak Alternative history
+- What would be different if the internet had never been invented?
+- Where would you be now if you had chosen differently at 16?
+@links Reference
+Cambridge Grammar: conditionals with if | https://dictionary.cambridge.org/us/grammar/british-grammar/conditionals-if

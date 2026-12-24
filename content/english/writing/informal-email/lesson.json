@@ -1,0 +1,22 @@
+{
+  "title": "An email to a friend",
+  "description": "Invite, reply and apologise in a friendly register, with openings and endings that sound human.",
+  "type": "lesson",
+  "audience": "student",
+  "level": "A2",
+  "levelLabel": "A2",
+  "lang": "en",
+  "skill": "writing",
+  "minutes": 45,
+  "scene": "letter",
+  "goals": "Write an 80-word informal email",
+  "tags": [
+    "email",
+    "informal",
+    "invitation"
+  ],
+  "series": "",
+  "exercises": true,
+  "order": 10,
+  "added": "2026-12-24"
+}

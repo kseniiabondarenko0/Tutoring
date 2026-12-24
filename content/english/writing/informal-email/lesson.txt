@@ -1,0 +1,24 @@
+@table Friendly, not formal
+job | say this | not this
+open | Hi Jo, / Hey Jo, | Dear Sir or Madam,
+news | How are you? Guess what! | I am writing to inform you
+invite | Do you fancy coming? / Are you free on…? | We request your presence
+close | See you soon, / Love, | Yours faithfully,
+@model Example
+Hi Marta,
+How are you? I've got some news: I've finally moved! My new flat is tiny but it has a great balcony.
+I'm having a few people over on Saturday at seven. Are you free? You don't have to bring anything, just yourself (and maybe a chair).
+Let me know!
+Love,
+Vera
+@quiz Register
+% Friendly or formal? :: friendly / formal :: Guess what!>1|I look forward to your reply.>2|See you soon,>1|Yours sincerely,>2|Fancy a coffee?>1 :: Match the tone to the reader.
+~ Put the words in order. :: are you free on Friday evening :: Be first in a question.
+= Thanks ___ your email. :: for :: thanks for + noun.
+= I'm looking forward to ___ (see) you. :: seeing :: look forward to + -ing.
+@write Reply to Vera
+You can't go on Saturday. Write about 80 words.
+- Thank her
+- Apologise and give a reason
+- Suggest another day
+- A friendly ending
