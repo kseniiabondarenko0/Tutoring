@@ -55,6 +55,10 @@ npm run new -- english/grammar/present-perfect --md                        # Mar
 - `tests/smoke.mjs` — e2e (Playwright) по всем маршрутам и урокам; `tests/add-lesson.mjs` — проверка автодобавления.
 - `dist/` — результат сборки, в git не хранится (собирается в CI: `.github/workflows/pages.yml`).
 
+## Упражнения
+
+Новые интерактивные задания делаются через общий движок (`exercises.json` + `src/assets/exercises/`), а не копированием скриптов из урока в урок. Формат — в `README.md`.
+
 ## Команды
 
 `npm run dev` · `npm run build` · `npm run check` · `npm test` · `npm run new -- <subject>/<topic>/<id>`

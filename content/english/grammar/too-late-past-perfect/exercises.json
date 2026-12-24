@@ -1,0 +1,1153 @@
+{
+ "lesson": "too-late-past-perfect",
+ "skills": {
+  "sequence": "What happened first",
+  "form": "had + V3",
+  "tense": "Past Simple or Past Perfect",
+  "haveHad": "have or had",
+  "wordOrder": "Word order",
+  "mistakes": "Finding mistakes",
+  "listening": "Listening",
+  "speaking": "Dialogue"
+ },
+ "sets": {
+  "first": {
+   "draw": 5,
+   "items": [
+    {
+     "id": "first-1",
+     "type": "choice",
+     "skill": "sequence",
+     "level": 1,
+     "prompt": "When I got to the station, the train had left.",
+     "options": [
+      "The train left.",
+      "I got to the station."
+     ],
+     "answer": "The train left.",
+     "why": "“Had left” is earlier than “got”.",
+     "hint": "Look for “had”. It marks the earlier event.",
+     "ask": "What happened first?"
+    },
+    {
+     "id": "first-2",
+     "type": "choice",
+     "skill": "sequence",
+     "level": 1,
+     "prompt": "When I got to the station, the train left.",
+     "options": [
+      "I got to the station.",
+      "The train left."
+     ],
+     "answer": "I got to the station.",
+     "why": "Two Past Simple verbs: the events follow the order of the story.",
+     "hint": "There is no “had” here.",
+     "ask": "What happened first?"
+    },
+    {
+     "id": "first-3",
+     "type": "choice",
+     "skill": "sequence",
+     "level": 1,
+     "prompt": "Mum was angry because I had broken her mug.",
+     "options": [
+      "I broke the mug.",
+      "Mum got angry."
+     ],
+     "answer": "I broke the mug.",
+     "why": "The broken mug is the earlier cause.",
+     "hint": "Look for “had”. It marks the earlier event.",
+     "ask": "What happened first?"
+    },
+    {
+     "id": "first-4",
+     "type": "choice",
+     "skill": "sequence",
+     "level": 1,
+     "prompt": "I put on my coat after I had found my keys.",
+     "options": [
+      "I found my keys.",
+      "I put on my coat."
+     ],
+     "answer": "I found my keys.",
+     "why": "“After” and “had found” both point to the keys.",
+     "hint": "Look for “had”. It marks the earlier event.",
+     "ask": "What happened first?"
+    },
+    {
+     "id": "first-5",
+     "type": "choice",
+     "skill": "sequence",
+     "level": 1,
+     "prompt": "By the time we sat down, Dad had eaten all the biscuits.",
+     "options": [
+      "Dad ate the biscuits.",
+      "We sat down."
+     ],
+     "answer": "Dad ate the biscuits.",
+     "why": "“By the time” + later event, then Past Perfect for the earlier one.",
+     "hint": "Look for “had”. It marks the earlier event.",
+     "ask": "What happened first?"
+    },
+    {
+     "id": "first-6",
+     "type": "choice",
+     "skill": "sequence",
+     "level": 1,
+     "prompt": "She recognised him because she had seen his photo.",
+     "options": [
+      "She saw his photo.",
+      "She recognised him."
+     ],
+     "answer": "She saw his photo.",
+     "why": "The photo came before the meeting.",
+     "hint": "Look for “had”. It marks the earlier event.",
+     "ask": "What happened first?"
+    },
+    {
+     "id": "first-7",
+     "type": "choice",
+     "skill": "sequence",
+     "level": 1,
+     "prompt": "When the film ended, we went home.",
+     "options": [
+      "The film ended.",
+      "We went home."
+     ],
+     "answer": "The film ended.",
+     "why": "Past Simple, Past Simple: one after another.",
+     "hint": "There is no “had” here.",
+     "ask": "What happened first?"
+    },
+    {
+     "id": "first-8",
+     "type": "choice",
+     "skill": "sequence",
+     "level": 1,
+     "prompt": "The streets were white because it had snowed all night.",
+     "options": [
+      "It snowed.",
+      "The streets were white."
+     ],
+     "answer": "It snowed.",
+     "why": "First the snow, then the white streets.",
+     "hint": "Look for “had”. It marks the earlier event.",
+     "ask": "What happened first?"
+    }
+   ]
+  },
+  "form": {
+   "draw": 6,
+   "items": [
+    {
+     "id": "form-1",
+     "type": "gap",
+     "skill": "form",
+     "level": 2,
+     "prompt": "The shop was closed. I ___ (forget) it was Sunday.",
+     "answers": [
+      "had forgotten"
+     ],
+     "why": "forget → forgot → forgotten. had + V3 for every person.",
+     "hint": "You need the third form of “forget”."
+    },
+    {
+     "id": "form-2",
+     "type": "gap",
+     "skill": "form",
+     "level": 2,
+     "prompt": "Her hands were cold because she ___ (lose) her gloves.",
+     "answers": [
+      "had lost"
+     ],
+     "why": "She lost them before her hands got cold.",
+     "hint": "had + V3 for every person."
+    },
+    {
+     "id": "form-3",
+     "type": "gap",
+     "skill": "form",
+     "level": 2,
+     "prompt": "We ___ (not / see) snow before that winter.",
+     "answers": [
+      "had not seen"
+     ],
+     "why": "Negative: had not (hadn’t) + V3.",
+     "hint": "Put “not” after “had”."
+    },
+    {
+     "id": "form-4",
+     "type": "gap",
+     "skill": "form",
+     "level": 2,
+     "prompt": "___ (you / eat) before you left the house?",
+     "answers": [
+      "had you eaten"
+     ],
+     "why": "Question: Had + subject + V3.",
+     "hint": "In a question, “had” comes first."
+    },
+    {
+     "id": "form-5",
+     "type": "gap",
+     "skill": "form",
+     "level": 2,
+     "prompt": "By six o’clock it ___ (get) dark.",
+     "answers": [
+      "had got",
+      "had gotten",
+      "had already got",
+      "had already gotten"
+     ],
+     "why": "“By six” = before that moment. Got and gotten are both fine.",
+     "hint": "had + V3 for every person."
+    },
+    {
+     "id": "form-6",
+     "type": "gap",
+     "skill": "form",
+     "level": 2,
+     "prompt": "He was tired because he ___ (not / sleep) well.",
+     "answers": [
+      "had not slept"
+     ],
+     "why": "sleep → slept → slept.",
+     "hint": "Negative: had not + V3."
+    },
+    {
+     "id": "form-7",
+     "type": "gap",
+     "skill": "form",
+     "level": 2,
+     "prompt": "I knew the story because I ___ (read) the book.",
+     "answers": [
+      "had read"
+     ],
+     "why": "“Read” keeps its spelling; the third form sounds like “red”.",
+     "hint": "had + V3 for every person."
+    },
+    {
+     "id": "form-8",
+     "type": "gap",
+     "skill": "form",
+     "level": 2,
+     "prompt": "They ___ (already / go) to bed when I called.",
+     "answers": [
+      "had already gone"
+     ],
+     "why": "“Already” goes between “had” and V3.",
+     "hint": "Where does “already” go?"
+    },
+    {
+     "id": "form-9",
+     "type": "gap",
+     "skill": "form",
+     "level": 2,
+     "prompt": "She ___ (never / fly) before that trip.",
+     "answers": [
+      "had never flown"
+     ],
+     "why": "fly → flew → flown.",
+     "hint": "had + never + V3."
+    },
+    {
+     "id": "form-10",
+     "type": "gap",
+     "skill": "form",
+     "level": 2,
+     "prompt": "The cake was perfect. Grandma ___ (make) it herself.",
+     "answers": [
+      "had made"
+     ],
+     "why": "The baking came before the tasting.",
+     "hint": "had + V3 for every person."
+    }
+   ]
+  },
+  "choose": {
+   "draw": 6,
+   "items": [
+    {
+     "id": "choose-1",
+     "type": "choice",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "When we ___ home, somebody had already decorated the tree.",
+     "options": [
+      "got",
+      "had got",
+      "have got"
+     ],
+     "answer": "got",
+     "why": "Getting home is the later event, so Past Simple.",
+     "notes": {
+      "had got": "The decorating is already the earlier event. Is getting home earlier too?",
+      "have got": "The story is in the past, not now."
+     }
+    },
+    {
+     "id": "choose-2",
+     "type": "choice",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "By the time Mum woke up, we ___ all the presents.",
+     "options": [
+      "had opened",
+      "have opened",
+      "open"
+     ],
+     "answer": "had opened",
+     "why": "Opened before she woke up: Past Perfect.",
+     "notes": {
+      "have opened": "“Have” connects to now. Mum woke up in the past.",
+      "open": "The story is in the past."
+     }
+    },
+    {
+     "id": "choose-3",
+     "type": "choice",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "Yesterday I ___ my friend at the ice rink.",
+     "options": [
+      "met",
+      "had met",
+      "have met"
+     ],
+     "answer": "met",
+     "why": "Past Simple: it is simply the next event, or has a finished time such as “yesterday”.",
+     "notes": {
+      "had met": "There is no second, later past event.",
+      "have met": "“Yesterday” is a finished time."
+     }
+    },
+    {
+     "id": "choose-4",
+     "type": "choice",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "He ___ never skated before, so he fell all the time.",
+     "options": [
+      "had",
+      "has",
+      "was"
+     ],
+     "answer": "had",
+     "why": "His experience before the day he fell.",
+     "notes": {
+      "has": "“Fell” puts us in the past.",
+      "was": "“Was skated” would be passive."
+     }
+    },
+    {
+     "id": "choose-5",
+     "type": "choice",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "First I ___ the door, then I turned on the light.",
+     "options": [
+      "opened",
+      "had opened",
+      "have opened"
+     ],
+     "answer": "opened",
+     "why": "“First… then” already shows the order.",
+     "notes": {
+      "had opened": "The order is clear from “first” and “then”.",
+      "have opened": "These are finished past actions."
+     }
+    },
+    {
+     "id": "choose-6",
+     "type": "choice",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "When I opened the fridge, the cake was gone. Somebody ___ it!",
+     "options": [
+      "had eaten",
+      "has eaten",
+      "eats"
+     ],
+     "answer": "had eaten",
+     "why": "The eating happened before you opened the fridge.",
+     "notes": {
+      "has eaten": "You are telling a past story.",
+      "eats": "This is not a habit."
+     }
+    },
+    {
+     "id": "choose-7",
+     "type": "choice",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "We ran to the bus stop, but the bus ___ already left.",
+     "options": [
+      "had",
+      "has",
+      "did"
+     ],
+     "answer": "had",
+     "why": "It left before we arrived.",
+     "notes": {
+      "has": "We ran in the past.",
+      "did": "“Did” is followed by “leave”, not “left”."
+     }
+    },
+    {
+     "id": "choose-8",
+     "type": "choice",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "It ___ to snow at ten o’clock last night.",
+     "options": [
+      "started",
+      "had started",
+      "has started"
+     ],
+     "answer": "started",
+     "why": "Past Simple: it is simply the next event, or has a finished time such as “yesterday”.",
+     "notes": {
+      "had started": "Nothing else in the sentence happens after it.",
+      "has started": "“Last night” is finished."
+     }
+    },
+    {
+     "id": "choose-9",
+     "type": "choice",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "I ___ the film before, so I knew the ending.",
+     "options": [
+      "had seen",
+      "have seen",
+      "see"
+     ],
+     "answer": "had seen",
+     "why": "Seen before the moment you “knew”.",
+     "notes": {
+      "have seen": "“Knew” is past.",
+      "see": "The story is in the past."
+     }
+    },
+    {
+     "id": "choose-10",
+     "type": "choice",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "After everyone had left, we ___ the washing-up.",
+     "options": [
+      "did",
+      "had done",
+      "have done"
+     ],
+     "answer": "did",
+     "why": "The washing-up is the later event.",
+     "notes": {
+      "had done": "“Had left” is already the earlier one.",
+      "have done": "This is a finished past story."
+     }
+    }
+   ]
+  },
+  "have": {
+   "draw": 1,
+   "items": [
+    {
+     "id": "have-1",
+     "type": "sort",
+     "skill": "haveHad",
+     "level": 2,
+     "prompt": "Which word fills each gap?",
+     "columns": [
+      "have / has",
+      "had"
+     ],
+     "cards": [
+      {
+       "text": "I can’t open the door. I ___ lost my key.",
+       "column": 0,
+       "why": "You can see the result now: have / has."
+      },
+      {
+       "text": "I couldn’t open the door. I ___ lost my key.",
+       "column": 1,
+       "why": "The viewpoint is in the past: had."
+      },
+      {
+       "text": "She wasn’t there. She ___ just gone out.",
+       "column": 1,
+       "why": "The viewpoint is in the past: had."
+      },
+      {
+       "text": "We are full! We ___ eaten too many biscuits.",
+       "column": 0,
+       "why": "You can see the result now: have / has."
+      },
+      {
+       "text": "She isn’t here. She ___ just gone out.",
+       "column": 0,
+       "why": "You can see the result now: have / has."
+      },
+      {
+       "text": "It was the best film I ___ ever seen.",
+       "column": 1,
+       "why": "The viewpoint is in the past: had."
+      }
+     ],
+     "why": "“Have / has” looks from now. “Had” looks from a moment in the past."
+    },
+    {
+     "id": "have-2",
+     "type": "sort",
+     "skill": "haveHad",
+     "level": 2,
+     "prompt": "Which word fills each gap?",
+     "columns": [
+      "have / has",
+      "had"
+     ],
+     "cards": [
+      {
+       "text": "This is the best film I ___ ever seen.",
+       "column": 0,
+       "why": "You can see the result now: have / has."
+      },
+      {
+       "text": "We were full. We ___ eaten too many biscuits.",
+       "column": 1,
+       "why": "The viewpoint is in the past: had."
+      },
+      {
+       "text": "Look! Somebody ___ painted the fence.",
+       "column": 0,
+       "why": "You can see the result now: have / has."
+      },
+      {
+       "text": "The garden looked strange. Somebody ___ cut down the tree.",
+       "column": 1,
+       "why": "The viewpoint is in the past: had."
+      },
+      {
+       "text": "My phone was dead because I ___ forgotten to charge it.",
+       "column": 1,
+       "why": "The viewpoint is in the past: had."
+      },
+      {
+       "text": "I’m nervous. I ___ never spoken in public.",
+       "column": 0,
+       "why": "You can see the result now: have / has."
+      }
+     ],
+     "why": "“Have / has” looks from now. “Had” looks from a moment in the past."
+    }
+   ]
+  },
+  "build": {
+   "draw": 4,
+   "items": [
+    {
+     "id": "order-1",
+     "type": "order",
+     "skill": "wordOrder",
+     "level": 2,
+     "prompt": "Explain why the café was empty.",
+     "words": [
+      "everybody",
+      "had",
+      "gone",
+      "home",
+      "before",
+      "we",
+      "arrived"
+     ],
+     "why": "had gone = earlier than arrived.",
+     "hint": "Find the subject first, then “had”, then the third form.",
+     "also": [
+      "Before we arrived everybody had gone home"
+     ]
+    },
+    {
+     "id": "order-2",
+     "type": "order",
+     "skill": "wordOrder",
+     "level": 2,
+     "prompt": "Ask about your friend’s holiday.",
+     "words": [
+      "had",
+      "you",
+      "ever",
+      "been",
+      "abroad",
+      "before",
+      "that",
+      "summer"
+     ],
+     "why": "Question: Had + subject + ever + V3.",
+     "hint": "Find the subject first, then “had”, then the third form.",
+     "also": [
+      "Before that summer had you ever been abroad"
+     ]
+    },
+    {
+     "id": "order-3",
+     "type": "order",
+     "skill": "wordOrder",
+     "level": 2,
+     "prompt": "Say what you hadn’t done.",
+     "words": [
+      "I",
+      "had",
+      "not",
+      "finished",
+      "my",
+      "project",
+      "by",
+      "Friday"
+     ],
+     "why": "had not + V3, then the deadline.",
+     "hint": "Find the subject first, then “had”, then the third form.",
+     "also": [
+      "By Friday I had not finished my project"
+     ]
+    },
+    {
+     "id": "order-4",
+     "type": "order",
+     "skill": "wordOrder",
+     "level": 2,
+     "prompt": "Tell us about the match.",
+     "words": [
+      "the",
+      "match",
+      "had",
+      "already",
+      "started",
+      "when",
+      "Dad",
+      "switched",
+      "on",
+      "the",
+      "TV"
+     ],
+     "why": "“Already” sits between had and started.",
+     "hint": "Find the subject first, then “had”, then the third form.",
+     "also": [
+      "When Dad switched on the TV the match had already started"
+     ]
+    },
+    {
+     "id": "match-1",
+     "type": "match",
+     "skill": "sequence",
+     "level": 1,
+     "prompt": "Match each situation with what had happened before it.",
+     "pairs": [
+      [
+       "The kitchen was full of smoke.",
+       "Someone had left toast in too long."
+      ],
+      [
+       "My sister was in tears.",
+       "She had just watched a sad ending."
+      ],
+      [
+       "The dog looked very guilty.",
+       "He had chewed a slipper."
+      ],
+      [
+       "We couldn’t get any tickets.",
+       "They had sold out in an hour."
+      ]
+     ],
+     "why": "Each result is in the Past Simple; its cause is one step earlier."
+    },
+    {
+     "id": "match-2",
+     "type": "match",
+     "skill": "sequence",
+     "level": 1,
+     "prompt": "Match each situation with what had happened before it.",
+     "pairs": [
+      [
+       "Tom didn’t want any lunch.",
+       "He had had a huge breakfast."
+      ],
+      [
+       "The teacher was surprised.",
+       "Everyone had done the homework."
+      ],
+      [
+       "Our neighbours looked very brown.",
+       "They had spent a month in Spain."
+      ],
+      [
+       "I couldn’t send the message.",
+       "My battery had died."
+      ]
+     ],
+     "why": "“Had had” is correct: had + the third form of “have”."
+    }
+   ]
+  },
+  "story": {
+   "ordered": true,
+   "items": [
+    {
+     "id": "story-1",
+     "type": "gap",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "On the first day of the holidays I ___ (wake) up at eleven.",
+     "answers": [
+      "woke"
+     ],
+     "why": "The first event of the story: Past Simple.",
+     "hint": "Is this the next event, or something that happened earlier?"
+    },
+    {
+     "id": "story-2",
+     "type": "gap",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "The flat was quiet. Everybody ___ (already / leave).",
+     "answers": [
+      "had already left"
+     ],
+     "why": "They left before you woke up.",
+     "hint": "Is this the next event, or something that happened earlier?"
+    },
+    {
+     "id": "story-3",
+     "type": "gap",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "I ___ (go) to the kitchen to make breakfast.",
+     "answers": [
+      "went"
+     ],
+     "why": "The next step in the story.",
+     "hint": "Is this the next event, or something that happened earlier?"
+    },
+    {
+     "id": "story-4",
+     "type": "gap",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "There was no milk because my brother ___ (drink) it all.",
+     "answers": [
+      "had drunk"
+     ],
+     "why": "drink → drank → drunk. He did it earlier.",
+     "hint": "Is this the next event, or something that happened earlier?"
+    },
+    {
+     "id": "story-5",
+     "type": "gap",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "So I put on my coat and ___ (run) to the shop.",
+     "answers": [
+      "ran"
+     ],
+     "why": "One action after another.",
+     "hint": "Is this the next event, or something that happened earlier?"
+    },
+    {
+     "id": "story-6",
+     "type": "gap",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "At the shop I put my hand in my pocket. I ___ (forget) my card!",
+     "answers": [
+      "had forgotten"
+     ],
+     "why": "The forgetting happened back at home.",
+     "hint": "Is this the next event, or something that happened earlier?"
+    },
+    {
+     "id": "story-7",
+     "type": "gap",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "When I got back, I ___ (see) that the door was locked.",
+     "answers": [
+      "saw"
+     ],
+     "why": "You saw it when you got back.",
+     "hint": "Is this the next event, or something that happened earlier?"
+    },
+    {
+     "id": "story-8",
+     "type": "gap",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "I ___ (leave) my keys on the kitchen table.",
+     "answers": [
+      "had left"
+     ],
+     "why": "You left them there before going out.",
+     "hint": "Is this the next event, or something that happened earlier?"
+    },
+    {
+     "id": "story-9",
+     "type": "gap",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "I called Mum, but she ___ (not / take) her phone with her.",
+     "answers": [
+      "had not taken"
+     ],
+     "why": "She left without it before you called.",
+     "hint": "Is this the next event, or something that happened earlier?"
+    },
+    {
+     "id": "story-10",
+     "type": "gap",
+     "skill": "tense",
+     "level": 2,
+     "prompt": "By the time she came home, I ___ (read) every poster in the hallway. Twice.",
+     "answers": [
+      "had read"
+     ],
+     "why": "“By the time” + Past Perfect.",
+     "hint": "Is this the next event, or something that happened earlier?"
+    }
+   ]
+  },
+  "mistakes": {
+   "draw": 5,
+   "items": [
+    {
+     "id": "fix-1",
+     "type": "spot",
+     "skill": "mistakes",
+     "level": 2,
+     "sentence": "When I arrived, the lesson has already started.",
+     "wrong": [
+      5
+     ],
+     "fix": [
+      "had"
+     ],
+     "why": "A past story needs “had”, not “has”."
+    },
+    {
+     "id": "fix-2",
+     "type": "spot",
+     "skill": "mistakes",
+     "level": 2,
+     "sentence": "She had went home before I called.",
+     "wrong": [
+      2
+     ],
+     "fix": [
+      "gone"
+     ],
+     "why": "go → went → gone. After “had” use the third form."
+    },
+    {
+     "id": "fix-3",
+     "type": "spot",
+     "skill": "mistakes",
+     "level": 2,
+     "sentence": "By the time we got there, they had ate everything.",
+     "wrong": [
+      9
+     ],
+     "fix": [
+      "eaten"
+     ],
+     "why": "eat → ate → eaten."
+    },
+    {
+     "id": "fix-4",
+     "type": "spot",
+     "skill": "mistakes",
+     "level": 2,
+     "sentence": "Yesterday I had gone to the cinema with Olha.",
+     "wrong": [
+      2,
+      3
+     ],
+     "fix": [
+      "went"
+     ],
+     "why": "Only one past time and nothing later: Past Simple."
+    },
+    {
+     "id": "fix-5",
+     "type": "spot",
+     "skill": "mistakes",
+     "level": 2,
+     "sentence": "I was hungry because I haven’t eaten breakfast.",
+     "wrong": [
+      5
+     ],
+     "fix": [
+      "had not",
+      "hadn’t"
+     ],
+     "why": "“Was hungry” is past, so “hadn’t eaten”."
+    },
+    {
+     "id": "fix-6",
+     "type": "gap",
+     "skill": "mistakes",
+     "level": 2,
+     "prompt": "Correct the whole question: “Did you had seen him before the party?”",
+     "answers": [
+      "Had you seen him before the party?",
+      "Before the party had you seen him",
+      "Did you see him before the party"
+     ],
+     "why": "Past Perfect questions start with “Had”; “did” is not needed.",
+     "hint": "Which word should start the question?",
+     "placeholder": "Write the correct question"
+    }
+   ]
+  },
+  "listen": {
+   "draw": 3,
+   "items": [
+    {
+     "id": "listen-1",
+     "type": "choice",
+     "skill": "listening",
+     "level": 2,
+     "prompt": "Did they see the beginning?",
+     "options": [
+      "No, they missed it.",
+      "Yes, they saw it."
+     ],
+     "answer": "No, they missed it.",
+     "why": "The film had started before they got there.",
+     "audio": "When we got to the cinema, the film had started.",
+     "hint": "Listen for the short “had” sound, often just ’d."
+    },
+    {
+     "id": "listen-2",
+     "type": "choice",
+     "skill": "listening",
+     "level": 2,
+     "prompt": "Did they see the beginning?",
+     "options": [
+      "Yes, they saw it.",
+      "No, they missed it."
+     ],
+     "answer": "Yes, they saw it.",
+     "why": "“Started” without “had”: it began when they got there.",
+     "audio": "When we got to the cinema, the film started.",
+     "hint": "Listen for the short “had” sound, often just ’d."
+    },
+    {
+     "id": "listen-3",
+     "type": "choice",
+     "skill": "listening",
+     "level": 2,
+     "prompt": "Why only a coffee?",
+     "options": [
+      "Lunch was before ordering.",
+      "Lunch came after the coffee."
+     ],
+     "answer": "Lunch was before ordering.",
+     "why": "“I’d already had” = I had already had.",
+     "audio": "I’d already had lunch, so I only ordered a coffee.",
+     "hint": "Listen for the short “had” sound, often just ’d."
+    },
+    {
+     "id": "listen-4",
+     "type": "choice",
+     "skill": "listening",
+     "level": 2,
+     "prompt": "What woke Nina, or nearly did?",
+     "options": [
+      "The bell, soon after she fell asleep.",
+      "The bell, before she went to bed."
+     ],
+     "answer": "The bell, soon after she fell asleep.",
+     "why": "“Had just fallen asleep” came right before the bell.",
+     "audio": "Nina had just fallen asleep when the doorbell rang.",
+     "hint": "Listen for the short “had” sound, often just ’d."
+    },
+    {
+     "id": "listen-5",
+     "type": "choice",
+     "skill": "listening",
+     "level": 2,
+     "prompt": "Did the police see the thief?",
+     "options": [
+      "No, he was already gone.",
+      "Yes, they watched him leave."
+     ],
+     "answer": "No, he was already gone.",
+     "why": "He disappeared before they arrived.",
+     "audio": "By the time the police arrived, the thief had disappeared.",
+     "hint": "Listen for the short “had” sound, often just ’d."
+    }
+   ]
+  },
+  "talk": {
+   "ordered": true,
+   "items": [
+    {
+     "id": "talk-1",
+     "type": "choice",
+     "skill": "speaking",
+     "level": 2,
+     "prompt": "Choose your reply.",
+     "options": [
+      "I’d been to a wedding and hadn’t slept.",
+      "I have been to a wedding and haven’t slept.",
+      "I go to a wedding and don’t sleep."
+     ],
+     "answer": "I’d been to a wedding and hadn’t slept.",
+     "why": "Both events were before Monday.",
+     "notes": {
+      "I have been to a wedding and haven’t slept.": "Max is asking about Monday, not about now.",
+      "I go to a wedding and don’t sleep.": "That sounds like a habit."
+     },
+     "chat": [
+      [
+       "Max",
+       "You looked exhausted on Monday. What happened?"
+      ]
+     ]
+    },
+    {
+     "id": "talk-2",
+     "type": "choice",
+     "skill": "speaking",
+     "level": 2,
+     "prompt": "Choose your reply.",
+     "options": [
+      "By the time I finished work, it had started.",
+      "By the time I had finished work, it starts.",
+      "By the time I finish work, it had started."
+     ],
+     "answer": "By the time I finished work, it had started.",
+     "why": "“By the time” + Past Simple, then Past Perfect.",
+     "notes": {
+      "By the time I had finished work, it starts.": "“Starts” is present.",
+      "By the time I finish work, it had started.": "“Finish” is present."
+     },
+     "chat": [
+      [
+       "Lina",
+       "Why didn’t you come to the concert?"
+      ],
+      [
+       "You",
+       "I wanted to!"
+      ],
+      [
+       "Lina",
+       "So?"
+      ]
+     ]
+    },
+    {
+     "id": "role-1",
+     "type": "scenario",
+     "skill": "speaking",
+     "level": 3,
+     "setup": "You are very late for your English lesson. Explain yourself.",
+     "why": "Past Perfect gives the reasons; Past Simple tells what happened next.",
+     "steps": [
+      {
+       "who": "Teacher",
+       "say": "It’s half past ten. The lesson started at ten!",
+       "replies": [
+        {
+         "text": "I’m so sorry. I had missed my bus.",
+         "ok": true,
+         "note": "Good: the bus left before you arrived."
+        },
+        {
+         "text": "I’m so sorry. I have missed my bus yesterday.",
+         "ok": false,
+         "note": "“Yesterday” cannot go with “have missed”."
+        },
+        {
+         "text": "I’m so sorry. I miss my bus.",
+         "ok": false,
+         "note": "That sounds like something that happens every day."
+        }
+       ]
+      },
+      {
+       "who": "Teacher",
+       "say": "The next bus came after eight minutes. What else?",
+       "replies": [
+        {
+         "text": "When I got on it, I realised I had left my bag at home.",
+         "ok": true,
+         "note": "Two times, clearly ordered."
+        },
+        {
+         "text": "When I had got on it, I had realised I left my bag.",
+         "ok": false,
+         "note": "The bag was left earlier than you realised it, not the other way round."
+        },
+        {
+         "text": "When I get on it, I realised I leave my bag.",
+         "ok": false,
+         "note": "Keep the story in the past."
+        }
+       ]
+      },
+      {
+       "who": "Teacher",
+       "say": "Had you done your homework, at least?",
+       "replies": [
+        {
+         "text": "Yes, I had. I’d finished it the night before.",
+         "ok": true,
+         "note": "Short answer: Yes, I had."
+        },
+        {
+         "text": "Yes, I did. I have finished it last night.",
+         "ok": false,
+         "note": "Answer “Had you…?” with “had”."
+        },
+        {
+         "text": "Yes, I was. I had finish it.",
+         "ok": false,
+         "note": "had + the third form: finished."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "boss": {
+   "items": [
+    {
+     "id": "boss-1",
+     "type": "produce",
+     "skill": "speaking",
+     "level": 3,
+     "prompt": "When I got home, I couldn’t believe my eyes. What had happened? Who had done it? How did it end? Tell it in one minute.",
+     "placeholder": "When I got home…",
+     "checklist": [
+      "had / hadn’t at least three times",
+      "by the time",
+      "already, just or never",
+      "because",
+      "used to"
+     ],
+     "why": "Checked by your teacher."
+    }
+   ]
+  },
+  "challenge": {
+   "timed": 60,
+   "intro": "How many can you get right in one minute?",
+   "from": [
+    "first",
+    "choose"
+   ],
+   "items": []
+  }
+ }
+}

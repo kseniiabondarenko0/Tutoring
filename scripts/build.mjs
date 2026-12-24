@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { markdownToDoc, esc } from './lib/markdown.mjs';
+import { checkBank, bankText } from './lib/exercises.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -121,6 +122,16 @@ lessons.forEach((l, i) => {
 });
 
 // ───────────────────────────── render ─────────────────────────────
+// exercise banks: exercises.json next to a lesson, checked here and shipped as exercises.js
+const banks = new Map();
+for (const l of lessons) {
+  const file = path.join(l.dir, 'exercises.json');
+  const bank = readJson(file);
+  if (!bank) continue;
+  checkBank(bank, l.id).forEach((m) => err(`${rel(file)}: ${m}`));
+  banks.set(l.id, bank);
+}
+
 const searchIndex = {};
 const rendered = new Map(); // id → html (for md lessons)
 
@@ -159,6 +170,8 @@ ${doc.html}
   } else {
     searchIndex[l.id] = stripHtml(raw);
   }
+  // exercise text lives in exercises.json, so add it to the full-text search
+  if (banks.has(l.id)) searchIndex[l.id] += ' ' + bankText(banks.get(l.id));
   searchIndex[l.id] = searchIndex[l.id].slice(0, 40000);
 }
 
@@ -190,7 +203,8 @@ for (const l of lessons) {
     // copy any assets that sit next to the markdown (images etc.)
     copyDir(l.dir, out, (a) => !/(lesson\.json|content\.md)$/.test(a));
   } else {
-    copyDir(l.dir, out, (a) => !a.endsWith('lesson.json'));
+    copyDir(l.dir, out, (a) => !/(lesson|exercises)\.json$/.test(a));
+    if (banks.has(l.id)) fs.writeFileSync(path.join(out, 'exercises.js'), `window.TUTORING_EXERCISES=${JSON.stringify(banks.get(l.id))};\n`);
     const target = path.join(out, l.entry);
     if (l.entry.endsWith('.html')) {
       let html = fs.readFileSync(target, 'utf8');

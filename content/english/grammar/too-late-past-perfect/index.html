@@ -10,6 +10,8 @@
 
 :root{--paper:#F2F0EC;--card:#FCFBF9;--ink:#2E2621;--soft:#6B5A4C;--sepia:#1F3D4A;--lake:#2B6A6C;--rose:#A63446;--line:#D6D3CC;--ok:#4F7A4A;--okbg:#E4EEDC;--bad:#A9473C;--badbg:#F6DFD9}
 @media (prefers-color-scheme:dark){:root{--paper:#1E1A17;--card:#28221E;--ink:#F0E6D6;--soft:#B9A893;--sepia:#A5CBD6;--lake:#7DBDB8;--rose:#EE93A0;--line:#43392F;--ok:#9BCB8F;--okbg:#2B3A27;--bad:#E08A7C;--badbg:#45282299}}
+:root[data-theme=light]{--paper:#F2F0EC;--card:#FCFBF9;--ink:#2E2621;--soft:#6B5A4C;--sepia:#1F3D4A;--lake:#2B6A6C;--rose:#A63446;--line:#D6D3CC;--ok:#4F7A4A;--okbg:#E4EEDC;--bad:#A9473C;--badbg:#F6DFD9}
+:root[data-theme=dark]{--paper:#1E1A17;--card:#28221E;--ink:#F0E6D6;--soft:#B9A893;--sepia:#A5CBD6;--lake:#7DBDB8;--rose:#EE93A0;--line:#43392F;--ok:#9BCB8F;--okbg:#2B3A27;--bad:#E08A7C;--badbg:#45282299}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .4em}
@@ -196,10 +198,13 @@ a.btn{display:inline-block;text-decoration:none}
 .ext a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .ext a:hover,.ext a:focus-visible{border-color:var(--lake);box-shadow:0 0 0 2px var(--lake)}
 .ext b{display:block;font-family:Fraunces,serif;font-size:1.15rem}.ext i{font-style:normal;color:var(--soft);font-size:.9rem}
+section.s{scroll-margin-top:56px;padding-left:20px;padding-right:20px}
+nav.top [data-ex-progress]{position:sticky;right:0;margin-left:auto;background-color:var(--paper)}
 </style>
+<link rel="stylesheet" href="../../assets/exercises/engine.css">
 </head>
 <body>
-<nav class="top" aria-label="Lesson sections"><div class="wrap" id="navlinks"><a href="#warmup">1 · Warm-up</a><a href="#rule">2 · Rule</a><a href="#first">3 · What first?</a><a href="#form">4 · Form</a><a href="#choose">5 · Simple or Perfect</a><a href="#have">6 · have or had</a><a href="#story">7 · Story</a><a href="#mistakes">8 · Mistakes</a><a href="#speak">9 · Speaking</a><a href="#boss">10 · Final Boss</a><a href="#homework">11 · Homework</a></div><div class="bar" id="bar"></div></nav>
+<nav class="top" aria-label="Lesson sections"><div class="wrap" id="navlinks"><a href="#warmup">1 · Warm-up</a><a href="#rule">2 · Rule</a><a href="#first">3 · What first?</a><a href="#form">4 · Form</a><a href="#choose">5 · Simple or Perfect</a><a href="#have">6 · have or had</a><a href="#build">7 · Build</a><a href="#listen">8 · Listen</a><a href="#story">9 · Story</a><a href="#mistakes">10 · Mistakes</a><a href="#talk">11 · Dialogue</a><a href="#speak">12 · Speaking</a><a href="#boss">13 · Final Boss</a><a href="#challenge">14 · Challenge</a><a href="#summary">15 · Summary</a><a href="#homework">16 · Homework</a><span data-ex-progress></span></div><div class="bar" id="bar"></div></nav>
 <header class="hero wrap">
 <div class="stamp"><div>TRAIN<b>18:00</b>had left</div></div>
 <div class="mono">English · B1 · Past Perfect, part 2</div>
@@ -223,46 +228,68 @@ a.btn{display:inline-block;text-decoration:none}
 </section>
 <section class="s wrap" id="first">
 <div class="shead"><span class="num">03</span><h2>What happened first?</h2></div>
-<p class="instr">Read and choose the event that happened <b>first</b>. Look carefully at 1 and 2.</p>
-<div class="task"><div class="mc" id="first1"></div><div class="row"><button class="btn" data-check="first1">Check</button><button class="btn ghost" data-clear="first1">↺ Reset</button><span class="score" id="first1Score"></span></div></div>
-</section>
+<p class="instr">Read and choose the event that happened <b>first</b>. Careful: some sentences have no “had” at all.</p>
+<div data-set="first"></div></section>
 <section class="s wrap" id="form">
 <div class="shead"><span class="num">04</span><h2>had + V3</h2></div>
 <p class="instr">Write the Past Perfect. Say the whole sentence aloud.</p>
-<div class="task"><div class="fix" id="form1"></div><div class="row"><button class="btn" data-wcheck="form1">Check</button><button class="btn ghost" data-wclear="form1">↺ Reset</button><span class="score" id="form1Score"></span></div></div><div class="ext"><a href="https://agendaweb.org/exercises/verbs/past-perfect/write-1.htm" target="_blank" rel="noopener"><span class="mono">AgendaWeb ↗</span><b>Past perfect: write</b><i>Type the correct forms</i></a></div>
+<div data-set="form"></div><div class="ext"><a href="https://agendaweb.org/exercises/verbs/past-perfect/write-1.htm" target="_blank" rel="noopener"><span class="mono">AgendaWeb ↗</span><b>Past perfect: write</b><i>Type the correct forms</i></a></div>
 </section>
 <section class="s wrap" id="choose">
 <div class="shead"><span class="num">05</span><h2>Past Simple or Past Perfect?</h2></div>
 <p class="instr">Choose, then explain: which action was earlier?</p>
-<div class="task"><div class="mc" id="mc"></div><div class="row"><button class="btn" data-check="mc">Check</button><button class="btn ghost" data-clear="mc">↺ Reset</button><span class="score" id="mcScore"></span></div></div><div class="ext"><a href="https://wordwall.net/resource/13522800/past-perfect-simple-past-simple" target="_blank" rel="noopener"><span class="mono">Wordwall ↗</span><b>Quiz: 10 questions</b><i>Past Simple or Past Perfect</i></a><a href="https://agendaweb.org/exercises/verbs/past-perfect/past-simple-past-perfect.htm" target="_blank" rel="noopener"><span class="mono">AgendaWeb ↗</span><b>Past simple vs past perfect</b><i>More of the same, if you want a rematch</i></a></div>
+<div data-set="choose"></div><div class="ext"><a href="https://wordwall.net/resource/13522800/past-perfect-simple-past-simple" target="_blank" rel="noopener"><span class="mono">Wordwall ↗</span><b>Quiz: 10 questions</b><i>Past Simple or Past Perfect</i></a><a href="https://agendaweb.org/exercises/verbs/past-perfect/past-simple-past-perfect.htm" target="_blank" rel="noopener"><span class="mono">AgendaWeb ↗</span><b>Past simple vs past perfect</b><i>More of the same, if you want a rematch</i></a></div>
 </section>
 <section class="s wrap" id="have">
 <div class="shead"><span class="num">06</span><h2>I have lost it. I had lost it.</h2></div>
-<p class="instr"><b>have / has</b> + V3 is about now. <b>had</b> + V3 is about a moment in the past.</p>
-<div class="task"><div class="mc" id="hv"></div><div class="row"><button class="btn" data-check="hv">Check</button><button class="btn ghost" data-clear="hv">↺ Reset</button><span class="score" id="hvScore"></span></div></div>
+<p class="instr"><b>have / has</b> + V3 is about now. <b>had</b> + V3 is about a moment in the past. Sort the sentences.</p>
+<div data-set="have"></div></section>
+<section class="s wrap" id="build">
+<div class="shead"><span class="num">07</span><h2>Build it</h2></div>
+<p class="instr">Put the words in order, then connect causes and results.</p>
+<div data-set="build"></div>
+</section>
+<section class="s wrap" id="listen">
+<div class="shead"><span class="num">08</span><h2>Did you hear “had”?</h2></div>
+<p class="instr">Listen, then answer. The voice is your browser’s own.</p>
+<div data-set="listen"></div>
 </section>
 <section class="s wrap" id="story">
-<div class="shead"><span class="num">07</span><h2>The worst first day of the holidays</h2></div>
+<div class="shead"><span class="num">09</span><h2>The worst first day of the holidays</h2></div>
 <p class="instr">Read the story line by line. Write the verb in the Past Simple <b>or</b> the Past Perfect.</p>
-<div class="task"><div class="fix" id="story1"></div><div class="row"><button class="btn" data-wcheck="story1">Check</button><button class="btn ghost" data-wclear="story1">↺ Reset</button><span class="score" id="story1Score"></span></div></div><p class="hand">Now close the page and retell it.</p>
+<div data-set="story"></div><p class="hand">Now close the page and retell it.</p>
 </section>
 <section class="s wrap" id="mistakes">
-<div class="shead"><span class="num">08</span><h2>Find the mistake</h2></div>
-<p class="instr">Every sentence has one mistake. Write the correct sentence.</p>
-<div class="task"><div class="fix" id="fix"></div><div class="row"><button class="btn" data-wcheck="fix">Check</button><button class="btn ghost" data-wclear="fix">↺ Reset</button><span class="score" id="fixScore"></span></div></div>
+<div class="shead"><span class="num">10</span><h2>Find the mistake</h2></div>
+<p class="instr">Every sentence has one mistake. Find it and fix it.</p>
+<div data-set="mistakes"></div></section>
+<section class="s wrap" id="talk">
+<div class="shead"><span class="num">11</span><h2>Talk your way out</h2></div>
+<p class="instr">Choose what you would say.</p>
+<div data-set="talk"></div>
 </section>
 <section class="s wrap" id="speak">
-<div class="shead"><span class="num">09</span><h2>Good excuse!</h2></div>
+<div class="shead"><span class="num">12</span><h2>Good excuse!</h2></div>
 <p class="instr">You are in trouble. Open a card and explain what <b>had happened</b>. Give at least two reasons.</p>
 <div class="task"><div class="flips" id="exc"></div><div class="row"><span class="timer" data-sec="480"></span><button class="btn ghost" data-reset="exc">↺ Reset cards</button></div></div><div class="ext"><a href="https://wordwall.net/resource/2986519/past-perfect-finish-the-sentence" target="_blank" rel="noopener"><span class="mono">Wordwall ↗</span><b>Finish the sentence</b><i>Speaking cards: “I couldn't sleep because…”</i></a><a href="https://wordwall.net/resource/93059640/%D0%B0%D0%BD%D0%B3%D0%BB%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B0/focus" target="_blank" rel="noopener"><span class="mono">Wordwall ↗</span><b>Questions about you</b><i>8 speaking cards with Past Perfect</i></a></div>
 </section>
 <section class="s wrap" id="boss">
-<div class="shead"><span class="num">10</span><h2>🏆 Final Boss: everything went wrong</h2></div>
+<div class="shead"><span class="num">13</span><h2>🏆 Final Boss: everything went wrong</h2></div>
 <p class="instr">Tell the story of a terrible day in one minute. Write notes first: they light up the list.</p>
-<div class="boss"><h3>When I got home, I couldn't believe my eyes.</h3><p>What had happened? Who had done it? How did it end?</p><textarea id="bossText" aria-label="Your notes" placeholder="When I got home…"></textarea><div class="checks"><div data-c="had">had / hadn't, three times</div><div data-c="by">by the time</div><div data-c="al">already / just / never</div><div data-c="be">because</div><div data-c="us">used to</div></div><div class="row"><span class="timer" data-sec="60"></span><span id="bossWin" style="font-family:Fraunces,serif;font-style:italic"></span></div></div>
+<div data-set="boss"></div><div class="row"><span class="timer" data-sec="60"></span></div>
+</section>
+<section class="s wrap" id="challenge">
+<div class="shead"><span class="num">14</span><h2>60-second round</h2></div>
+<p class="instr">Quick decisions. No explanations until you stop.</p>
+<div data-set="challenge"></div>
+</section>
+<section class="s wrap" id="summary">
+<div class="shead"><span class="num">15</span><h2>Where you are</h2></div>
+<p class="instr">What you know, and what to practise again.</p>
+<div data-ex-summary></div>
 </section>
 <section class="s wrap" id="homework">
-<div class="shead"><span class="num">11</span><h2>Homework</h2></div>
+<div class="shead"><span class="num">16</span><h2>Homework</h2></div>
 <p class="instr">Choose one.</p>
 <div class="task"><div class="tabs" id="hwTabs"><button class="on" data-hw="0">🟢 Easy</button><button data-hw="1">🟡 Medium</button><button data-hw="2">🔴 Challenge</button></div>
 <div class="hw on"><h3>Finish six sentences</h3><p class="instr">Use the Past Perfect.</p><ol><li>I was late because…</li><li>By the time I got up,…</li><li>The room was a mess because…</li><li>I was happy because…</li><li>When I opened my bag,…</li><li>I had never … before.</li></ol></div>
@@ -272,9 +299,8 @@ a.btn{display:inline-block;text-decoration:none}
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,]/g,"").replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"cannot").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'s\b/g," is").replace(/'ll\b/g," will").replace(/'d\b/g," had").replace(/\s+/g," ").trim();
 
-const D={"warm": [["When were you too late for something?", "When I got there, … had already…"], ["What had you already done by 9 o'clock this morning?", "By 9 o'clock I had already…"], ["What did you use to do in winter when you were little?", "I used to…"], ["Think of your last trip. Had you been there before?", "Yes, I had. / No, I'd never been there before."]], "first1": [["When I got to the station, the train had left.", ["The train left.", "I got to the station."], "The train left."], ["When I got to the station, the train left.", ["I got to the station.", "The train left."], "I got to the station."], ["Mum was angry because I had broken her mug.", ["I broke the mug.", "Mum got angry."], "I broke the mug."], ["I put on my coat after I had found my keys.", ["I found my keys.", "I put on my coat."], "I found my keys."], ["By the time we sat down, Dad had eaten all the biscuits.", ["Dad ate the biscuits.", "We sat down."], "Dad ate the biscuits."], ["She recognised him because she had seen his photo.", ["She saw his photo.", "She recognised him."], "She saw his photo."], ["When the film ended, we went home.", ["The film ended.", "We went home."], "The film ended."], ["The streets were white because it had snowed all night.", ["It snowed.", "The streets were white."], "It snowed."]], "mc": [["When we ___ home, somebody had already decorated the tree.", ["got", "had got", "have got"], "got"], ["By the time Mum woke up, we ___ all the presents.", ["had opened", "have opened", "open"], "had opened"], ["Yesterday I ___ my friend at the ice rink.", ["met", "had met", "have met"], "met"], ["He ___ never skated before, so he fell all the time.", ["had", "has", "was"], "had"], ["First I ___ the door, then I turned on the light.", ["opened", "had opened", "have opened"], "opened"], ["When I opened the fridge, the cake was gone. Somebody ___ it!", ["had eaten", "has eaten", "eats"], "had eaten"], ["We ran to the bus stop, but the bus ___ already left.", ["had", "has", "did"], "had"], ["It ___ to snow at ten o'clock last night.", ["started", "had started", "has started"], "started"], ["I ___ the film before, so I knew the ending.", ["had seen", "have seen", "see"], "had seen"], ["After everyone had left, we ___ the washing-up.", ["did", "had done", "have done"], "did"]], "hv": [["I can't open the door. I ___ lost my key.", ["have", "had"], "have"], ["I couldn't open the door. I ___ lost my key.", ["had", "have"], "had"], ["She isn't here. She ___ just gone out.", ["has", "had"], "has"], ["She wasn't there. She ___ just gone out.", ["had", "has"], "had"], ["We are full! We ___ eaten too many biscuits.", ["have", "had"], "have"], ["We were full. We ___ eaten too many biscuits.", ["had", "have"], "had"], ["This is the best film I ___ ever seen.", ["have", "had"], "have"], ["It was the best film I ___ ever seen.", ["had", "have"], "had"]], "exc": [["You came to school an hour late.", "The bus had… / I hadn't…"], ["You forgot your best friend's birthday.", "I had… / I'd never…"], ["Your homework is wet.", "My dog had… / Somebody had…"], ["The birthday cake disappeared before the party.", "By the time the guests came,…"], ["You didn't answer ten phone calls.", "I had left… / My phone had…"], ["You came home with a cat.", "Somebody had… / I had always…"]]},W={"form1": [["The shop was closed. I ___ (forget) it was Sunday.", ["had forgotten"]], ["Her hands were cold because she ___ (lose) her gloves.", ["had lost"]], ["We ___ (not / see) snow before that winter.", ["had not seen"]], ["___ (you / eat) before you left the house?", ["had you eaten"]], ["By six o'clock it ___ (get) dark.", ["had got", "had gotten"]], ["He was tired because he ___ (not / sleep) well.", ["had not slept"]], ["I knew the story because I ___ (read) the book.", ["had read"]], ["They ___ (already / go) to bed when I called.", ["had already gone"]], ["She ___ (never / fly) before that trip.", ["had never flown"]], ["The cake was perfect. Grandma ___ (make) it herself.", ["had made"]]], "story1": [["On the first day of the holidays I ___ (wake) up at eleven.", ["woke"]], ["The flat was quiet. Everybody ___ (already / leave).", ["had already left"]], ["I ___ (go) to the kitchen to make breakfast.", ["went"]], ["There was no milk because my brother ___ (drink) it all.", ["had drunk"]], ["So I put on my coat and ___ (run) to the shop.", ["ran"]], ["At the shop I put my hand in my pocket. I ___ (forget) my card!", ["had forgotten"]], ["When I got back, I ___ (see) that the door was locked.", ["saw"]], ["I ___ (leave) my keys on the kitchen table.", ["had left"]], ["I called Mum, but she ___ (not / take) her phone with her.", ["had not taken"]], ["By the time she came home, I ___ (read) every poster in the hallway. Twice.", ["had read"]]], "fix": [["When I arrived, the lesson has already started.", ["when i arrived the lesson had already started", "the lesson had already started when i arrived"]], ["She had went home before I called.", ["she had gone home before i called","before i called she had gone home","before i called she had already gone home"]], ["By the time we got there, they had ate everything.", ["by the time we got there they had eaten everything","they had eaten everything by the time we got there"]], ["Yesterday I had gone to the cinema with Olha.", ["yesterday i went to the cinema with olha","i went to the cinema with olha yesterday","i went to the cinema yesterday with olha","yesterday i went with olha to the cinema","i went with olha to the cinema yesterday"]], ["Did you had seen him before the party?", ["had you seen him before the party","before the party had you seen him","did you see him before the party"]], ["I was hungry because I haven't eaten breakfast.", ["i was hungry because i had not eaten breakfast","because i had not eaten breakfast i was hungry","i was hungry because i did not eat breakfast"]]]};
+const D={"warm": [["When were you too late for something?", "When I got there, … had already…"], ["What had you already done by 9 o'clock this morning?", "By 9 o'clock I had already…"], ["What did you use to do in winter when you were little?", "I used to…"], ["Think of your last trip. Had you been there before?", "Yes, I had. / No, I'd never been there before."]],"exc": [["You came to school an hour late.", "The bus had… / I hadn't…"], ["You forgot your best friend's birthday.", "I had… / I'd never…"], ["Your homework is wet.", "My dog had… / Somebody had…"], ["The birthday cake disappeared before the party.", "By the time the guests came,…"], ["You didn't answer ten phone calls.", "I had left… / My phone had…"], ["You came home with a cat.", "Somebody had… / I had always…"]]};
 function flips(id,data,front,back){$("#"+id).innerHTML=data.map(d=>`<button class="flip"><div class="in"><div class="f">${front(d)}</div><div class="b">${back(d)}</div></div></button>`).join("");}
 document.addEventListener("click",e=>{const f=e.target.closest(".flip");if(f)f.classList.toggle("on");const r=e.target.closest("[data-reset]");if(r)$$(".flip",$("#"+r.dataset.reset)).forEach(x=>x.classList.remove("on"));});
 
@@ -283,25 +309,15 @@ $$(".timer").forEach(t=>{let sec=+t.dataset.sec,left=sec,iv=null;const fmt=s=>`$
  go.onclick=()=>{if(iv){clearInterval(iv);iv=null;go.textContent="Start";return}if(left<=0)left=sec;t.classList.remove("done");go.textContent="Pause";iv=setInterval(()=>{left--;out.textContent=fmt(left);if(left<=0){clearInterval(iv);iv=null;go.textContent="Start";t.classList.add("done");out.textContent="Time!"}},1000)};
  rs.onclick=()=>{clearInterval(iv);iv=null;left=sec;out.textContent=fmt(sec);go.textContent="Start";t.classList.remove("done")};});
 
-const optHtml=o=>`<div class="opts">${shuffle(o).map(x=>`<button>${x}</button>`).join("")}</div>`;
-function wire(id){$$("#"+id+" .opts button").forEach(b=>b.onclick=()=>{$$("button",b.parentNode).forEach(x=>x.classList.remove("sel","ok","bad"));b.classList.add("sel")});}
-const q=(i,text,opts,a)=>`<div class="q" data-a="${a}"><p><span class="n">${i+1}.</span>${text}</p>${optHtml(opts)}</div>`;
 
 
 for(const id of ["warm","exc"])flips(id,D[id],d=>`${d[0]}<small>click for help</small>`,d=>`<em>${d[1]}</em>`);
-D.hv=shuffle(D.hv);
-for(const id of ["first1","mc","hv"]){$("#"+id).innerHTML=D[id].map((d,i)=>q(i,d[0],d[1],d[2])).join("");wire(id)}
-$$("[data-check]").forEach(b=>b.onclick=()=>{const id=b.dataset.check;let ok=0,qs=$$("#"+id+" .q");qs.forEach(x=>{const s=$(".sel,.ok,.bad",x);$$("button",x).forEach(y=>y.classList.remove("ok","bad"));if(!s)return;if(s.textContent===x.dataset.a){s.classList.add("ok");ok++}else s.classList.add("bad")});$("#"+id+"Score").textContent=`${ok} / ${qs.length}`+(ok===qs.length?" — sorted! 🎉":"");});
-$$("[data-clear]").forEach(b=>b.onclick=()=>{const id=b.dataset.clear;$$("#"+id+" .opts button").forEach(x=>x.classList.remove("sel","ok","bad"));$("#"+id+"Score").textContent=""});
 
-for(const id in W)$("#"+id).innerHTML=W[id].map((g,i)=>`<div class="q"><div><span class="n">${i+1}.</span>${g[0]}</div><input aria-label="Answer ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${id==="fix"?"Correct sentence":"Write the verb"}"></div>`).join("");
-$$("[data-wcheck]").forEach(b=>b.onclick=()=>{const id=b.dataset.wcheck;let ok=0;$$("#"+id+" input").forEach((inp,i)=>{inp.classList.remove("ok","bad");if(!inp.value.trim())return;const good=W[id][i][1].includes(norm(inp.value));inp.classList.add(good?"ok":"bad");if(good)ok++});$("#"+id+"Score").textContent=`${ok} / ${W[id].length}`+(ok===W[id].length?" — sorted! 🎉":"")});
-$$("[data-wclear]").forEach(b=>b.onclick=()=>{const id=b.dataset.wclear;$$("#"+id+" input").forEach(i=>{i.value="";i.classList.remove("ok","bad")});$("#"+id+"Score").textContent=""});
-const tests={had:v=>(v.match(/\bhad(n't)?\b/gi)||[]).length>=3,by:v=>/\bby the time\b/i.test(v),al:v=>/\b(already|just|never)\b/i.test(v),be:v=>/\bbecause\b/i.test(v),us:v=>/\bused to\b/i.test(v)};
-$("#bossText").addEventListener("input",e=>{const v=e.target.value.replace(/[’]/g,"'");let all=true;for(const k in tests){const on=tests[k](v);$(`[data-c="${k}"]`).classList.toggle("lit",on);all=all&&on}$("#bossWin").textContent=all?"🎉 Boss defeated. What a day.":""});
 $$("#hwTabs button").forEach(b=>b.onclick=()=>{$$("#hwTabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".hw").forEach((h,i)=>h.classList.toggle("on",i==b.dataset.hw))});
 const secs=$$("#navlinks a").map(a=>$(a.getAttribute("href")));
 addEventListener("scroll",()=>{const y=scrollY+120;let cur=0;secs.forEach((s,i)=>{if(s&&s.offsetTop<=y)cur=i});$$("#navlinks a").forEach((a,i)=>a.classList.toggle("on",i===cur));$("#bar").style.width=Math.min(100,scrollY/(document.body.scrollHeight-innerHeight)*100)+"%";},{passive:true});
 </script>
+<script src="exercises.js"></script>
+<script src="../../assets/exercises/engine.js"></script>
 </body>
 </html>

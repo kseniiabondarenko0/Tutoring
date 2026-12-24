@@ -10,6 +10,6 @@
     "check": "node scripts/build.mjs --check",
     "dev": "node scripts/dev.mjs",
     "new": "node scripts/new-lesson.mjs",
-    "test": "node scripts/build.mjs && node tests/smoke.mjs && node tests/add-lesson.mjs"
+    "test": "node scripts/build.mjs && node tests/smoke.mjs && node tests/add-lesson.mjs && node tests/exercises.mjs"
   }
 }

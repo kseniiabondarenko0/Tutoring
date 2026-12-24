@@ -46,6 +46,20 @@ npm run new -- english/grammar/present-perfect --title "Present Perfect"
 
 Подробная схема метаданных и правила проекта — в [`CLAUDE.md`](CLAUDE.md).
 
+## Интерактивные упражнения
+
+Общий движок — `src/assets/exercises/`. Урок кладёт рядом `exercises.json` (банк заданий) и в `index.html` размечает места: `<div data-set="имя"></div>`, при желании `<div data-ex-summary></div>` и `<div data-ex-progress></div>`, а перед `</body>` подключает:
+
+```html
+<link rel="stylesheet" href="../../assets/exercises/engine.css">
+<script src="exercises.js"></script>            <!-- сборка делает его из exercises.json -->
+<script src="../../assets/exercises/engine.js"></script>
+```
+
+Типы заданий: `choice` (можно с `audio`, `passage`, `chat`), `gap`, `order`, `spot`, `sort`, `match`, `scenario`, `produce`; набор с `timed` — раунд на время. У набора: `draw` — сколько заданий за раунд, `ordered` — не перемешивать. Пример — `content/english/grammar/too-late-past-perfect/`.
+
+Сборка проверяет банк: повторы id и вопросов, ответ вне вариантов, пропущенные объяснения. Результаты хранятся в `localStorage` (`tutoring:v1:lesson:<id>`): сначала выпадают задания с ошибкой, потом новые.
+
 ## Адреса
 
 Все страницы — хэш-маршруты, поэтому ссылки работают на статическом хостинге без настройки:
