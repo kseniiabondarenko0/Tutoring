@@ -22,6 +22,7 @@ textarea{width:100%;min-height:220px;font:inherit;padding:12px;border:1px solid 
 table{border-collapse:collapse;width:100%;background:var(--card)}th,td{border:1px solid var(--line);padding:8px 12px;text-align:center}th{background:#eef2f8;font-family:'JetBrains Mono',monospace;font-size:14px}td:first-child{text-align:left;font-weight:600}
 .timer{font:22px 'JetBrains Mono',monospace;margin-right:10px}.score{font-weight:600;margin-left:12px}li{margin:10px 0}summary{cursor:pointer;font-weight:600}
 .tick{font:14px 'JetBrains Mono',monospace;display:inline-block;margin-right:14px}.tick.ok{color:var(--ok)}.tick.no{color:var(--mute)}
+@media(max-width:600px){.box{overflow-x:auto}th,td{padding:6px}}
 </style></head><body>
 <nav><a href="#warm">Warm-up</a><a href="#map">Tense map</a><a href="#a">Choose</a><a href="#b">Brackets</a><a href="#c">Number</a><a href="#d">Prepositions</a><a href="#e">Fix it</a><a href="#speak">Speak</a><a href="#boss">Final Boss</a><a href="#hw">Homework</a><a href="#key">Key</a></nav>
 <main>
@@ -93,6 +94,7 @@ function choice(list,data,chk,sc){data.forEach(q=>{const li=el('li',q[0]+'<br>')
 $(chk).onclick=()=>{let n=0;[...$(list).children].forEach((li,i)=>li.querySelectorAll('button').forEach((b,j)=>{if(b.classList.contains('sel')||b.classList.contains('ok')||b.classList.contains('no')){const r=j===data[i][2];b.className=r?'ok':'no';if(r)n++}}));$(sc).textContent=n+' / '+data.length}}
 function gaps(list,data,chk,sc){data.forEach(q=>$(list).append(el('li',q[0].replace('___','<input class="g" autocomplete="off" aria-label="answer">'))));
 $(chk).onclick=()=>{let n=0;document.querySelectorAll('#'+list+' input').forEach((x,i)=>{const r=data[i][1].includes(norm(x.value));x.className='g '+(r?'ok':'no');if(r)n++});$(sc).textContent=n+' / '+data.length}}
+[...A,...C].forEach(q=>{if(q[1].length===2&&Math.random()<.5){q[1].reverse();q[2]=1-q[2]}});
 choice('listA',A,'chkA','scA');gaps('listB',B,'chkB','scB');choice('listC',C,'chkC','scC');gaps('listD',D,'chkD','scD');
 E.forEach((q,i)=>$('listE').append(el('div',`<b>${i+1}.</b> ${q[0]}<details><summary>Model</summary>${q[1]}</details>`,'box')));
 S.forEach(q=>$('cardsS').append(el('div',`${q[0]}<br><small>Structures: <b>${q[1]}</b></small>`,'box')));

@@ -132,6 +132,8 @@
   };
   T.resetProgress = function () {
     ['done', 'fav', 'history'].forEach(function (k) { T.store.remove(k); });
+    // results saved by lessons: tutoring:v1:lesson:<id>
+    try { Object.keys(ls || {}).forEach(function (k) { if (k.indexOf(PREFIX + 'lesson:') === 0) ls.removeItem(k); }); } catch (e) {}
     T.emit();
   };
 

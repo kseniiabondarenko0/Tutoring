@@ -375,8 +375,9 @@ function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random
 function short(de){ return de.split(' (')[0]; }
 
 var store = {};
-try { store = JSON.parse(localStorage.getItem('de11') || '{}'); } catch(e) { store = {}; }
-function save(){ try { localStorage.setItem('de11', JSON.stringify(store)); } catch(e) {} }
+var KEY='tutoring:v1:lesson:wortschatz-einheit-11';
+try { var old=localStorage.getItem('de11'); if(old && !localStorage.getItem(KEY)) localStorage.setItem(KEY,old); localStorage.removeItem('de11'); store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { store = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} }
 function box(id){ return store[id] || 0; }
 
 /* ---------- State ---------- */

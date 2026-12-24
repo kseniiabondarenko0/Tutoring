@@ -770,7 +770,8 @@ musclegame:{type:"sort",title:"Какая muscle?",cats:["Skeletal","Cardiac","S
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 function el(tag,attrs={},html){const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html!==undefined)e.innerHTML=html;return e}
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const store={get(){try{return JSON.parse(localStorage.getItem('phys1'))||{}}catch(e){return {}}},set(v){try{localStorage.setItem('phys1',JSON.stringify(v))}catch(e){}}};
+const KEY='tutoring:v1:lesson:physiology-from-zero';try{const o=localStorage.getItem('phys1');if(o&&!localStorage.getItem(KEY))localStorage.setItem(KEY,o);localStorage.removeItem('phys1')}catch(e){}
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 const S=Object.assign({best:{},wrong:[],exam:[]},store.get());
 const save=()=>{store.set(S);renderNav()};
 

@@ -209,7 +209,7 @@
     else if (act === 'reset-filters') { history.replaceState(null, '', '#/catalog'); render({ keepScroll: true }); }
     else if (act === 'clear-fav') { if (confirm('Очистить избранное?')) T.fav.clear(); }
     else if (act === 'clear-history') { if (confirm('Очистить историю?')) T.history.clear(); }
-    else if (act === 'reset-progress') { if (confirm('Сбросить отметки «пройдено», избранное и историю?')) { T.resetProgress(); toast('Прогресс сброшен'); } }
+    else if (act === 'reset-progress') { if (confirm('Сбросить отметки «пройдено», избранное, историю и результаты упражнений?')) { T.resetProgress(); toast('Прогресс сброшен'); } }
   });
 
   var fdebounce;
