@@ -86,6 +86,63 @@ might, could | not 100% sure | If we hurry, we might catch it.; If I had time, I
 ! "I'm not sure" = might.
 = You'll oversleep if you don't set an alarm. = You'll oversleep unless you ___ (set) an alarm. :: set :: No "don't" after unless: it is already negative.
 ^ I'll text you when I *will get* home. :: get :: Present after when.
+@rule Other words for if
+unless | if not | We'll be late unless we leave now.
+as long as | only if this is true | You can stay as long as you're quiet. | "Provided" means the same, but it is more formal.
+in case | to be ready, because it may happen | Take a coat in case it's cold. | You do it before the problem, not after it.
+even if | the condition changes nothing | I'll go for a walk even if it rains.
+otherwise | if not, then… | Hurry, otherwise we'll be late. | It starts the result, so will is fine here.
+@quiz Swap the if
+? You can borrow my bike ___ you bring it back tomorrow.
++ as long as
+- unless
+- in case
+! That is my condition.
+? Take an umbrella ___ it rains.
++ in case
+- unless
+- otherwise
+! Take it now, because it may rain later.
+? We'll be in trouble ___ we find the keys soon.
++ unless
+- as long as
+- in case
+! unless = if we don't find them.
+? I'm going for a walk ___ it rains. I don't care about the weather!
++ even if
+- unless
+- as long as
+! Rain changes nothing.
+? Set an alarm, ___ you'll oversleep.
++ otherwise
+- unless
+- in case
+! otherwise = if you don't set it.
+? I'll give you my number ___ you get lost.
++ in case
+- unless
+- otherwise
+! You may get lost, so take it now.
+? You can stay at my place ___ you don't smoke inside.
++ as long as
+- unless
+- otherwise
+! That is my condition.
+? ___ I had a million pounds, I wouldn't buy that car. It's ugly!
++ Even if
+- Unless
+- In case
+! The money changes nothing.
+? I won't go to the party ___ you come with me.
++ unless
+- in case
+- otherwise
+! unless = if you don't come.
+? Let's buy milk now, ___ we'll run out tomorrow.
++ otherwise
+- unless
+- as long as
+! otherwise = if we don't buy it.
 @quiz Fix it
 ^ If I *would have* more time, I'd learn to cook. :: had :: No "would" next to if.
 ^ If you *will see* Tom, say hi from me. :: see :: No "will" next to if.
@@ -127,9 +184,10 @@ Easy: write six sentences with if, two about real plans, two about dreams and tw
 Medium: write a message to a friend about a bad day (80 to 100 words). Use five phrases, one "unless" and one "If I'd…".
 Challenge: tell the story of a day when one small mistake changed everything (120 to 150 words). Use all four conditionals.
 @teacher
-60 minutes: warm-up 5, phrases and quiz 11, four ways 13, small words 9, fix it 5, locked out 6, speaking 8, one minute 2, homework 1.
+60 minutes: warm-up 4, phrases and quiz 10, four ways 12, small words 8, other words for if 9, locked out 6, speaking 8, one minute 2, homework 1. Fix it is a spare.
 Ask for the meaning first: always, maybe, imagine or too late? Only then ask for the form.
-Short of time? Skip Fix it and keep the speaking.
+Short of time? Keep the speaking. In case is not the same as if: I'll buy milk if we run out (later) / in case we run out (now).
 Mixed conditionals and "so that" are left out on purpose.
 @links More practice
 British Council: zero, first and second | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-zero-first-second
+Test-English: unless, even if, as long as (B2, a challenge) | https://test-english.com/grammar-points/b2/unless-even-if-provided-as-long-conditionals/
