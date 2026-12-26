@@ -99,8 +99,11 @@ orders | tell / ask + person + (not) to + verb | "Sit down!" → He told me to s
 ~ Put the words in order. :: they asked him what he was doing :: he was doing, not was he doing.
 @reading The case of the missing painting
 On Friday night, a small painting disappeared from the lobby of the Harbour Hotel. It was there at ten o'clock, and at midnight it was gone. The front door was locked from ten until six in the morning, so the thief was somebody inside. Detective Reed spoke to three people.
+
 **Marta, the receptionist:** "I was at the desk until eleven. Then I went to the kitchen to make some tea. I came back at half past eleven. I didn't look at the wall. I can't believe it!"
+
 **Mr Collins, a guest in room 4:** "I'm here on business. I went to bed at ten, and I slept all night. I didn't hear anything. I've never looked at that painting. But the blue boat in it is very ugly."
+
 **Leo, the barman:** "I closed the bar at eleven. I saw Mr Collins on the stairs at about twenty past eleven. He was carrying a big bag. He told me he couldn't sleep. I'll show you the stairs, if you want."
 @quiz Read the statements again
 ? Who said they had been in the kitchen?
