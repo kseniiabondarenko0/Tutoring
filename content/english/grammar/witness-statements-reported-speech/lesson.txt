@@ -1,0 +1,174 @@
+@warmup Who said what?
+What was the last interesting thing somebody told you? | My friend told me that…
+Are you good at keeping secrets? | It depends. Once somebody told me…
+Have you ever repeated something and got into trouble? | I said that…, and then…
+Why do police officers interview witnesses separately? | Because they might…
+@words Words for the case
+witness | a person who saw what happened | The witness said he had seen a man in a red coat.
+suspect | a person the police think did it | The suspect said she was innocent.
+evidence | facts or things that prove something | The police told us they had no evidence.
+alibi | proof that you were somewhere else | He said he had an alibi for Friday night.
+statement | an official description of what you saw | She made a statement to the police.
+admit | say that you did something bad | He admitted that he had taken the key.
+deny | say that something isn't true | She denied that she had opened the door.
+claim | say something is true, without proof | He claimed that he had been asleep.
+@quiz Warm up the vocabulary
+& Match the word and the meaning. :: alibi=proof that you were somewhere else|suspect=the police think this person did it|evidence=it proves something|deny=say it isn't true|admit=say you did it :: You need all five to solve the case.
+? "I was at my sister's all evening. Call her!" What is this?
++ an alibi
+- a sentence
+- a fine
+! An alibi says you were in a different place.
+? "OK, OK. It was me. I broke the window." What did he do?
++ He admitted it.
+- He denied it.
+- He claimed it.
+! admit = say that you did it.
+? "I saw everything from my balcony." Who is speaking?
++ a witness
+- a suspect
+- a judge
+! A witness saw what happened.
+@rule One step back in time
+present → past | am → was · live → lived | "I live here." → He said he lived there.
+past → past perfect | saw → had seen | "I saw a man." → She said she had seen a man.
+present perfect → past perfect | have lost → had lost | "I've lost my key." → He said he had lost his key.
+will → would | will → would · can → could | "I'll help you." → She said she would help me. | "I can't sleep." → He said he couldn't sleep.
+no change | would, could, should, might | "I might be late." → He said he might be late.
+@table The other words move too
+in the interview | in your report
+I, my | he, his / she, her
+here | there
+today | that day
+yesterday | the day before
+tomorrow | the next day
+last night | the night before
+this | that
+@quiz Report the statement
+= "I'm innocent." → She said she ___ innocent. :: was :: am → was.
+= "I work at the hotel." → He said he ___ at the hotel. :: worked :: work → worked.
+= "I heard a noise." → She said she ___ a noise. :: had heard;'d heard :: heard → had heard. :: One step back from the past.
+= "We've found some evidence." → The police said they ___ some evidence. :: had found;'d found :: have found → had found.
+= "I'll tell you the truth." → He said he ___ me the truth. :: would tell;'d tell :: will → would.
+= "I can't remember." → She said she ___ remember. :: couldn't;could not :: can't → couldn't.
+= "I'm waiting for a taxi." → He said he ___ for a taxi. :: was waiting :: am waiting → was waiting.
+= "I don't know him." → She said she ___ him. :: didn't know;did not know :: don't know → didn't know.
+? "I saw him yesterday." She said she had seen him ___.
++ the day before
+- yesterday
+- the next day
+! Your report is written later, so yesterday becomes the day before.
+? "I'll come back tomorrow." He said he would come back ___.
++ the next day
+- tomorrow
+- the day before
+! tomorrow → the next day.
+? "I might be wrong." She said she ___ be wrong.
++ might
+- mighted
+- may had
+! might does not change.
+@rule Say, tell, ask
+say | say (that) + sentence | He said that he was tired. | No person straight after said: say something to me.
+tell | tell + person + (that) | He told me that he was tired. | Always a person: told me, told the police.
+ask: yes/no | ask + if + subject + verb | "Are you alone?" → He asked if I was alone. | whether is also fine.
+ask: wh- | ask + where + subject + verb | "Where do you live?" → He asked where I lived. | No do, does or did. Normal word order.
+orders | tell / ask + person + (not) to + verb | "Sit down!" → He told me to sit down.; "Don't move!" → He told me not to move.
+@quiz Said or told?
+% Sort. What comes before each ending? :: He said / He told :: me the truth>2|that he was busy>1|the police everything>2|he had an alibi>1|us to wait>2|nothing to the police>1 :: told + person. said + words.
+^ He *said me* he was at home. :: told me;said :: tell + person; say has no person straight after it.
+^ She *told that* she had seen a car. :: said that;said :: told needs a person: she told us that…
+^ The officer told me *to not* touch anything. :: not to :: told + person + not to + verb is the safe order.
+@quiz Report the question
+? "Where were you last night?" The officer asked me ___.
++ where I had been the night before
+- where had I been the night before
+- where was I last night
+! Normal word order: I had been.
+? "Do you know this man?" She asked ___ I knew that man.
++ if
+- that
+- do
+! A yes/no question needs if or whether.
+= "What's your name?" → He asked me what my name ___. :: was :: Word order: what my name was.
+= "Did you lock the door?" → She asked if I ___ the door. :: had locked;'d locked :: Did you lock → I had locked. No did.
+= "When does the bar close?" → He asked when the bar ___. :: closed :: No does: when the bar closed.
+^ He asked me where *did I work*. :: I worked :: No did, normal word order.
+~ Put the words in order. :: she asked me if I had seen anything :: asked + person + if + subject + verb.
+~ Put the words in order. :: he told us not to leave the hotel :: told + person + not to + verb.
+~ Put the words in order. :: they asked him what he was doing :: he was doing, not was he doing.
+@reading The case of the missing painting
+On Friday night, a small painting disappeared from the lobby of the Harbour Hotel. It was there at ten o'clock, and at midnight it was gone. The front door was locked from ten until six in the morning, so the thief was somebody inside. Detective Reed spoke to three people.
+**Marta, the receptionist:** "I was at the desk until eleven. Then I went to the kitchen to make some tea. I came back at half past eleven. I didn't look at the wall. I can't believe it!"
+**Mr Collins, a guest in room 4:** "I'm here on business. I went to bed at ten, and I slept all night. I didn't hear anything. I've never looked at that painting. But the blue boat in it is very ugly."
+**Leo, the barman:** "I closed the bar at eleven. I saw Mr Collins on the stairs at about twenty past eleven. He was carrying a big bag. He told me he couldn't sleep. I'll show you the stairs, if you want."
+@quiz Read the statements again
+? Who said they had been in the kitchen?
++ Marta
+- Leo
+- Mr Collins
+! Marta said she had gone to the kitchen to make some tea.
+? What did Leo say about Mr Collins?
++ that he had seen him on the stairs
+- that he had been asleep
+- that he had been in the kitchen
+! Leo said he had seen him at about twenty past eleven.
+? Mr Collins said he had slept all night. Which statement doesn't fit?
++ Leo's
+- Marta's
+- Both fit.
+! Leo said Mr Collins had been on the stairs, and that he couldn't sleep.
+? What else is strange about Mr Collins's statement?
++ He said he had never looked at the painting, but he knew what was in it.
+- He said he was there on business.
+- He said he had gone to bed at ten.
+! He knew about the blue boat.
+= Marta said she ___ (not / look) at the wall. :: hadn't looked;had not looked :: didn't look → hadn't looked.
+= Leo said he ___ (close) the bar at eleven. :: had closed;'d closed :: closed → had closed.
+= Leo said he ___ (show) the detective the stairs. :: would show;'d show :: will → would.
+@speak Detective Reed's report
+- You are Detective Reed. Report all three statements to your boss. Use said, told me, claimed and denied.
+- Now say who you think did it and why. He said he had…, but Leo told me that…
+- What would have happened if Mr Collins hadn't mentioned the boat? If he hadn't…, we wouldn't have…
+@scenario The boss calls
+setup: You are Detective Reed. Your boss calls and wants the facts.
+Boss: Reed! What did the receptionist tell you?
++ She told me she had gone to the kitchen at eleven. | told + person, then one step back.
+- She said me she had gone to the kitchen at eleven. | say has no person straight after it.
+- She told she had gone to the kitchen at eleven. | told needs a person.
+Boss: And did you ask Collins about the bag?
++ Yes. I asked him what was in it. | Here "what" is the subject, so the order stays the same.
+- Yes. I asked him what did he have in it. | No did in a reported question.
+- Yes. I asked to him what was in it. | ask + person, without to.
+Boss: What did he say?
++ He said he didn't have a bag. | don't have → didn't have.
+- He said he doesn't had a bag. | didn't + have.
+- He told he didn't have a bag. | told needs a person.
+Boss: Interesting. Is he still at the hotel?
++ Yes. I told him not to leave. | told + person + not to + verb.
+- Yes. I told him don't leave. | An order becomes not to leave.
+- Yes. I said him not to leave. | Use told with a person.
+! said + words, told + person, asked + if or a question word.
+@roles Interview: one lie
+Detective: Ask your witness at least six questions about last night. Make notes. Then report the answers: You said you had… Find the lie.
+Witness: You were at the hotel last night. Answer every question. One answer must be a lie, and another answer must show it.
+@speak Your turn
+- Do the interview, then swap roles. The detective reports the whole conversation at the end.
+- Tell a true story about a conversation you remember well. What did they say? What did you ask? What did they tell you to do?
+- Finish these: My parents always told me not to… · A teacher once said that I… · Somebody once asked me if…
+@timed One minute, no thinking
+@homework
+Choose one.
+Easy: write six sentences about what people said to you this week. Use said, told and asked.
+Medium: write Detective Reed's report about the three witnesses (80 to 100 words). Use one reported question and one reported order.
+Challenge: write the interview where Mr Collins admits everything, then report it (120 to 150 words). Use admit, deny and claim.
+@teacher
+60 minutes: warm-up 5, words and quiz 7, one step back and quiz 11, say, tell, ask and both quizzes 12, the case and questions 8, the report 5, the boss 3, interview and stories 7, one minute 1, homework 1.
+Short of time? Skip the boss scenario and keep the interview. Extra time? Swap roles and play the interview again.
+The thief is Mr Collins. He said he had slept all night, but Leo saw him on the stairs, and he described a painting he had "never looked at".
+In real speech people often keep the present when it is still true: She said she lives here. Accept it when speaking, but practise the change today.
+Listen for: said me, told that, asked where did I. In typed answers, a correct alternative may be marked wrong, so check those yourself.
+Recycles the crime vocabulary and the third conditional.
+@links More practice
+British Council: reported speech, statements | https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/reported-speech-statements
+British Council: reported speech, questions | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/reported-speech-questions
