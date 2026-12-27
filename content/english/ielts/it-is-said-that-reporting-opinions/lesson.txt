@@ -1,0 +1,147 @@
+@speak Homework first
+- Take three answers from your homework that you were not sure about. Read them aloud and explain the pattern after the verb.
+- Report one thing somebody told you this week. Use a reporting verb, but not said or told.
+@quiz Reporting verbs: what comes next?
+? He denied ___ the email.
++ sending
+- to send
+- me to send
+! deny + -ing. Having sent is also possible.
+? She reminded me ___ the form.
++ to sign
+- signing
+- that sign
+! remind + person + to do.
+? They accused him ___ the figures.
++ of changing
+- to change
+- for changing
+! accuse + person + of + -ing.
+^ Our teacher suggested *us to read* the article again. :: reading;that we read;we read;that we should read;we should read :: suggest + -ing, or suggest that + subject + verb.
+@warmup Who says so?
+"People think coffee is good for you." Which people? How do you know? | It depends. Some doctors…, but…
+Why do journalists write "The minister is said to be ill" and not "The minister is ill"? | Because they can't…
+What do people say about your city? Is it true? | It is often said that…
+@rule Two ways to report an opinion
+It + passive + that | It is said that + subject + verb | It is said that the hotel is haunted. | The easiest one. After that you write a normal sentence.
+Subject + passive + to do | is said + to be | The hotel is said to be haunted. | Same meaning, shorter and more formal.
+suggest is different | It has been suggested that… | It has been suggested that he left the country. | Use suggest only with It. We don't say "he is suggested to".
+@table Choose the infinitive
+what people say | what you write | when is it?
+He lives abroad. | He is said **to live** abroad. | now or in general
+He is hiding. | He is said **to be hiding**. | in progress now
+He left in March. | He is said **to have left** in March. | earlier
+He was fired. | He is said **to have been fired**. | earlier and passive
+@quiz Now or earlier?
+% Sort by time. :: Now or in general / Earlier :: to be living>1|to have resigned>2|to cost>1|to have been stolen>2|to be working>1|to have made>2|to own>1|to have been>2 :: to have + past participle means earlier.
+? "The painting is believed to have been stolen." What do people believe?
++ Somebody stole it.
+- Somebody is stealing it now.
+- Somebody will steal it.
+! to have been + participle: earlier and passive.
+? "She is thought to be writing a book." Is the book finished?
++ Probably not. She is writing it now.
+- Yes, she finished it.
+- No, she hasn't started.
+! to be + -ing: in progress.
+@quiz Change the subject
+= People believe that AI saves time. → AI is believed ___ time. :: to save :: General fact: to + verb.
+= Experts say the company lost millions last year. → The company is said ___ millions last year. :: to have lost :: Earlier: to have + participle. :: Last year is earlier than now.
+= People expect prices to rise. → Prices ___ to rise. :: are expected :: Prices is plural.
+= Many people think that exams cause stress. → It ___ that exams cause stress. :: is thought;is widely thought;is often thought :: It + passive + that.
+= They report that two people were injured. → Two people are reported ___. :: to have been injured :: Earlier and passive. :: Four words.
+= Everyone knows he is working on a new book. → He is known ___ on a new book. :: to be working :: In progress now.
+= Some experts suggested that the test was unfair. → It ___ that the test was unfair. :: was suggested;has been suggested :: suggest works only with It.
+= People said the creatures came out at night. → The creatures ___ to come out at night. :: were said :: The reporting is also in the past, so were said.
+@links Practice online: do Exercise 2 now
+Test English: It is said that… (Exercise 2, ten gaps) | https://test-english.com/grammar-points/b1-b2/passive-reporting-verbs/2/
+@reading The man who vanished
+Victor Hale, who founded a small battery company, has not been seen in public since March. He is believed to have left the country, although no airline has confirmed it. According to a former colleague, he is said to be living on an island with no internet. Others are less romantic. In their version, Hale never left at all and is working on a new product in a rented garage.
+
+The company has said very little. It is understood that two directors resigned in April, and the share price is expected to fall again this week. Several employees are reported to have been asked to sign confidentiality agreements.
+
+It has also been suggested that the whole story is a publicity stunt. If so, it is working. More than two million people are thought to have watched a video about the disappearance. The account that posted it is widely assumed to belong to the company itself.
+@quiz Fact or rumour?
+? Which of these is presented as a fact?
++ Hale hasn't been seen in public since March.
+- Hale has left the country.
+- Hale lives on an island.
+! There is no reporting verb in that sentence, so the writer takes responsibility for it.
+? Why does the writer use "is believed to have left"?
++ Nobody has confirmed it.
+- It happened a long time ago.
+- The writer saw it.
+! The passive creates distance from the claim.
+? What is the most surprising idea in the last paragraph?
++ The company may have invented the disappearance.
+- The video has been deleted.
+- Hale made the video on the island.
+! A publicity stunt is something done only to get attention.
+= Two directors are understood ___ in April. (resign) :: to have resigned :: Earlier: to have + participle.
+= It is assumed that the account ___ to the company. (belong) :: belongs :: After that you need a normal verb.
+= Hale is rumoured ___ on a new product. (work, now) :: to be working :: In progress now.
+& Match the word and the meaning. :: vanish=disappear suddenly|resign=leave a job by your own choice|publicity stunt=something done only to get attention|confidentiality agreement=a promise to keep secrets, in writing|assume=believe without proof :: All five are useful for news and essays.
+@quiz Find the mistake
+^ It is said that he *to be* very rich. :: is :: After that: subject + normal verb.
+^ She is believed *that she left* the country. :: to have left :: Subject + passive + infinitive.
+^ The thieves are thought *to escape* last night. :: to have escaped :: Last night is earlier.
+? Which sentence is correct?
++ It has been suggested that he should resign.
+- He has been suggested to resign.
+- It has suggested that he should resign.
+! suggest works only with It + passive + that.
+~ Put the words in order. :: the bridge is known to have been built by monks :: Earlier and passive.
+~ Put the words in order. :: it is often claimed that money cannot buy happiness :: It + often + passive + that.
+@table Phrases for Task 2
+weak | better | what it tells the reader
+People think that… | It is **widely believed** that… | a common opinion
+Some people say that… | It is **sometimes argued** that… | one side of a debate
+Everybody knows that… | It is **generally accepted** that… | few people disagree
+People say, but it's wrong… | It is **often claimed** that… **However,** … | you are going to disagree
+@quiz Which phrase fits the essay?
+? You are about to disagree with the idea. Which opening is best?
++ It is often claimed that homework is useless. However, …
+- It is generally accepted that homework is useless. However, …
+- Everybody knows homework is useless. However, …
+! Claim tells the reader that the idea still needs proof.
+? Which sentence is safest in an essay?
++ Remote work is thought to reduce stress for some employees.
+- Remote work reduces stress for everybody.
+- Remote work is proved to be always better.
+! One exception destroys "everybody" and "always".
+? Which sentence gives YOUR opinion clearly?
++ In my view, this argument ignores how different jobs are.
+- It is believed that jobs are different.
+- It has been said that this argument exists.
+! Use the passive for other people's opinions. Your own position has to be yours.
+@write One Task 2 paragraph (10 minutes)
+Some people believe that working from home makes employees less productive. To what extent do you agree? Write one body paragraph, 100 to 120 words. Do not write "people think" or "people say".
+- Start with the other side: It is often claimed that…
+- One sentence with to be or to have been: Remote workers are thought to…
+- One reporting verb: argue, point out, admit, insist
+- Your own position, stated clearly
+- One example
+@warmup Model answer: tap only after writing
+One possible paragraph for this question | It is often claimed that people who work from home achieve less because nobody is watching them. Remote employees are believed to spend part of the day on housework or social media, and some managers insist that teams need a shared office. I largely disagree with this view. In my opinion, productivity depends on clear goals rather than on location. A programmer, for example, may finish a difficult task faster in a quiet room than in a noisy open-plan office. Critics rightly point out that new employees can feel lost without colleagues nearby. However, this is a problem of training, not of working from home, and a weekly day in the office could solve it.
+@roles Gossip and the news
+Gossip: Tell your partner three rumours, one by one. For example: My neighbour won the lottery. The new café is closing. Our old teacher is writing a novel.
+Newsreader: Turn each rumour into careful news. For example: A local man is said to have won the lottery. Then swap roles.
+@speak Say it like an examiner is listening
+- What are people from your country said to be like? Do you agree?
+- It is often argued that young people have it easier today. What is your view?
+- Is it true that artificial intelligence is expected to replace many jobs? Which ones?
+@timed One minute, no thinking
+@links If you have time left
+Test English: Distancing, a harder set (B2) | https://test-english.com/grammar-points/b2/distancing/
+Wordwall: passive reporting structures, questions about the rule | https://wordwall.net/resource/59655510/passive-reporting-structures
+More transformations on this site: It is said to be | https://kseniiabondarenko0.github.io/Tutoring/#/lesson/passive-reporting-structures
+@homework
+Your homework is in a separate document: notes, a word list and exercises.
+@teacher
+60 minutes: homework and reporting verbs 8, warm-up 3, rule, table and Now or earlier 7, Change the subject 6, Test English Exercise 2 7, reading and questions 8, mistakes and Task 2 phrases 5, paragraph 11 (10 to write, 1 to read aloud), gossip 3, exit round 2.
+Short of time? Skip Find the mistake and the speaking questions. Extra time? Use the speaking questions, then the links at the end.
+The six sentences in Change the subject are the core of the lesson. Ask why each infinitive is right, don't just accept the answer.
+Test English marks this topic B1+, so make the student explain each choice.
+Typed answers are compared word for word. A correct alternative may be marked wrong, so check those yourself.
+In the paragraph look for: a clear position, no "people think", the right infinitive, and one real example.
+The story about Victor Hale is invented.
