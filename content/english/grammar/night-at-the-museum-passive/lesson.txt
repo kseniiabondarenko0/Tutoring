@@ -1,0 +1,158 @@
+@warmup Before we start
+What did you do last weekend? Did your plans happen? | I was going to…, but… · We went…
+What is your phone made of? Where was it made? | It's made of… · It was made in…
+Has anyone ever taken something of yours? What happened? | Somebody took my… · I lost my…
+@words Verbs for today: V1, V2, V3
+make, made, made | делать, производить | My phone was made in China.
+build, built, built | строить | The museum was built in 1890.
+steal, stole, stolen | красть | A painting was stolen last night.
+break, broke, broken | ломать, разбивать | The window was broken.
+find, found, found | находить | The keys were found in the garden.
+write, wrote, written | писать | The note was written in red ink.
+take, took, taken | брать | Photos were taken by the police.
+see, saw, seen | видеть | A man was seen near the door.
+sell, sold, sold | продавать | Tickets are sold online.
+keep, kept, kept | хранить | The gold is kept in a safe.
+@quiz Third form, please
+= build, built, ___ :: built :: All three: build, built, built.
+= steal, stole, ___ :: stolen :: stole is V2, stolen is V3.
+= break, broke, ___ :: broken :: broke is V2, broken is V3.
+= write, wrote, ___ :: written :: Two t's: written.
+= take, took, ___ :: taken :: took is V2, taken is V3.
+= sell, sold, ___ :: sold :: sell, sold, sold.
+@rule The idea
+Active | кто сделал | Somebody stole the painting. | Рассказываем о том, кто это сделал.
+Passive | be + V3 | The painting was stolen. | Рассказываем о том, с чем это случилось. Кто сделал: неизвестно, неважно или и так понятно.
+by | by + кто | Hamlet was written by Shakespeare. | Добавляем, только если это важная информация. By someone не нужно.
+@table Two tenses, one formula
+Форма | Present Simple: обычно, всегда | Past Simple: в прошлом
+Один (+) | The room **is cleaned** every day. | The room **was cleaned** yesterday.
+Много (+) | The rooms **are cleaned** every day. | The rooms **were cleaned** yesterday.
+Нет (–) | The door **isn't locked** at night. | The door **wasn't locked** last night.
+Вопрос (?) | **Is** the museum **closed** on Mondays? | When **was** it **built**?
+@quiz Is, are, was or were?
+? Tickets ___ sold online every day.
++ are
+- is
+- were
+! Tickets = they. Every day = Present Simple.
+? The museum ___ built in 1890.
++ was
+- is
+- were
+! One museum, in the past.
+? The rooms ___ cleaned every morning.
++ are
+- is
+- was
+! Rooms = they. Every morning = Present Simple.
+? Two windows ___ broken last night.
++ were
+- was
+- are
+! Two windows, last night.
+? The gold ___ kept in a safe. It's always there.
++ is
+- are
+- were
+! Gold is uncountable, so we use is.
+? When ___ this photo taken?
++ was
+- did
+- were
+! No did in the passive: was + V3.
+= Coffee ___ (serve) in the museum café every day. :: is served :: Present Simple: is + V3.
+= These statues ___ (make) in Italy 200 years ago. :: were made :: Past Simple, many: were + V3.
+= The main door ___ (not / lock) last night. That was the problem! :: wasn't locked;was not locked :: Past Simple: was + not + V3.
+= Photos ___ (not / allow) in this room. It's a rule. :: aren't allowed;are not allowed :: A rule = Present Simple.
+~ Make a question. :: when was the painting stolen :: was goes before the painting.
+~ Make a question. :: is breakfast included in the price :: is goes first.
+@speak Museum tour (3 minutes)
+- You are a guide. Your teacher is a tourist. Invent a strange museum.
+- When was it built? Who was it built by?
+- What is kept there? What isn't allowed?
+- Where are tickets sold? How often are the rooms cleaned?
+@rule Did it happen by itself?
+Само → active | V2 | The Titanic sank in 1912.; The glass broke. | Корабль утонул, стакан разбился. Причина есть, но никто не делал это специально.
+Кто-то сделал → passive | was / were + V3 | The pirate ship was sunk by the navy.; The glass was broken by the cat. | Корабль потопили, стакан разбила кошка.
+Только active | happen, arrive, die, fall, sleep, disappear | It happened at night. | С этими глаголами passive не бывает: их нельзя сделать «с кем-то».
+Не спрашивай «почему?» | Само или кто-то? | The Titanic sank because it hit an iceberg. | Причина не делает предложение пассивным.
+@quiz By itself, or did somebody do it?
+% Sort the sentences. :: By itself (active) / Somebody did it (passive) :: The vase fell>1|The vase was dropped>2|The door opened in the wind>1|The door was opened by a guard>2|The Titanic sank>1|The painting was stolen>2 :: Ask: само или кто-то?
+? The Titanic ___ after it hit an iceberg.
++ sank
+- was sank
+- is sunk
+! The ship went down. V2: sank.
+? The pirate ship ___ by the navy.
++ was sunk
+- sank
+- was sank
+! Somebody did it: was + V3.
+? What ___ at the museum last night?
++ happened
+- was happened
+- is happened
+! Happen is always active.
+? It was windy, and the window ___ on its own.
++ opened
+- was opened
+- is opened
+! On its own = само.
+? The thief ___ through the back door at 3 a.m.
++ arrived
+- was arrived
+- is arrived
+! Arrive is always active.
+? My bag ___ on the bus yesterday. I'm so angry!
++ was stolen
+- stole
+- is stolen
+! The bag didn't steal anything.
+@reading Quiet place, strange night
+Greyfield Museum is a quiet place with strict rules. But last Friday night was not quiet at all. Read the story below, line by line, and put the verbs in the right form: active or passive, present or past.
+@quiz The night at the museum
+= Greyfield Museum is famous. Every year it ___ (visit) by thousands of people. :: is visited :: Every year = Present Simple. People visit it.
+= Last Friday, something strange ___ (happen). :: happened :: Happen is always active.
+= At 3 a.m., a small painting ___ (steal). :: was stolen :: Somebody stole it: was + V3.
+= The guard ___ (hear) a noise and ran to the room. :: heard :: The guard did it himself: active.
+= Two windows ___ (break), and there was glass on the floor. :: were broken :: Two windows: were + V3.
+= The guard ___ (call) the police at once. :: called :: The guard did it: active.
+= A strange note ___ (find) under a chair. :: was found :: Somebody found it: was + V3.
+= It ___ (write) in green ink: "Sorry. I'll bring it back." :: was written :: was + V3.
+= Paintings in this museum ___ (check) every night at 2 a.m. That's the rule. :: are checked :: Every night = Present Simple, many.
+= So who ___ (take) the painting? :: took :: Who is the subject, so it is active.
+@quiz Fix it
+^ The museum was *build* in 1890. :: built :: was + V3.
+^ English *speaks* here. :: is spoken :: English doesn't speak: is + V3.
+^ The accident *was happened* at night. :: happened :: Happen is always active.
+^ My phone *stole* yesterday. :: was stolen :: The phone didn't steal: was + V3.
+^ The keys *was* found in the garden. :: were :: Keys = they.
+@roles Who took the painting?
+Detective: Ask at least six questions. Use the passive: When was the painting stolen? Was the door locked? Who was seen near the museum? At the end, say who did it and why.
+Night guard: You fell asleep at 2.30, but you don't want to say it. The back door wasn't locked. A woman in a red coat was seen near the café at midnight. Answer the questions, but hide one fact.
+@speak Final boss: breaking news (2 minutes)
+- You are a TV reporter outside the museum. Tell the whole story, live.
+- Use at least five passive sentences: three in the past, two in the present.
+- Use at least two active verbs from this list: happen, arrive, disappear, fall.
+- End with a surprise: where was the painting found?
+@write Exit ticket
+Write three true sentences about your home or your things. Use the passive.
+- one sentence with is or are
+- one sentence with was or were
+- one sentence with by
+@homework
+🟢 Easy: write six passive sentences about your city, three with is / are and three with was / were.
+🟡 Medium: choose five things in your room. For each one write where it was made, when it was bought and how often it is used.
+🔴 Hard: write a news story (100 to 120 words) about a strange theft. Use six passive verbs and three active ones, and underline them.
+@teacher
+0–8 min: warm-up and the three forms. If V3 is weak, stay here longer.
+8–15 min: the idea and the table.
+15–25 min: Is, are, was or were?
+25–30 min: museum tour.
+30–40 min: by itself or somebody? Then the sorting task.
+40–47 min: the night at the museum. Fix it is a spare task.
+47–57 min: roles, then breaking news if there is time.
+57–60 min: exit ticket and homework.
+@links
+British Council: passives, B1–B2 | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/passives
