@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ghost Ship — Grade 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F0EC;--card:#FCFBF9;--ink:#2E2621;--soft:#6B5A4C;--sepia:#1A2744;--lake:#2F5C8F;--accent:#1F7A6B;--line:#D6D3CC;--ok:#4F7A4A;--okbg:#E4EEDC;--bad:#A9473C;--badbg:#F6DFD9}
+@media (prefers-color-scheme:dark){:root{--paper:#1E1A17;--card:#28221E;--ink:#F0E6D6;--soft:#B9A893;--sepia:#A9B8E0;--lake:#7FB0BE;--accent:#6FC7B5;--line:#43392F;--ok:#9BCB8F;--okbg:#2B3A27;--bad:#E08A7C;--badbg:#452822}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .4em}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sepia)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+a{color:var(--lake)}li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;color:var(--soft);font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:6px 10px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+nav.top a.on{color:var(--card);background:var(--sepia)}
+.bar{height:3px;background:var(--accent);width:0;transition:width .2s}
+.hero{padding:56px 0 40px;position:relative}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-style:italic;font-weight:400}
+.hero h1 b{font-style:normal;font-weight:600;color:var(--accent)}
+.hero p.lead{max-width:560px;color:var(--soft);font-size:1.05rem}
+.stamp{position:absolute;right:20px;top:46px;width:120px;height:120px;border:2px dashed var(--accent);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);color:var(--accent);font-family:"JetBrains Mono",monospace;font-size:.7rem;line-height:1.3;opacity:.9}
+.stamp b{display:block;font-family:Fraunces,serif;font-size:1.4rem;font-style:italic}
+@media (max-width:640px){.stamp{position:static;transform:rotate(-6deg);margin-bottom:16px}}
+.lang{display:flex;gap:6px;align-items:center;margin-top:14px}.lang button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:3px 12px}.lang button.sel{background:var(--sepia);color:var(--card)}
+section.s{padding:40px 0;border-top:1px solid var(--line)}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:1.9rem}
+.shead .num{font-family:Fraunces,serif;font-style:italic;color:var(--accent);font-size:1.9rem}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 1px 0 var(--line)}
+.task h3{font-size:1.2rem}
+.instr{color:var(--soft);margin:0 0 14px}
+.btn{border:1px solid var(--sepia);background:var(--sepia);color:var(--card);border-radius:8px;padding:8px 16px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--sepia)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--sepia)}
+.timer{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 14px;background:var(--paper)}
+.timer .t{font-family:"JetBrains Mono",monospace;font-weight:600;min-width:46px}
+.timer.done .t{color:var(--bad)}
+.timer button{border:none;background:var(--lake);color:#fff;border-radius:99px;padding:4px 12px;font-size:.8rem}
+.timer button.r{background:transparent;color:var(--soft)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.flip{perspective:900px;height:230px;border:none;background:none;padding:0;color:inherit}
+.flip .in{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line)}
+.flip .f{background:var(--paper);color:var(--ink);font-family:Fraunces,serif;font-size:1.15rem}
+.flip .b{background:var(--lake);color:#fff;transform:rotateY(180deg);font-size:.86rem;line-height:1.4;gap:6px}
+.flip .b i{opacity:.92}
+.flip .f small{font-family:"JetBrains Mono",monospace;font-size:.65rem;color:var(--soft);margin-top:8px}
+.tr{display:none;font-size:.8rem;margin-top:2px;opacity:.95}body.tr-ua .tr{display:block}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 13px;font-size:.9rem}
+.opts button.sel{background:var(--lake);border-color:var(--lake);color:#fff}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.mc{display:flex;flex-direction:column;gap:12px}
+.mc .q{border-bottom:1px dashed var(--line);padding-bottom:10px}
+.mc .q p{margin:0 0 6px}
+.n{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--sepia);margin-right:6px}
+.why{display:none;font-size:.9rem;border-left:3px solid var(--accent);padding:4px 10px;margin-top:8px}.why.on{display:block}
+.match{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.match button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:left;min-height:44px}
+.match button.sel{border-color:var(--lake);box-shadow:0 0 0 2px var(--lake)}
+.match button.ok{background:var(--okbg);border-color:var(--ok);opacity:.75}
+.match button.bad{background:var(--badbg);border-color:var(--bad)}
+@media (max-width:600px){.match{grid-template-columns:1fr}}
+.passage{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-family:Fraunces,Georgia,serif;font-size:1.05rem;line-height:1.6}
+.passage button{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:5px 8px;border-radius:6px;border-bottom:1px dashed var(--line)}
+.passage button.sel{background:color-mix(in srgb,var(--lake) 22%,transparent)}
+.passage button.ok{background:var(--okbg)}.passage button.bad{background:var(--badbg)}.passage button.miss{outline:2px dashed var(--ok)}
+.passage b{color:var(--accent);font-family:"JetBrains Mono",monospace;font-size:.78rem;margin-right:6px}
+.card{border:2px solid var(--accent);border-radius:14px;padding:20px;background:var(--paper);text-align:center;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.card .big{font-family:Fraunces,serif;font-size:1.6rem;font-style:italic}
+.card .ban{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.card .ban span{border:1px dashed var(--bad);color:var(--bad);border-radius:6px;padding:2px 10px;font-family:"JetBrains Mono",monospace;font-size:.8rem;text-decoration:line-through}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips span{border:1px solid var(--accent);border-radius:99px;padding:5px 14px;cursor:pointer;font-family:Fraunces,serif;font-size:1.05rem;background:var(--paper)}
+.chips span.lit{background:var(--accent);color:#fff}
+.lock{border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--paper)}
+.lock p{margin:0 0 8px}
+.lock.open{border-left-color:var(--ok);background:var(--okbg)}
+.lock .st{float:right;font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.08em;color:var(--bad)}
+.lock.open .st{color:var(--ok)}
+.boss{background:linear-gradient(135deg,var(--sepia),var(--accent));color:#fff;border-radius:16px;padding:26px;margin:18px 0}
+.boss h3{font-size:1.6rem}
+.boss .lock{color:var(--ink)}
+.boss .why{color:var(--ink)}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.words span{border-radius:99px;padding:3px 11px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+.words span.lit{background:#fff;color:#1A2744;font-weight:600}
+.opinion{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.opinion div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;font-family:Fraunces,serif}
+.spk{border-left:3px solid var(--accent);padding:6px 12px;margin-top:14px;color:var(--soft)}
+.formula{margin-top:16px;border:2px solid var(--accent);border-radius:12px;padding:14px 18px;background:var(--card)}
+details.key{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:18px 0 60px}
+details.key summary{cursor:pointer;font-family:Fraunces,serif;font-size:1.3rem}
+details.key p{margin:8px 0;font-size:.95rem}
+
+section.s{scroll-margin-top:50px}
+.video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0E1B26}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#play{position:absolute;inset:0;width:100%;border:0;background:#17303F;color:#F4C95D;font:600 1.5rem Fraunces,Georgia,serif}
+.src{display:inline-block;margin-top:10px;font-size:.92rem}
+.ship{display:block;width:100%;height:auto;border-radius:12px}
+.hs{cursor:pointer}.hs circle{fill:#F4C95D;stroke:#0E1B26;stroke-width:3}.hs text{font:700 17px Inter,sans-serif;fill:#0E1B26;text-anchor:middle;pointer-events:none}
+.hs:hover circle,.hs:focus circle{stroke:#fff}.hs:focus{outline:none}.hs.found circle{fill:#8FD0A5}.hs.cur circle{stroke:#fff;stroke-width:5}
+.clue{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:16px 18px;margin-top:14px;background:var(--paper);min-height:150px}
+.clue h4{font:600 1.25rem Fraunces,Georgia,serif;margin:0 0 6px}.clue p{margin:0 0 8px}.clue .ask{font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:7px 15px}
+.tabs button.sel{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.board{display:grid;gap:8px}
+.ev{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--paper)}
+.ev.p{border-left:5px solid var(--ok)}.ev.m{border-left:5px solid var(--bad)}
+.ev .opts button.sel{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.tally{display:grid;gap:4px;margin-top:14px;font-size:.95rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.two>div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
+.pick span{user-select:none}
+.frames{font-family:Fraunces,Georgia,serif;font-size:1.1rem;line-height:1.8}
+details.more{margin-top:14px}details.more summary{cursor:pointer;font-weight:600}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="../../assets/exercises/engine.css">
+</head>
+<body>
+<nav class="top"><div class="wrap"><a href="#open">Case opened</a><a href="#code">Detective code</a><a href="#ship">The ship</a><a href="#board">Theories</a><a href="#talk">Interview</a><a href="#verdict">Verdict</a><a href="#end">Wrap-up</a><a href="#extra">Extra</a><a href="#hw">Homework</a><a href="#key">Key</a></div><div class="bar"></div></nav>
+<header class="hero"><div class="wrap"><div class="stamp"><span><b>Case</b>1872<br>unsolved</span></div><h1>The Ghost <b>Ship</b></h1><p class="lead">Ten people sailed from New York on the <i>Mary Celeste</i>. The ship was found. The people were not. You have 60 minutes, eight clues and no witnesses.</p><div class="lang"><span class="mono">Translation</span><button class="sel" data-l="">Off</button><button data-l="tr-ua">UA</button></div></div></header>
+<main><section class="s" id="open"><div class="wrap"><div class="shead"><span class="num">1</span><h2>Case opened</h2><span class="mono">5 min</span></div><div class="task"><h3>Watch the case</h3><p class="instr">December 1872. A ship is moving slowly across the Atlantic. The sails are up, but nobody answers. Watch and catch two strange details.</p><div class="video" id="video"><button id="play">▶ Play the video</button></div><span class="src">Video does not play? <a href="https://www.youtube.com/watch?v=bTb54_gLd5Q" target="_blank" rel="noopener">Open it on YouTube ↗</a> · Smithsonian Channel, 2 min</span></div><div class="task"><h3>Your first theory</h3><p class="instr">Ten people were on board: Captain Briggs, his wife, their little daughter and seven sailors. What happened? Say your first idea out loud. You can change it later. <span class="timer" data-s="45"><span class="t">0:45</span><button>Start</button><button class="r">Reset</button></span></p><div class="chips tog"><span role="button" tabindex="0">They left by choice.</span><span role="button" tabindex="0">Somebody made them leave.</span><span role="button" tabindex="0">It was an accident.</span><span role="button" tabindex="0">I have a stranger idea.</span></div></div></div></section><section class="s" id="code"><div class="wrap"><div class="shead"><span class="num">2</span><h2>Detective code</h2><span class="mono">8 min</span></div><div class="task"><h3>Ten words for the case</h3><p class="instr">Read the word, guess the meaning, then turn the card.</p><div class="flips"><button class="flip"><span class="in"><span class="f">abandoned<small>tap to turn</small></span><span class="b"><b>left empty; nobody stayed</b><i>The house was abandoned years ago.</i><span class="tr">покинутий</span></span></span></button><button class="flip"><span class="in"><span class="f">to vanish<small>tap to turn</small></span><span class="b"><b>to disappear suddenly and completely</b><i>My keys vanished from the table.</i><span class="tr">зникнути</span></span></span></button><button class="flip"><span class="in"><span class="f">cargo<small>tap to turn</small></span><span class="b"><b>the things a ship or plane carries</b><i>The cargo was going to Italy.</i><span class="tr">вантаж</span></span></span></button><button class="flip"><span class="in"><span class="f">to drift<small>tap to turn</small></span><span class="b"><b>to move slowly with no one steering</b><i>The empty boat drifted for days.</i><span class="tr">дрейфувати</span></span></span></button><button class="flip"><span class="in"><span class="f">seaworthy<small>tap to turn</small></span><span class="b"><b>safe enough to sail</b><i>The old ship was still seaworthy.</i><span class="tr">придатний до плавання</span></span></span></button><button class="flip"><span class="in"><span class="f">evidence<small>tap to turn</small></span><span class="b"><b>facts that help to prove something</b><i>You need evidence, not feelings.</i><span class="tr">докази</span></span></span></button><button class="flip"><span class="in"><span class="f">a suspect<small>tap to turn</small></span><span class="b"><b>a person who may have done it</b><i>The police have one suspect.</i><span class="tr">підозрюваний</span></span></span></button><button class="flip"><span class="in"><span class="f">a motive<small>tap to turn</small></span><span class="b"><b>the reason to do something bad</b><i>Money is a common motive.</i><span class="tr">мотив</span></span></span></button><button class="flip"><span class="in"><span class="f">foul play<small>tap to turn</small></span><span class="b"><b>crime or violence behind an event</b><i>Police found no signs of foul play.</i><span class="tr">злочин, нечиста справа</span></span></span></button><button class="flip"><span class="in"><span class="f">salvage<small>tap to turn</small></span><span class="b"><b>saving a ship, often for a reward</b><i>They got salvage money for the ship.</i><span class="tr">порятунок судна за винагороду</span></span></span></button></div></div><div class="task"><h3>Finish the police notes</h3><p class="instr">Choose the word that fits.</p><div data-set="notes"></div></div></div></section><section class="s" id="ship"><div class="wrap"><div class="shead"><span class="num">3</span><h2>Search the ship</h2><span class="mono">15 min</span></div><div class="task"><h3>Find eight clues</h3><p class="instr">You are the first person on board. Click a number, read the clue and answer the question out loud. Only then look at the possible answer.</p><svg class="ship" viewBox="0 0 900 470" role="group" aria-label="The ship, with eight clues to click">
+<rect width="900" height="470" fill="#17303F"/><circle cx="765" cy="80" r="38" fill="#EFE6CF"/><circle cx="780" cy="70" r="34" fill="#17303F"/>
+<g fill="#EFE6CF" opacity=".6"><circle cx="90" cy="60" r="2"/><circle cx="190" cy="110" r="1.6"/><circle cx="620" cy="50" r="2"/><circle cx="840" cy="170" r="1.8"/><circle cx="60" cy="190" r="1.6"/><circle cx="530" cy="95" r="1.5"/></g>
+<g stroke="#C9B28A" stroke-width="7" stroke-linecap="round"><path d="M335 290V48"/><path d="M640 290V70"/><path d="M130 268L40 228" /></g>
+<g stroke="#C9B28A" stroke-width="4"><path d="M245 75H425M235 140H435M230 205H440"/><path d="M640 235H790M640 110L760 85"/></g>
+<g stroke="#8FA3AD" stroke-width="1.5" fill="none"><path d="M335 50L45 230M335 50L640 72M640 72L820 268"/></g>
+<path d="M250 78H420L428 137Q335 152 242 137Z" fill="#E9DFC8"/><path d="M240 143H430L340 160 300 200 262 176 236 203Z" fill="#D8CBAE"/><path d="M645 114L756 90 784 231H645Z" fill="#E9DFC8"/><path d="M325 60L70 224 230 210Z" fill="#D8CBAE" opacity=".85"/>
+<path d="M110 262H830L800 400Q790 430 750 430H230Q170 430 145 350Z" fill="#6E4630"/><path d="M110 262H830L826 282H116Z" fill="#8C5C40"/>
+<path d="M255 315H690V415H262Z" fill="#2A1A12"/><path d="M262 398Q320 390 380 398T500 398T690 396V415H262Z" fill="#4F8AA3"/>
+<g fill="#A87545" stroke="#5B3A22" stroke-width="2"><rect x="275" y="352" width="26" height="42" rx="6"/><rect x="360" y="352" width="26" height="42" rx="6"/><rect x="390" y="352" width="26" height="42" rx="6"/><rect x="390" y="318" width="26" height="34" rx="6"/><rect x="360" y="318" width="26" height="34" rx="6"/></g>
+<g fill="#CDB98F"><rect x="640" y="362" width="40" height="32" rx="4"/><rect x="646" y="330" width="28" height="30" rx="10"/></g>
+<g fill="#C9B28A"><path d="M268 250L325 244 327 252 270 258Z"/><rect x="545" y="222" width="8" height="42"/><rect x="535" y="222" width="34" height="6"/></g>
+<path d="M680 262V236H765V262Z" fill="#A87545"/><rect x="742" y="243" width="13" height="12" fill="#F4C95D"/>
+<path d="M0 418Q50 402 100 418T200 418T300 418T400 418T500 418T600 418T700 418T800 418T900 418V470H0Z" fill="#2B6076"/><path d="M0 440Q50 428 100 440T200 440T300 440T400 440T500 440T600 440T700 440T800 440T900 440V470H0Z" fill="#1F4A5D"/>
+<g class="hs" role="button" tabindex="0" data-c="0" aria-label="Clue 1: Missing boat"><circle cx="405" cy="268" r="19"/><text x="405" y="274">1</text></g><g class="hs" role="button" tabindex="0" data-c="1" aria-label="Clue 2: Pump taken apart"><circle cx="560" cy="268" r="19"/><text x="560" y="274">2</text></g><g class="hs" role="button" tabindex="0" data-c="2" aria-label="Clue 3: Open hatches"><circle cx="300" cy="268" r="19"/><text x="300" y="274">3</text></g><g class="hs" role="button" tabindex="0" data-c="3" aria-label="Clue 4: Water in the hold"><circle cx="470" cy="382" r="19"/><text x="470" y="388">4</text></g><g class="hs" role="button" tabindex="0" data-c="4" aria-label="Clue 5: 1,700 barrels, 9 empty"><circle cx="330" cy="382" r="19"/><text x="330" y="388">5</text></g><g class="hs" role="button" tabindex="0" data-c="5" aria-label="Clue 6: Food for six months"><circle cx="610" cy="382" r="19"/><text x="610" y="388">6</text></g><g class="hs" role="button" tabindex="0" data-c="6" aria-label="Clue 7: Belongings left behind"><circle cx="205" cy="300" r="19"/><text x="205" y="306">7</text></g><g class="hs" role="button" tabindex="0" data-c="7" aria-label="Clue 8: Cabin: papers gone, sword left"><circle cx="720" cy="262" r="19"/><text x="720" y="268">8</text></g></svg><div class="clue" id="clue" aria-live="polite"><p>Click any number on the ship to start the search.</p></div><p class="score" id="cs">0 / 8 clues found</p></div><div class="task"><h3>Stop and think</h3><p class="instr">Which two clues do not fit together? Explain why. <span class="timer" data-s="60"><span class="t">1:00</span><button>Start</button><button class="r">Reset</button></span></p></div></div></section><section class="s" id="board"><div class="wrap"><div class="shead"><span class="num">4</span><h2>Theory board</h2><span class="mono">12 min</span></div><div class="task"><h3>For or against?</h3><p class="instr">Choose a theory. Go through the clues and decide: does this clue support the theory, go against it, or say nothing? Explain every choice.</p><div class="tabs" id="tabs"></div><p id="tdesc" style="font-family:Fraunces,serif;font-size:1.15rem"></p><div class="board" id="ev"></div><div class="tally" id="tally"></div><div class="row"><button class="btn ghost" id="bclr">Clear the board</button></div></div><div class="task"><h3>Cross one out</h3><p class="instr">Which theory is the weakest? Use: “The clue about … goes against it, because …” <span class="timer" data-s="45"><span class="t">0:45</span><button>Start</button><button class="r">Reset</button></span></p></div></div></section><section class="s" id="talk"><div class="wrap"><div class="shead"><span class="num">5</span><h2>The interview</h2><span class="mono">10 min</span></div><div class="task"><h3>Investigator and captain</h3><p class="instr">Captain Morehouse found the empty ship. He wants the salvage money. Did he just get lucky? Play for four minutes, then change roles.</p><div class="two"><div><h3>Investigator</h3><p>You do not believe in luck. Ask short questions. If the answer is strange, ask “How do you know that?”</p></div><div><h3>Captain Morehouse</h3><p>Your ship is the <i>Dei Gratia</i>. You saw a ship moving in a strange way and sent your men to check. Nobody was there. You sailed her to Gibraltar. You are telling the truth, but you look guilty.</p></div></div><div class="card" style="margin-top:14px"><div class="big" id="qbig">Draw the first question</div><div class="mono" id="qn"></div></div><div class="row"><button class="btn" id="qnext">Next question</button> Round 1 <span class="timer" data-s="240"><span class="t">4:00</span><button>Start</button><button class="r">Reset</button></span> Round 2 <span class="timer" data-s="240"><span class="t">4:00</span><button>Start</button><button class="r">Reset</button></span></div></div></div></section><section class="s" id="verdict"><div class="wrap"><div class="shead"><span class="num">6</span><h2>Your verdict</h2><span class="mono">7 min</span></div><div class="task"><h3>Sixty seconds in court</h3><p class="instr">Choose your theory and exactly three clues. Then speak for one minute. <span class="timer" data-s="60"><span class="t">1:00</span><button>Start</button><button class="r">Reset</button></span></p><p class="mono">My theory</p><div class="chips one"><span role="button" tabindex="0">Mutiny</span><span role="button" tabindex="0">Pirates</span><span role="button" tabindex="0">Insurance trick</span><span role="button" tabindex="0">Alcohol fumes</span><span role="button" tabindex="0">Sea monster</span><span role="button" tabindex="0">My own theory</span></div><p class="mono">My three clues</p><div class="chips three"><span role="button" tabindex="0">Missing boat</span><span role="button" tabindex="0">Pump taken apart</span><span role="button" tabindex="0">Open hatches</span><span role="button" tabindex="0">Water in the hold</span><span role="button" tabindex="0">1,700 barrels, 9 empty</span><span role="button" tabindex="0">Food for six months</span><span role="button" tabindex="0">Belongings left behind</span><span role="button" tabindex="0">Cabin: papers gone, sword left</span></div><p class="score" id="v3">0 / 3 clues</p><div class="frames">I believe that …<br>The strongest evidence is …<br>Some people may say that …, but …</div><p class="mono" style="margin-top:14px">Bonus: use an idiom from last week</p><div class="chips tog"><span role="button" tabindex="0">be on the fence</span><span role="button" tabindex="0">bark up the wrong tree</span><span role="button" tabindex="0">cut to the chase</span><span role="button" tabindex="0">it&#x27;s not rocket science</span></div></div><div class="task"><h3>What do experts say?</h3><p class="instr">Open this after your verdict.</p><details class="more"><summary>Show two modern ideas</summary><p><b>The broken pump.</b> Coal dust from an old trip may have blocked the pumps. The captain could not tell how much water was inside. He thought the ship was sinking and saw land not far away.</p><p><b>The fumes.</b> Alcohol leaked from the barrels. The captain opened the hatches, got scared of an explosion and moved everybody to the boat for a short time.</p><p>In both stories the boat could not get back to the ship. Nobody has proved either one. The case is still open.</p></details><div class="spk">Is one of these better than your theory? Which clue decides it?</div></div></div></section><section class="s" id="end"><div class="wrap"><div class="shead"><span class="num">7</span><h2>Wrap-up</h2><span class="mono">3 min</span></div><div class="task"><h3>Close the file</h3><p class="instr">Answer quickly, one sentence each.</p><div class="opinion"><div>What was your first theory? Did it change?</div><div>Which clue changed your mind?</div><div>If you could ask Captain Briggs one question, what would it be?</div></div></div></div></section><section class="s" id="extra"><div class="wrap"><div class="shead"><span class="num">+</span><h2>Extra round</h2><span class="mono">if you have time</span></div><div class="task"><h3>Fact or legend?</h3><p class="instr">People have told this story for 150 years and added a lot. What is true?</p><div data-set="legend"></div></div><div class="task"><h3>Read more</h3><p class="instr">For the curious. The museum article is written for adults, so take it slowly.</p><ul><li><a href="https://www.rmg.co.uk/stories/maritime-history/mystery-mary-celeste" target="_blank" rel="noopener">Royal Museums Greenwich: the mystery of the Mary Celeste ↗</a></li><li><a href="https://www.history.com/articles/what-happened-to-the-mary-celeste" target="_blank" rel="noopener">History.com: What happened to the Mary Celeste? ↗</a></li><li><a href="https://www.smithsonianmag.com/smart-news/an-abandoned-merchant-ship-was-discovered-floating-in-the-atlantic-1872-the-mystery-its-missing-crew-never-solved-180985547/" target="_blank" rel="noopener">Smithsonian magazine: the missing crew ↗</a></li></ul></div></div></section><section class="s" id="hw"><div class="wrap"><div class="shead"><span class="num">8</span><h2>Homework</h2><span class="mono">choose one</span></div><div class="task"><h3>★ Easy</h3><p class="instr">Match eight detective words to their meanings. 5 minutes.</p></div><div class="task"><h3>★★ Medium</h3><p class="instr">Read a short new case and choose the best evidence. 10 minutes.</p></div><div class="task"><h3>★★★ Hard</h3><p class="instr">Record a 60-second mystery podcast. 15 minutes.</p></div><p>All three levels are on the page <a href="../../index.html#/lesson/homework-the-ghost-ship" target="_top">Homework · The Ghost Ship</a>.</p></div></section><div class="wrap" id="key"><details class="key"><summary>Answer key (teacher)</summary>
+<p><b>Police notes and Fact or legend:</b> checked on the page.</p>
+<p><b>Clues that do not fit together:</b> open answer. For example, the ship was seaworthy, but the people left it; there was plenty of food, but nobody stayed.</p>
+<p><b>Theory board, possible answers:</b></p>
+<p>Mutiny. For: the boat is gone. Against: no clear signs of violence, belongings left behind.</p>
+<p>Pirates. For: the people are gone. Against: cargo, food and belongings are still there.</p>
+<p>Insurance trick. For: salvage money. Against: the captain had his wife and daughter with him, and the court found no evidence of foul play.</p>
+<p>Alcohol fumes. For: open hatches, nine empty barrels, the missing boat. Against: nobody reported fire damage, and the pump needs another explanation.</p>
+<p>Sea monster. Against: a monster does not take papers and navigation instruments.</p>
+<p><b>Check by hand:</b> the clue answers, the theory board, the interview and the verdict. There is no single right theory. Listen for a claim, three clues and a reason for each.</p></details></div></main>
+<script>
+const C=[["The missing boat", "The ship's boat is gone. It usually sat on top of the main hatch.", "Did they leave in a hurry, or did somebody take it?", "They probably left the ship by themselves, in the boat. It does not tell us why."], ["The pump", "One of the two pumps is partly taken apart. A rod for measuring water lies near it.", "What was the captain worried about?", "Someone was checking for water. Maybe they thought the ship was sinking."], ["The open hatches", "Two hatch covers are off. They are lying on the deck.", "Why would you open the hold in the middle of the ocean?", "To let air in, to let something out, or to look inside."], ["Water in the hold", "There is water at the bottom of the ship, but she is still seaworthy.", "Is this enough to leave a ship?", "Not really. But the captain may have thought there was much more."], ["The cargo", "About 1,700 barrels of strong alcohol. It was made for industry, not for drinking. Nine barrels are empty.", "Who would want this cargo? What can alcohol do in a closed space?", "Thieves would take more than nine barrels. If they leaked, there were fumes."], ["Food and water", "There is enough food and water for six months.", "Which theories does this make weaker?", "They were not hungry, and pirates usually take supplies."], ["The crew's things", "The sailors' belongings are still in their places.", "What would you take if you had ten minutes? And if you had ten seconds?", "They left fast, or they planned to come back."], ["The captain's cabin", "The ship's papers and the navigation instruments are gone. A sword is still here, with no clear signs of violence. The last note about the trip is nine days old.", "Who took the instruments, and why those things?", "The captain probably took them. You need them to find your way in a small boat."]],N=["Missing boat", "Pump taken apart", "Open hatches", "Water in the hold", "1,700 barrels, 9 empty", "Food for six months", "Belongings left behind", "Cabin: papers gone, sword left"],T=[["Mutiny", "The crew turned against the captain."], ["Pirates", "Somebody attacked the ship."], ["Insurance trick", "Two captains planned it together to get money."], ["Alcohol fumes", "The captain was afraid the ship would explode."], ["Sea monster", "Something came out of the water. Yes, people really said this."]],Q=["Where were you when you first saw the ship?", "What looked strange about her?", "How many people were on board when your men arrived?", "What did you think had happened?", "Did you know Captain Briggs?", "How much money will you get for this ship?", "Why should we believe you?", "Which clue worries you the most?", "Did your men touch anything on board?", "What would you have done in Captain Briggs’s place?"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const press=(x,f)=>{x.addEventListener('click',f);x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})};
+const mk=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
+$$('.lang button').forEach(b=>b.onclick=()=>{document.body.classList.toggle('tr-ua',b.dataset.l==='tr-ua');$$('.lang button').forEach(x=>x.classList.toggle('sel',x===b))});
+$$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+$$('.timer').forEach(el=>{const d=+el.dataset.s,o=el.querySelector('.t'),[go,r]=el.querySelectorAll('button');let left=d,id;const show=()=>o.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0'),stop=()=>{clearInterval(id);id=null;go.textContent='Start'};
+go.onclick=()=>{if(id)return stop();if(!left){left=d;el.classList.remove('done');show()}go.textContent='Pause';id=setInterval(()=>{left--;show();if(!left){stop();el.classList.add('done')}},1000)};r.onclick=()=>{stop();left=d;el.classList.remove('done');show()}});
+$('#play').onclick=()=>{$('#video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/bTb54_gLd5Q?autoplay=1&rel=0" title="Smithsonian Channel: The True Story of the Mary Celeste" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen><\/iframe>'};
+/* clues on the ship */
+const found=new Set();
+$$('.hs').forEach(h=>press(h,()=>{const i=+h.dataset.c,[a,b,q,p]=C[i],box=$('#clue');found.add(i);$$('.hs').forEach(x=>x.classList.toggle('cur',x===h));h.classList.add('found');
+box.replaceChildren(mk('h4',(i+1)+'. '+a),mk('p',b),mk('p',q,'ask'));const btn=mk('button','Show a possible answer','btn ghost'),ans=mk('p',p);ans.hidden=true;btn.onclick=()=>{ans.hidden=false;btn.remove()};box.append(btn,ans);
+$('#cs').textContent=found.size+' / 8 clues found'+(found.size===8?'. Now build your theories.':'')}));
+/* theory board */
+let cur=0,M=T.map(()=>N.map(()=>0));
+function board(){$('#tabs').replaceChildren(...T.map((t,i)=>{const b=mk('button',t[0],i===cur?'sel':'');b.onclick=()=>{cur=i;board()};return b}));$('#tdesc').textContent=T[cur][1];
+$('#ev').replaceChildren(...N.map((n,i)=>{const v=M[cur][i],r=mk('div',null,'ev'+(v===1?' p':v===2?' m':'')),o=mk('div',null,'opts');r.append(mk('span',(i+1)+'. '+n),o);['No help','For','Against'].forEach((l,k)=>{const b=mk('button',l,v===k&&k?'sel':'');b.onclick=()=>{M[cur][i]=k;board()};o.append(b)});return r}));
+$('#tally').replaceChildren(...T.map((t,i)=>mk('div',t[0]+': '+M[i].filter(x=>x===1).length+' for, '+M[i].filter(x=>x===2).length+' against')))}
+$('#bclr').onclick=()=>{M=T.map(()=>N.map(()=>0));board()};board();
+/* interview */
+let pool=[],qn=0;$('#qnext').onclick=()=>{if(!pool.length)pool=Q.map((_,i)=>i).sort(()=>Math.random()-.5);$('#qbig').textContent=Q[pool.pop()];$('#qn').textContent='question '+(++qn)};
+/* chips */
+$$('.tog span').forEach(s=>press(s,()=>s.classList.toggle('lit')));
+$$('.one span').forEach(s=>press(s,()=>$$('.one span').forEach(x=>x.classList.toggle('lit',x===s))));
+$$('.three span').forEach(s=>press(s,()=>{if(!s.classList.contains('lit')&&$$('.three .lit').length>2){$('#v3').textContent='3 / 3. Drop one clue first.';return}s.classList.toggle('lit');$('#v3').textContent=$$('.three .lit').length+' / 3 clues'}));
+const links=$$('nav.top a');links.forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView()});
+addEventListener('scroll',()=>{let c;$$('section.s').forEach(s=>{if(s.getBoundingClientRect().top<120)c=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));const h=document.documentElement;$('.bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+</script>
+<script src="exercises.js"></script>
+<script src="../../assets/exercises/engine.js"></script>
+</body>
+</html>

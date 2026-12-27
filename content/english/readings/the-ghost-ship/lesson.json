@@ -1,0 +1,23 @@
+{
+  "title": "The Ghost Ship · Grade 7 · 60 min",
+  "description": "Investigate the Mary Celeste: eight clues, five theories, one verdict.",
+  "type": "lesson",
+  "levelLabel": "B2+ · Grade 7",
+  "minutes": 60,
+  "tags": [
+    "mystery",
+    "Mary Celeste",
+    "evidence",
+    "ELA",
+    "speaking"
+  ],
+  "order": 10,
+  "entry": "index.html",
+  "scene": "travel",
+  "level": "B2",
+  "lang": "en",
+  "exercises": true,
+  "added": "2026-12-27",
+  "series": "The Ghost Ship",
+  "skill": "speaking"
+}

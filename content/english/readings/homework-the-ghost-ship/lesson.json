@@ -1,0 +1,20 @@
+{
+  "title": "Homework · The Ghost Ship (Grade 7)",
+  "description": "Homework for the Ghost Ship lesson.",
+  "type": "homework",
+  "levelLabel": "Grade 7",
+  "tags": [
+    "mystery",
+    "evidence",
+    "homework"
+  ],
+  "order": 20,
+  "entry": "content.md",
+  "scene": "talk",
+  "level": "B2",
+  "lang": "en",
+  "exercises": true,
+  "added": "2026-12-27",
+  "series": "The Ghost Ship",
+  "skill": "speaking"
+}

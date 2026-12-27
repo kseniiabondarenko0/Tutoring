@@ -1,0 +1,281 @@
+{
+ "lesson": "the-ghost-ship",
+ "skills": {
+  "words": "Detective words",
+  "facts": "Fact or legend"
+ },
+ "sets": {
+  "notes": {
+   "ordered": true,
+   "items": [
+    {
+     "id": "notes-1",
+     "type": "choice",
+     "skill": "words",
+     "level": 1,
+     "prompt": "The house was ______. Nobody had lived there for years.",
+     "options": [
+      "abandoned",
+      "seaworthy",
+      "suspect"
+     ],
+     "answer": "abandoned",
+     "why": "Abandoned means left empty.",
+     "hint": "Think of an empty place."
+    },
+    {
+     "id": "notes-2",
+     "type": "choice",
+     "skill": "words",
+     "level": 1,
+     "prompt": "The magician waved his hand and the coin ______.",
+     "options": [
+      "drifted",
+      "vanished",
+      "salvaged"
+     ],
+     "answer": "vanished",
+     "why": "It disappeared suddenly.",
+     "hint": "One second here, next second gone."
+    },
+    {
+     "id": "notes-3",
+     "type": "choice",
+     "skill": "words",
+     "level": 1,
+     "prompt": "The plane carried people and ______: phones, shoes and fresh fish.",
+     "options": [
+      "evidence",
+      "cargo",
+      "motive"
+     ],
+     "answer": "cargo",
+     "why": "Cargo is what a ship or plane carries.",
+     "hint": "Look at the list after the colon."
+    },
+    {
+     "id": "notes-4",
+     "type": "choice",
+     "skill": "words",
+     "level": 1,
+     "prompt": "With no engine, the boat ______ towards the rocks.",
+     "options": [
+      "vanished",
+      "suspected",
+      "drifted"
+     ],
+     "answer": "drifted",
+     "why": "Nobody was steering, so it moved with the water.",
+     "hint": "It moved, but nobody was in control."
+    },
+    {
+     "id": "notes-5",
+     "type": "choice",
+     "skill": "words",
+     "level": 1,
+     "prompt": "After the storm the engineer checked the ship and said she was still ______.",
+     "options": [
+      "seaworthy",
+      "abandoned",
+      "foul"
+     ],
+     "answer": "seaworthy",
+     "why": "Seaworthy means safe to sail.",
+     "hint": "The word has “sea” in it."
+    },
+    {
+     "id": "notes-6",
+     "type": "choice",
+     "skill": "words",
+     "level": 1,
+     "prompt": "A muddy shoe print is a piece of ______.",
+     "options": [
+      "cargo",
+      "evidence",
+      "salvage"
+     ],
+     "answer": "evidence",
+     "why": "A fact that helps to prove something.",
+     "hint": "Detectives collect it."
+    },
+    {
+     "id": "notes-7",
+     "type": "choice",
+     "skill": "words",
+     "level": 1,
+     "prompt": "My brother is the main ______: he has chocolate on his face.",
+     "options": [
+      "motive",
+      "evidence",
+      "suspect"
+     ],
+     "answer": "suspect",
+     "why": "He is the person who may have done it.",
+     "hint": "It is a person."
+    },
+    {
+     "id": "notes-8",
+     "type": "choice",
+     "skill": "words",
+     "level": 1,
+     "prompt": "He had a ______: he wanted the reward.",
+     "options": [
+      "suspect",
+      "motive",
+      "cargo"
+     ],
+     "answer": "motive",
+     "why": "A motive is a reason to do it.",
+     "hint": "It answers the question “why?”"
+    },
+    {
+     "id": "notes-9",
+     "type": "choice",
+     "skill": "words",
+     "level": 1,
+     "prompt": "The police found no signs of ______. It was an accident.",
+     "options": [
+      "foul play",
+      "cargo",
+      "salvage"
+     ],
+     "answer": "foul play",
+     "why": "Foul play means crime behind an event.",
+     "hint": "The opposite of an accident."
+    },
+    {
+     "id": "notes-10",
+     "type": "choice",
+     "skill": "words",
+     "level": 1,
+     "prompt": "They brought the empty ship to port and asked for ______ money.",
+     "options": [
+      "motive",
+      "salvage",
+      "suspect"
+     ],
+     "answer": "salvage",
+     "why": "Salvage is a reward for saving a ship.",
+     "hint": "They saved the ship."
+    }
+   ]
+  },
+  "legend": {
+   "ordered": true,
+   "items": [
+    {
+     "id": "legend-1",
+     "type": "choice",
+     "skill": "facts",
+     "level": 1,
+     "prompt": "The ship had a different name before.",
+     "options": [
+      "Fact",
+      "Legend"
+     ],
+     "answer": "Fact",
+     "why": "She was called the Amazon.",
+     "hint": "Many ships were renamed."
+    },
+    {
+     "id": "legend-2",
+     "type": "choice",
+     "skill": "facts",
+     "level": 1,
+     "prompt": "When she was found, hot tea was still on the table.",
+     "options": [
+      "Fact",
+      "Legend"
+     ],
+     "answer": "Legend",
+     "why": "The last note about the trip was nine days old. Tea does not stay hot that long.",
+     "hint": "Remember the last note in the cabin."
+    },
+    {
+     "id": "legend-3",
+     "type": "choice",
+     "skill": "facts",
+     "level": 1,
+     "prompt": "The author of Sherlock Holmes wrote a story about a ship like this.",
+     "options": [
+      "Fact",
+      "Legend"
+     ],
+     "answer": "Fact",
+     "why": "Arthur Conan Doyle published it in 1884. He invented most of it.",
+     "hint": "He loved mysteries."
+    },
+    {
+     "id": "legend-4",
+     "type": "choice",
+     "skill": "facts",
+     "level": 1,
+     "prompt": "The real name of the ship was “Marie Celeste”.",
+     "options": [
+      "Fact",
+      "Legend"
+     ],
+     "answer": "Legend",
+     "why": "It was the Mary Celeste. The wrong spelling comes from Conan Doyle’s story.",
+     "hint": "Look at the top of this page."
+    },
+    {
+     "id": "legend-5",
+     "type": "choice",
+     "skill": "facts",
+     "level": 1,
+     "prompt": "A court proved that Captain Morehouse was guilty.",
+     "options": [
+      "Fact",
+      "Legend"
+     ],
+     "answer": "Legend",
+     "why": "The court found no evidence of foul play.",
+     "hint": "A suspect is not always guilty."
+    },
+    {
+     "id": "legend-6",
+     "type": "choice",
+     "skill": "facts",
+     "level": 1,
+     "prompt": "There was a sword on board.",
+     "options": [
+      "Fact",
+      "Legend"
+     ],
+     "answer": "Fact",
+     "why": "It was in the captain’s cabin, but there were no clear signs of violence.",
+     "hint": "Go back to clue 8."
+    },
+    {
+     "id": "legend-7",
+     "type": "choice",
+     "skill": "facts",
+     "level": 1,
+     "prompt": "The sailors were later found in another port.",
+     "options": [
+      "Fact",
+      "Legend"
+     ],
+     "answer": "Legend",
+     "why": "Nobody from the ship was ever found.",
+     "hint": "The case is still open."
+    },
+    {
+     "id": "legend-8",
+     "type": "choice",
+     "skill": "facts",
+     "level": 1,
+     "prompt": "The ship was almost under water when they found her.",
+     "options": [
+      "Fact",
+      "Legend"
+     ],
+     "answer": "Legend",
+     "why": "There was water in the hold, but she was still seaworthy.",
+     "hint": "Go back to clue 4."
+    }
+   ]
+  }
+ }
+}
