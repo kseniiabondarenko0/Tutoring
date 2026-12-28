@@ -1,0 +1,21 @@
+{
+  "title": "Who Stole Midnight? · New Year quest · 60 min",
+  "description": "The town clock has lost its golden hand. Six places, four suspects, one New Year to save.",
+  "type": "lesson",
+  "levelLabel": "A2+ / B1",
+  "minutes": 60,
+  "tags": [
+    "New Year",
+    "quest",
+    "mystery",
+    "grammar review",
+    "speaking"
+  ],
+  "order": 11,
+  "entry": "index.html",
+  "scene": "talk",
+  "level": "B1",
+  "lang": "en",
+  "added": "2026-12-28",
+  "skill": "speaking"
+}
