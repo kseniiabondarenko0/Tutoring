@@ -1,0 +1,24 @@
+{
+  "title": "Who Stole Midnight? London edition · 60 min",
+  "description": "The New Year quest with passive, conditionals, words for if, future plans and British phrases.",
+  "type": "lesson",
+  "levelLabel": "B1",
+  "minutes": 60,
+  "tags": [
+    "New Year",
+    "quest",
+    "mystery",
+    "passive",
+    "conditionals",
+    "future",
+    "British English",
+    "speaking"
+  ],
+  "order": 13,
+  "entry": "index.html",
+  "scene": "talk",
+  "level": "B1",
+  "lang": "en",
+  "added": "2026-12-28",
+  "skill": "speaking"
+}
