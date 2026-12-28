@@ -1,0 +1,24 @@
+{
+  "title": "Who Stole Midnight? Detective edition · 60 min",
+  "description": "The New Year quest, one level up: passive, reported speech, mixed conditionals, modals and purpose.",
+  "type": "lesson",
+  "levelLabel": "B1+",
+  "minutes": 60,
+  "tags": [
+    "New Year",
+    "quest",
+    "mystery",
+    "passive",
+    "reported speech",
+    "conditionals",
+    "modals",
+    "speaking"
+  ],
+  "order": 12,
+  "entry": "index.html",
+  "scene": "talk",
+  "level": "B1",
+  "lang": "en",
+  "added": "2026-12-28",
+  "skill": "speaking"
+}
