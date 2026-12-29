@@ -1,0 +1,150 @@
+@text 1 January, 10 a.m.
+Your friend Leo had a New Year party at his parents' flat. It was a great party. Maybe too great. His parents are coming home in **one hour**, and Leo has just called you: "Help! The flat is a disaster!"
+Your job today: find out what happened, make a plan and save Leo.
+@warmup Before we go in
+What does a flat look like after a big party? | There is… · There are… · Everything is…
+Who cleans up after a party in your home? | It's usually me. · We do it together.
+Have you ever broken something in another person's home? What did you say? | I broke… · I told them that…
+@words Verbs for today: V1, V2, V3
+break, broke, broken | ломать, разбивать | A vase was broken last night.
+eat, ate, eaten | есть | The cake has been eaten.
+spill, spilled, spilled | проливать | Juice was spilled on the sofa.
+hide, hid, hidden | прятать | The keys were hidden in a boot.
+leave, left, left | оставлять | A phone was left in the bath.
+throw away, threw away, thrown away | выбрасывать | The boxes must be thrown away.
+put, put, put | класть, ставить | The plates can be put in the cupboard.
+bring, brought, brought | приносить | The cake was brought by Mia.
+lose, lost, lost | терять | The remote control has been lost.
+wash, washed, washed | мыть, стирать | The towels are washed every week.
+@quiz Third form, quickly
+= break, broke, ___ :: broken :: broke is V2, broken is V3.
+= eat, ate, ___ :: eaten :: ate is V2, eaten is V3.
+= hide, hid, ___ :: hidden :: hid is V2, hidden is V3. Two d's.
+= bring, brought, ___ :: brought :: V2 and V3 are the same.
+= throw, threw, ___ :: thrown :: threw is V2, thrown is V3.
+= put, put, ___ :: put :: All three forms are the same.
+@rule What do you remember?
+Active | кто сделал | Tom broke the lamp. | Главный герой: Том.
+Passive | be + V3 | The lamp was broken. | Главная героиня: лампа. Кто разбил, неизвестно, неважно или и так понятно.
+by | by + кто | The cake was brought by Mia. | Добавляем, только если это важно. By somebody не нужно.
+@table Only BE changes. V3 never changes.
+Когда | Формула | Пример
+Обычно | am / is / are + V3 | The flat **is cleaned** every Friday.
+Вчера, в прошлом | was / were + V3 | The vase **was broken** last night.
+Уже, ещё не: важен результат | has / have been + V3 | The cake **has been eaten**!
+Завтра, скоро | will be + V3 | The sofa **will be cleaned** tomorrow.
+Надо, можно | must / can + be + V3 | The boxes **must be thrown** away.
+@quiz Which time is it?
+% Sort the sentences. :: Usually / Last night / Already, result now / Future or must :: The towels are washed every week>1|The bins are emptied on Mondays>1|A window was broken at midnight>2|The keys were hidden by Tom>2|The pizza has been eaten>3|The plates have been washed>3|The sofa will be cleaned soon>4|The boxes must be thrown away>4 :: Look only at the form of be.
+@quiz Walk around the flat
+? Oh no! The cake ___. There's only an empty plate.
++ has been eaten
+- has eaten | The cake didn't eat anything.
+- is eaten | This means "usually".
+! We see the result now: has been + V3.
+? The vase ___ at midnight.
++ was broken
+- has been broken | At midnight is a finished time, so we need the past.
+- were broken | One vase: was.
+! At midnight = Past Simple.
+? In this family, the plants ___ every morning.
++ are watered
+- were watered | Every morning = usually.
+- is watered | Plants = they.
+! Every morning = Present Simple.
+? Don't worry, the sofa ___ tomorrow.
++ will be cleaned
+- will cleaned | Be is missing.
+- was cleaned | Tomorrow is the future.
+! Will + be + V3.
+? These boxes must ___ before eleven!
++ be thrown away
+- been thrown away | After must we use be.
+- throw away | The boxes can't do it themselves.
+! Must + be + V3.
+? Two phones ___ in the bathroom last night.
++ were left
+- was left | Two phones: were.
+- have left | The phones didn't go anywhere.
+! Last night, two phones: were + V3.
+? Look! The windows ___. I can see the street now.
++ have been washed
+- has been washed | Windows = they.
+- have washed | The windows didn't wash anything.
+! Result now, many: have been + V3.
+? The carpet ___ in the washing machine. It's too big.
++ can't be washed
+- can't wash | The carpet doesn't wash anything.
+- can't been washed | After can't we use be.
+! Can't + be + V3.
+@speak What do you see? (3 minutes)
+- You are in Leo's flat. Your teacher is Leo's mum on the phone. She asks: "Is everything OK?"
+- Tell her four things that have been done. Start with good news.
+- Then tell her one bad thing. Be very careful.
+@reading The group chat
+Everybody writes in the party chat, and everybody says "It wasn't me". Read the story in order and put the verbs in the right form. Be careful: some verbs are **active**.
+@quiz What really happened?
+= The party started at eight. The cake ___ (bring) by Mia. :: was brought :: One cake, last night: was + V3.
+= At ten, Tom ___ (dance) on the table. :: danced :: Tom did it himself: active.
+= At eleven, two glasses of juice ___ (spill) on the sofa. :: were spilled;were spilt :: Two glasses: were + V3.
+= At midnight, everybody ___ (go) out to watch the fireworks. :: went :: Everybody did it: active.
+= Only the dog, Biscuit, ___ (leave) in the kitchen with the cake. :: was left :: They left the dog there: was + V3.
+= When they came back, the vase was on the floor. It ___ (break). :: was broken;had been broken :: Was broken is fine. Had been broken is the Past Perfect version.
+= This morning Leo looked at the empty plate. "Oh no! The cake ___ (eat)!" :: has been eaten :: Result now: has been + V3.
+= Mia says: "I ___ (not / touch) it. I don't even like cake!" :: didn't touch;did not touch;haven't touched;have not touched :: Mia is talking about what she did: active.
+= Leo's mum ___ (call) five minutes ago. She's on the train. :: called :: She did it herself: active.
+= The sofa must ___ (clean) before she arrives. :: be cleaned :: Must + be + V3.
+@speak Detective minute
+- Who was the vase broken by? Who was the cake eaten by? Explain your idea.
+- Use: It was broken by… because… · I think it was eaten by…
+- Say one sentence that starts with "If the dog…"
+@quiz Make it passive
+= Somebody has washed the plates. → The plates ___. :: have been washed :: Plates = they: have been + V3.
+= Tom hid the keys. → The keys ___ by Tom. :: were hidden :: Hid is past, keys = they: were + V3.
+= We will wash the towels. → The towels ___. :: will be washed :: Will + be + V3.
+= You must return this chair. → This chair ___. :: must be returned :: Must + be + V3.
+= They clean the stairs every day. → The stairs ___ every day. :: are cleaned :: Clean is present, stairs = they: are + V3.
+= Nobody has found the remote control. → The remote control ___. :: hasn't been found;has not been found :: Nobody has found = it hasn't been found.
+@quiz Questions for Leo
+~ Make a question. :: has the kitchen been cleaned yet :: has goes before the subject.
+~ Make a question. :: when was the vase broken :: was goes before the vase.
+~ Make a question. :: can the sofa be washed at home :: can goes first, be stays before V3.
+~ Make a question. :: who was the cake brought by :: by can stay at the end.
+@quiz Fix it
+^ The cake has *eaten* by the dog. :: been eaten :: has been + V3.
+^ The plates must *washed* now. :: be washed :: must + be + V3.
+^ The vase was *broke* at midnight. :: broken :: broke is V2, broken is V3.
+^ The keys *has* been found! :: have :: Keys = they.
+^ The accident *was happened* at midnight. :: happened :: Happen is always active.
+@roles Mum is at the door
+Leo's mum: You came home early. Something is wrong here. Ask at least six questions: Has the kitchen been cleaned? Why was the window left open? When will the sofa be cleaned? Your favourite vase is not in its place. Ask about it last.
+Leo: Tell the truth, but calmly. Start with what has been done. Then say what must be done and when it will be done. Somebody ate the cake, and you know who.
+@speak Final boss: save the flat (3 minutes)
+- There are 15 minutes left. You are the boss, so give the plan to the team.
+- Two things that have been done.
+- Two things that must be done now.
+- One thing that will be done tomorrow.
+- One thing that was broken and your best excuse.
+@write Exit ticket
+Write four true sentences about your own home this week. Use the passive.
+- one with is or are
+- one with was or were
+- one with has been or have been
+- one with will be or must be
+@homework
+🟢 Easy: write eight passive sentences about your New Year celebration: two with is / are, two with was / were, two with has been / have been and two with will be.
+🟡 Medium: write a message to Leo's parents (80 to 100 words). Say what was broken, what has been done and what will be done. Use at least six passive verbs.
+🔴 Hard: write the story of the party from the dog's point of view (120 to 150 words). Use at least eight passive verbs in four different forms, and underline them.
+@teacher
+0–6 min: the story and the warm-up.
+6–12 min: verbs and Third form, quickly.
+12–20 min: ask her to explain the passive first, then open the rule, the table and the sorting task.
+20–30 min: Walk around the flat, then What do you see?
+30–40 min: What really happened? and Detective minute.
+40–47 min: Make it passive and Questions for Leo. Fix it is a spare task.
+47–57 min: Mum is at the door, then Final boss. You play Mum first.
+57–60 min: exit ticket and homework.
+Answer to the mystery: Biscuit the dog. He was alone in the kitchen at midnight. Any other idea is fine if she can explain it.
+If the present perfect is weak: do only the past and present perfect lines of the table and compare "was broken at midnight" with "has been broken, look".
+@links
+British Council: passives, B1–B2 | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/passives
